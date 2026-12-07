@@ -1,8 +1,17 @@
-import * as SliderPrimitive from "@radix-ui/react-slider"
+import * as SliderPrimitive from '@radix-ui/react-slider';
+import * as React from 'react';
+import { cn } from '@/lib/utils';
 
-import * as React from "react"
-
-import { cn } from "@/lib/utils"
+const resolveSliderValues = (
+  value: number[] | undefined,
+  defaultValue: number[] | undefined,
+  min: number,
+  max: number,
+): number[] => {
+  if (Array.isArray(value)) return value;
+  if (Array.isArray(defaultValue)) return defaultValue;
+  return [min, max];
+};
 
 function Slider({
   className,
@@ -11,26 +20,21 @@ function Slider({
   min = 0,
   max = 100,
   ...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
-  const _values = React.useMemo(
-    () =>
-      Array.isArray(value)
-        ? value
-        : Array.isArray(defaultValue)
-          ? defaultValue
-          : [min, max],
+}: React.ComponentProps<typeof SliderPrimitive.Root>): React.ReactNode {
+  const thumbValues = React.useMemo(
+    () => resolveSliderValues(value, defaultValue, min, max),
     [value, defaultValue, min, max],
-  )
+  );
 
   return (
     <SliderPrimitive.Root
       data-slot="slider"
-      defaultValue={defaultValue}
-      value={value}
+      {...(defaultValue !== undefined ? { defaultValue } : {})}
+      {...(value !== undefined ? { value } : {})}
       min={min}
       max={max}
       className={cn(
-        "relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
+        'relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',
         className,
       )}
       {...props}
@@ -44,7 +48,7 @@ function Slider({
           className="absolute bg-main data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
         />
       </SliderPrimitive.Track>
-      {Array.from({ length: _values.length }, (_, index) => (
+      {thumbValues.map((_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
@@ -52,7 +56,7 @@ function Slider({
         />
       ))}
     </SliderPrimitive.Root>
-  )
+  );
 }
 
-export { Slider }
+export { Slider };

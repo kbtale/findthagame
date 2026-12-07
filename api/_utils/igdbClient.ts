@@ -1,0 +1,91 @@
+import type { IGDBImage } from '../../src/models/IGDBTypes.js';
+import { TokenManager } from './tokenManager.js';
+
+export const IGDB_GAME_FIELDS = [
+  'name',
+  'summary',
+  'storyline',
+  'first_release_date',
+  'total_rating',
+  'category',
+  'status',
+  'cover.url',
+  'platforms.name',
+  'genres.name',
+  'themes.name',
+  'game_modes.name',
+  'player_perspectives.name',
+  'keywords.name',
+  'alternative_names.name',
+  'involved_companies.company.name',
+  'involved_companies.developer',
+  'involved_companies.publisher',
+  'involved_companies.porting',
+  'involved_companies.supporting',
+  'age_ratings.organization',
+  'age_ratings.rating_category',
+].join(', ');
+
+type IgdbEndpoint = 'games' | 'multiquery' | 'screenshots';
+
+interface RawScreenshotRow {
+  game: number;
+  url: string;
+}
+
+export const executeIgdbQuery = async <T>(endpoint: IgdbEndpoint, query: string): Promise<T> => {
+  const token = await TokenManager.getInstance().getToken();
+  const clientId = process.env.TWITCH_CLIENT_ID;
+
+  if (!clientId) {
+    throw new Error('TWITCH_CLIENT_ID is missing');
+  }
+
+  const response = await fetch(`https://api.igdb.com/v4/${endpoint}`, {
+    method: 'POST',
+    headers: {
+      'Client-ID': clientId,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'text/plain',
+    },
+    body: query,
+    signal: AbortSignal.timeout(25_000),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`IGDB ${endpoint} responded with ${response.status}: ${errorText}`);
+  }
+
+  return (await response.json()) as T;
+};
+
+export const fetchScreenshotsByGameIds = async (
+  gameIds: readonly number[],
+  limit = 500,
+): Promise<Map<number, IGDBImage[]>> => {
+  const grouped = new Map<number, IGDBImage[]>();
+  if (gameIds.length === 0) {
+    return grouped;
+  }
+
+  const whereClause =
+    gameIds.length === 1 ? `game = ${gameIds[0]}` : `game = (${gameIds.join(',')})`;
+  const query = `fields game, url; where ${whereClause}; limit ${limit};`;
+
+  try {
+    const rows = await executeIgdbQuery<RawScreenshotRow[]>('screenshots', query);
+    for (const row of rows) {
+      const existing = grouped.get(row.game);
+      if (existing !== undefined) {
+        existing.push({ url: row.url });
+      } else {
+        grouped.set(row.game, [{ url: row.url }]);
+      }
+    }
+  } catch (error) {
+    console.error('Screenshots fetch failed:', error);
+  }
+
+  return grouped;
+};

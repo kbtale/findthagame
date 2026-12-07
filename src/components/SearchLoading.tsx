@@ -1,48 +1,49 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Progress } from './ui/progress';
 
 const LOADING_KEYS = Array.from({ length: 20 }, (_, i) => `searchLoading.${i}`);
 
-export const SearchLoading = () => {
+export const SearchLoading = (): ReactNode => {
   const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
 
   useEffect(() => {
-    // Progress animation - fills over ~15 seconds with easing
-    const duration = 15000;
+    const duration = 15_000;
     const startTime = Date.now();
-    
+    let frameId = 0;
+
     const animateProgress = () => {
       const elapsed = Date.now() - startTime;
-      // Use easing function to slow down as it approaches 95%
       const rawProgress = elapsed / duration;
-      const easedProgress = 1 - Math.pow(1 - rawProgress, 3); // cubic ease-out
-      const newProgress = Math.min(easedProgress * 95, 95); // Cap at 95% until complete
+      const easedProgress = 1 - Math.pow(1 - rawProgress, 3);
+      const newProgress = Math.min(easedProgress * 95, 95);
       setProgress(newProgress);
-      
+
       if (newProgress < 95) {
-        requestAnimationFrame(animateProgress);
+        frameId = requestAnimationFrame(animateProgress);
       }
     };
-    
-    requestAnimationFrame(animateProgress);
-    
-    // Rotate messages every 3 seconds
+
+    frameId = requestAnimationFrame(animateProgress);
+
     const messageInterval = setInterval(() => {
-      setMessageIndex(prev => (prev + 1) % LOADING_KEYS.length);
+      setMessageIndex((prev) => (prev + 1) % LOADING_KEYS.length);
     }, 3000);
-    
-    return () => clearInterval(messageInterval);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      clearInterval(messageInterval);
+    };
   }, []);
+
+  const currentKey = LOADING_KEYS[messageIndex] ?? 'searchLoading.0';
 
   return (
     <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
       <div className="w-full max-w-md space-y-6">
-        <p className="text-lg font-base text-text animate-pulse min-h-[2rem]">
-          {t(LOADING_KEYS[messageIndex])}
-        </p>
+        <p className="text-lg font-base text-text animate-pulse min-h-[2rem]">{t(currentKey)}</p>
         <Progress value={progress} />
       </div>
     </div>

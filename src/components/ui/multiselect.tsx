@@ -1,9 +1,6 @@
-"use client"
-
-import * as React from "react"
-import { CheckIcon, ChevronsUpDown } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import * as React from 'react';
+import { CheckIcon, ChevronsUpDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
   Command,
   CommandEmpty,
@@ -11,71 +8,67 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/command';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 export interface MultiselectOption {
-  value: string
-  label: string
+  value: string;
+  label: string;
 }
 
 export interface MultiselectProps {
-  /** Array of options to display */
-  options: MultiselectOption[]
-  /** Array of currently selected values */
-  value: string[]
-  /** Callback when selection changes */
-  onValueChange: (value: string[]) => void
-  /** Placeholder text when nothing is selected */
-  placeholder?: string
-  /** Placeholder text for the search input */
-  searchPlaceholder?: string
-  /** Text shown when no results match the search */
-  emptyText?: string
-  /** Additional class names for the trigger button */
-  className?: string
-  /** Whether the multiselect is disabled */
-  disabled?: boolean
-  /** Maximum items to show in the button label before truncating */
-  maxDisplayItems?: number
+  options: MultiselectOption[];
+  value: string[];
+  onValueChange: (value: string[]) => void;
+  placeholder?: string;
+  searchPlaceholder?: string;
+  emptyText?: string;
+  className?: string;
+  disabled?: boolean;
+  maxDisplayItems?: number;
 }
+
+const formatSelectedText = (
+  selectedLabels: readonly string[],
+  placeholder: string,
+  maxDisplayItems: number,
+): string => {
+  if (selectedLabels.length === 0) {
+    return placeholder;
+  }
+  if (selectedLabels.length <= maxDisplayItems) {
+    return selectedLabels.join(', ');
+  }
+  return `${selectedLabels.slice(0, maxDisplayItems).join(', ')} +${selectedLabels.length - maxDisplayItems}`;
+};
 
 export function Multiselect({
   options,
   value,
   onValueChange,
-  placeholder = "Select...",
-  searchPlaceholder = "Search...",
-  emptyText = "No results found.",
+  placeholder = 'Select...',
+  searchPlaceholder = 'Search...',
+  emptyText = 'No results found.',
   className,
   disabled = false,
   maxDisplayItems = 3,
-}: MultiselectProps) {
-  const [open, setOpen] = React.useState(false)
+}: MultiselectProps): React.ReactNode {
+  const [open, setOpen] = React.useState(false);
 
   const selectedLabels = options
     .filter((option) => value.includes(option.value))
-    .map((option) => option.label)
+    .map((option) => option.label);
 
-  const displayText =
-    selectedLabels.length === 0
-      ? placeholder
-      : selectedLabels.length <= maxDisplayItems
-        ? selectedLabels.join(", ")
-        : `${selectedLabels.slice(0, maxDisplayItems).join(", ")} +${selectedLabels.length - maxDisplayItems}`
+  const displayText = formatSelectedText(selectedLabels, placeholder, maxDisplayItems);
 
   const handleSelect = (selectedValue: string) => {
     if (value.includes(selectedValue)) {
-      onValueChange(value.filter((v) => v !== selectedValue))
+      onValueChange(value.filter((item) => item !== selectedValue));
     } else {
-      onValueChange([...value, selectedValue])
+      onValueChange([...value, selectedValue]);
     }
-  }
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -85,7 +78,7 @@ export function Multiselect({
           role="combobox"
           aria-expanded={open}
           disabled={disabled}
-          className={cn("w-full justify-between overflow-hidden", className)}
+          className={cn('w-full justify-between overflow-hidden', className)}
         >
           <span className="truncate">{displayText}</span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -117,5 +110,5 @@ export function Multiselect({
         </Command>
       </PopoverContent>
     </Popover>
-  )
+  );
 }

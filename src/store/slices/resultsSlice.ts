@@ -1,196 +1,173 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { type GameResult } from '@/models/AppTypes';
+import {
+  parseSortOption,
+  sortGameResultsInPlace,
+  type SortOption,
+} from '@/lib/sortGames';
+import { readStorageString, writeStorageString } from '@/lib/storage';
+import type { GameResult } from '@/models/AppTypes';
 
-// Click origin for FLIP animation
-interface ClickOrigin {
+export interface ClickOrigin {
   x: number;
   y: number;
   width: number;
   height: number;
 }
 
-interface ResultsState {
+export type ResultsRequestState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success' }
+  | { status: 'error'; error: string };
+
+export type GameSelectionState =
+  | { kind: 'none' }
+  | { kind: 'result'; index: number; game: GameResult; origin: ClickOrigin | null }
+  | { kind: 'external'; game: GameResult; origin: ClickOrigin };
+
+export interface ResultsState {
   items: GameResult[];
-  status: 'idle' | 'loading' | 'success' | 'error';
-  error: string | null;
-  selectedGame: GameResult | null;
-  selectedIndex: number | null;
-  clickOrigin: ClickOrigin | null;
+  request: ResultsRequestState;
+  selection: GameSelectionState;
   currentPage: number;
-  sortBy: string;
+  sortBy: SortOption;
 }
 
-const sortItems = (items: GameResult[], sortBy: string) => {
-  switch (sortBy) {
-    case 'nameAsc':
-      items.sort((a, b) => a.title.localeCompare(b.title));
-      break;
-    case 'nameDesc':
-      items.sort((a, b) => b.title.localeCompare(a.title));
-      break;
-    case 'newest':
-      items.sort((a, b) => {
-        const yearA = a.year ?? 0;
-        const yearB = b.year ?? 0;
-        if (yearA !== yearB) {
-          return yearB - yearA;
-        }
-        return a.title.localeCompare(b.title);
-      });
-      break;
-    case 'oldest':
-      items.sort((a, b) => {
-        const yearA = a.year ?? 9999;
-        const yearB = b.year ?? 9999;
-        if (yearA !== yearB) {
-          return yearA - yearB;
-        }
-        return a.title.localeCompare(b.title);
-      });
-      break;
-    case 'ratingDesc':
-      items.sort((a, b) => {
-        const ratingA = a.rating ?? -1;
-        const ratingB = b.rating ?? -1;
-        if (ratingA !== ratingB) {
-          return ratingB - ratingA;
-        }
-        return a.title.localeCompare(b.title);
-      });
-      break;
-    case 'ratingAsc':
-      items.sort((a, b) => {
-        const ratingA = a.rating ?? 999;
-        const ratingB = b.rating ?? 999;
-        if (ratingA !== ratingB) {
-          return ratingA - ratingB;
-        }
-        return a.title.localeCompare(b.title);
-      });
-      break;
-    case 'relevance':
-    default:
-      items.sort((a, b) => b.matchScore - a.matchScore);
-      break;
-  }
-};
-
-const initialState: ResultsState = {
+const createInitialState = (): ResultsState => ({
   items: [],
-  status: 'idle',
-  error: null,
-  selectedGame: null,
-  selectedIndex: null,
-  clickOrigin: null,
+  request: { status: 'idle' },
+  selection: { kind: 'none' },
   currentPage: 1,
-  sortBy: localStorage.getItem('sortBy') || 'relevance',
+  sortBy: parseSortOption(readStorageString('sortBy')),
+});
+
+const applyTranslation = (
+  game: GameResult,
+  lang: string,
+  summary: string | undefined,
+  storyline: string | undefined,
+): void => {
+  game.translations ??= {};
+  game.translations[lang] = { summary, storyline };
 };
 
 export const resultsSlice = createSlice({
   name: 'results',
-  initialState,
+  initialState: createInitialState,
   reducers: {
     setLoading: (state) => {
-      state.status = 'loading';
-      state.error = null;
+      state.request = { status: 'loading' };
     },
     setResults: (state, action: PayloadAction<GameResult[]>) => {
-      state.status = 'success';
+      state.request = { status: 'success' };
       state.items = action.payload;
-      sortItems(state.items, state.sortBy);
-      state.selectedGame = null;
-      state.selectedIndex = null;
-      state.clickOrigin = null;
+      sortGameResultsInPlace(state.items, state.sortBy);
+      state.selection = { kind: 'none' };
       state.currentPage = 1;
     },
     setError: (state, action: PayloadAction<string>) => {
-      state.status = 'error';
-      state.error = action.payload;
+      state.request = { status: 'error', error: action.payload };
       state.items = [];
-      state.selectedGame = null;
-      state.selectedIndex = null;
-      state.clickOrigin = null;
+      state.selection = { kind: 'none' };
       state.currentPage = 1;
     },
     resetResults: (state) => {
-      state.status = 'idle';
+      state.request = { status: 'idle' };
       state.items = [];
-      state.error = null;
-      state.selectedGame = null;
-      state.selectedIndex = null;
-      state.clickOrigin = null;
+      state.selection = { kind: 'none' };
       state.currentPage = 1;
     },
     setCurrentPage: (state, action: PayloadAction<number>) => {
       state.currentPage = action.payload;
     },
-    setSortBy: (state, action: PayloadAction<string>) => {
+    setSortBy: (state, action: PayloadAction<SortOption>) => {
       state.sortBy = action.payload;
-      localStorage.setItem('sortBy', action.payload);
-      sortItems(state.items, action.payload);
-      if (state.selectedGame) {
-        state.selectedIndex = state.items.findIndex(g => g.id === state.selectedGame!.id);
+      writeStorageString('sortBy', action.payload);
+      sortGameResultsInPlace(state.items, action.payload);
+      if (state.selection.kind === 'result') {
+        const selectedId = state.selection.game.id;
+        const nextIndex = state.items.findIndex((item) => item.id === selectedId);
+        state.selection =
+          nextIndex >= 0
+            ? { ...state.selection, index: nextIndex }
+            : { kind: 'none' };
       }
     },
-    // Select a game from search results by index
     selectGame: (state, action: PayloadAction<{ index: number; origin: ClickOrigin }>) => {
       const game = state.items[action.payload.index];
-      if (game) {
-        state.selectedGame = game;
-        state.selectedIndex = action.payload.index;
-        state.clickOrigin = action.payload.origin;
+      if (game !== undefined) {
+        state.selection = {
+          kind: 'result',
+          index: action.payload.index,
+          game,
+          origin: action.payload.origin,
+        };
       }
     },
-    // Select an external game (favorites, etc.)
-    selectExternalGame: (state, action: PayloadAction<{ game: GameResult; origin: ClickOrigin }>) => {
-      state.selectedGame = action.payload.game;
-      state.selectedIndex = null;  // Not in results, no index
-      state.clickOrigin = action.payload.origin;
+    selectExternalGame: (
+      state,
+      action: PayloadAction<{ game: GameResult; origin: ClickOrigin }>,
+    ) => {
+      state.selection = {
+        kind: 'external',
+        game: action.payload.game,
+        origin: action.payload.origin,
+      };
     },
     clearSelection: (state) => {
-      state.selectedGame = null;
-      state.selectedIndex = null;
-      state.clickOrigin = null;
+      state.selection = { kind: 'none' };
     },
     selectNext: (state) => {
-      if (state.selectedIndex !== null && state.selectedIndex < state.items.length - 1) {
-        state.selectedIndex += 1;
-        state.selectedGame = state.items[state.selectedIndex];
-        state.clickOrigin = null; // No animation for next/prev
+      if (state.selection.kind !== 'result') {
+        return;
+      }
+      const nextIndex = state.selection.index + 1;
+      const nextGame = state.items[nextIndex];
+      if (nextGame !== undefined) {
+        state.selection = { kind: 'result', index: nextIndex, game: nextGame, origin: null };
       }
     },
     selectPrevious: (state) => {
-      if (state.selectedIndex !== null && state.selectedIndex > 0) {
-        state.selectedIndex -= 1;
-        state.selectedGame = state.items[state.selectedIndex];
-        state.clickOrigin = null;
+      if (state.selection.kind !== 'result' || state.selection.index <= 0) {
+        return;
+      }
+      const prevIndex = state.selection.index - 1;
+      const prevGame = state.items[prevIndex];
+      if (prevGame !== undefined) {
+        state.selection = { kind: 'result', index: prevIndex, game: prevGame, origin: null };
       }
     },
-    updateGameTranslation: (state, action: PayloadAction<{ 
-      gameId: number; 
-      lang: string; 
-      summary?: string; 
-      storyline?: string 
-    }>) => {
+    updateGameTranslation: (
+      state,
+      action: PayloadAction<{
+        gameId: number;
+        lang: string;
+        summary?: string | undefined;
+        storyline?: string | undefined;
+      }>,
+    ) => {
       const { gameId, lang, summary, storyline } = action.payload;
-      const game = state.items.find(g => g.id === gameId);
-      if (game) {
-        if (!game.translations) game.translations = {};
-        game.translations[lang] = { summary, storyline };
+      const listItem = state.items.find((item) => item.id === gameId);
+      if (listItem !== undefined) {
+        applyTranslation(listItem, lang, summary, storyline);
       }
-      // Also update selectedGame if it's the same game
-      if (state.selectedGame?.id === gameId) {
-        if (!state.selectedGame.translations) state.selectedGame.translations = {};
-        state.selectedGame.translations[lang] = { summary, storyline };
+      if (state.selection.kind !== 'none' && state.selection.game.id === gameId) {
+        applyTranslation(state.selection.game, lang, summary, storyline);
       }
     },
   },
 });
 
-export const { 
-  setLoading, 
-  setResults, 
-  setError, 
+export const selectSelectedGame = (state: ResultsState): GameResult | null =>
+  state.selection.kind === 'none' ? null : state.selection.game;
+
+export const selectSelectedResultIndex = (state: ResultsState): number | null =>
+  state.selection.kind === 'result' ? state.selection.index : null;
+
+export const {
+  setLoading,
+  setResults,
+  setError,
   resetResults,
   setCurrentPage,
   setSortBy,

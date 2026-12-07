@@ -3,7 +3,7 @@
 import { Command as CommandPrimitive } from "cmdk"
 import { Search } from "lucide-react"
 
-import * as React from "react"
+import type * as React from "react"
 
 import {
   Dialog,
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils"
 function Command({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive>) {
+}: React.ComponentProps<typeof CommandPrimitive>): React.ReactNode {
   return (
     <CommandPrimitive
       data-slot="command"
@@ -39,7 +39,7 @@ function CommandDialog({
 }: React.ComponentProps<typeof Dialog> & {
   title?: string
   description?: string
-}) {
+}): React.ReactNode {
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">
@@ -58,7 +58,7 @@ function CommandDialog({
 function CommandInput({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+}: React.ComponentProps<typeof CommandPrimitive.Input>): React.ReactNode {
   return (
     <div
       data-slot="command-input-wrapper"
@@ -80,7 +80,7 @@ function CommandInput({
 function CommandList({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.List>) {
+}: React.ComponentProps<typeof CommandPrimitive.List>): React.ReactNode {
   return (
     <CommandPrimitive.List
       data-slot="command-list"
@@ -96,7 +96,7 @@ function CommandList({
 function CommandEmpty({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+}: React.ComponentProps<typeof CommandPrimitive.Empty>): React.ReactNode {
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
@@ -109,7 +109,7 @@ function CommandEmpty({
 function CommandGroup({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Group>) {
+}: React.ComponentProps<typeof CommandPrimitive.Group>): React.ReactNode {
   return (
     <CommandPrimitive.Group
       data-slot="command-group"
@@ -125,7 +125,7 @@ function CommandGroup({
 function CommandSeparator({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Separator>) {
+}: React.ComponentProps<typeof CommandPrimitive.Separator>): React.ReactNode {
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
@@ -138,7 +138,7 @@ function CommandSeparator({
 function CommandItem({
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Item>) {
+}: React.ComponentProps<typeof CommandPrimitive.Item>): React.ReactNode {
   return (
     <CommandPrimitive.Item
       data-slot="command-item"
@@ -154,7 +154,7 @@ function CommandItem({
 function CommandShortcut({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: React.ComponentProps<"span">): React.ReactNode {
   return (
     <span
       data-slot="command-shortcut"

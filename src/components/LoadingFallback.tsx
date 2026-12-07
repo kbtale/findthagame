@@ -1,25 +1,27 @@
-import { useState, useEffect } from 'react'
-import { Progress } from './ui/progress'
+import { useEffect, useState, type ReactNode } from 'react';
+import { Progress } from './ui/progress';
 
-export const LoadingFallback = () => {
-  const [progress, setProgress] = useState(0)
+export const LoadingFallback = (): ReactNode => {
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 500
-    const startTime = Date.now()
-    
+    const duration = 500;
+    const startTime = Date.now();
+    let frameId = 0;
+
     const animate = () => {
-      const elapsed = Date.now() - startTime
-      const newProgress = Math.min((elapsed / duration) * 100, 100)
-      setProgress(newProgress)
-      
+      const elapsed = Date.now() - startTime;
+      const newProgress = Math.min((elapsed / duration) * 100, 100);
+      setProgress(newProgress);
+
       if (newProgress < 100) {
-        requestAnimationFrame(animate)
+        frameId = requestAnimationFrame(animate);
       }
-    }
-    
-    requestAnimationFrame(animate)
-  }, [])
+    };
+
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
+  }, []);
 
   return (
     <div className="min-h-screen w-full bg-background flex flex-col items-center justify-center p-8">
@@ -28,5 +30,5 @@ export const LoadingFallback = () => {
         <Progress value={progress} />
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,25 +1,20 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { FilterState } from '@/models/AppTypes';
 
-// Define the initial state of the filters when the application starts.
 const initialState: FilterState = {
   search: '',
-
   platformIds: [],
   yearRange: [1970, 2026],
-
   genreIds: [],
   themeIds: [],
   gameModeId: null,
   perspectiveId: null,
-
   categoryId: null,
   statusId: null,
   developerName: '',
   minRating: null,
-
   ageRatingOrg: null,
-  ageRatingValue: null
+  ageRatingValue: null,
 };
 
 export const detectiveSlice = createSlice({
@@ -29,18 +24,16 @@ export const detectiveSlice = createSlice({
     setSearch: (state, action: PayloadAction<string>) => {
       state.search = action.payload;
     },
-
     setPlatformIds: (state, action: PayloadAction<number[]>) => {
       state.platformIds = action.payload;
     },
     setYearRange: (state, action: PayloadAction<[number, number]>) => {
       state.yearRange = action.payload;
     },
-
     toggleGenreId: (state, action: PayloadAction<number>) => {
       const id = action.payload;
       if (state.genreIds.includes(id)) {
-        state.genreIds = state.genreIds.filter((g) => g !== id);
+        state.genreIds = state.genreIds.filter((genreId) => genreId !== id);
       } else {
         state.genreIds.push(id);
       }
@@ -48,7 +41,7 @@ export const detectiveSlice = createSlice({
     toggleThemeId: (state, action: PayloadAction<number>) => {
       const id = action.payload;
       if (state.themeIds.includes(id)) {
-        state.themeIds = state.themeIds.filter((t) => t !== id);
+        state.themeIds = state.themeIds.filter((themeId) => themeId !== id);
       } else {
         state.themeIds.push(id);
       }
@@ -59,7 +52,6 @@ export const detectiveSlice = createSlice({
     setPerspectiveId: (state, action: PayloadAction<number | null>) => {
       state.perspectiveId = action.payload;
     },
-
     setCategoryId: (state, action: PayloadAction<number | null>) => {
       state.categoryId = action.payload;
     },
@@ -72,54 +64,41 @@ export const detectiveSlice = createSlice({
     setMinRating: (state, action: PayloadAction<number | null>) => {
       state.minRating = action.payload;
     },
-
     setAgeRatingOrg: (state, action: PayloadAction<number | null>) => {
       state.ageRatingOrg = action.payload;
     },
     setAgeRatingValue: (state, action: PayloadAction<number | null>) => {
       state.ageRatingValue = action.payload;
     },
-
-    // Set all filters at once (for randomizer, recent searches)
-    setAllFilters: (_, action: PayloadAction<FilterState>) => {
-      return action.payload;
-    },
-
-    // Direct array setters (for FilterPanel)
+    setAllFilters: (_state, action: PayloadAction<FilterState>) => action.payload,
     setGenreIds: (state, action: PayloadAction<number[]>) => {
       state.genreIds = action.payload;
     },
     setThemeIds: (state, action: PayloadAction<number[]>) => {
       state.themeIds = action.payload;
     },
-
-    resetFilters: () => initialState
+    resetFilters: () => initialState,
   },
 });
 
 export const {
   setSearch,
-
   setPlatformIds,
   setYearRange,
-
   toggleGenreId,
   toggleThemeId,
   setGenreIds,
   setThemeIds,
   setGameModeId,
   setPerspectiveId,
-
   setCategoryId,
   setStatusId,
   setDeveloperId,
   setMinRating,
   setAgeRatingOrg,
   setAgeRatingValue,
-
   setAllFilters,
   resetFilters,
 } = detectiveSlice.actions;
 
-// Export the reducer function to be registered in the store.
 export default detectiveSlice.reducer;

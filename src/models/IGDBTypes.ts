@@ -1,40 +1,35 @@
-/**
- * src/models/IGDBTypes.ts
- *
- * This file defines the exact shape of the data returned by the IGDB API.
- * It strictly follows the snake_case used by IGDB.
- */
-
-// Define the interface for Image objects (used for covers and screenshots).
 export interface IGDBNamedItem {
   id: number;
   name: string;
 }
 
 export interface IGDBImage {
-  id: number;
-  // Note: IGDB often returns URLs without the 'https:' protocol prefix.
+  id?: number;
   url: string;
 }
 
-// Define the interface for Company objects (Developers and Publishers).
 export interface IGDBCompany {
   id: number;
   developer: boolean;
   publisher: boolean;
   porting: boolean;
   supporting: boolean;
-  company: IGDBNamedItem;
+  company?: IGDBNamedItem;
 }
 
-// Defines the main interface representing a Game in the IGDB database.
+export interface IGDBAgeRating {
+  id: number;
+  organization: number;
+  rating_category: number;
+}
+
 export interface IGDBGame {
   id: number;
   name: string;
   summary?: string;
   storyline?: string;
   first_release_date?: number;
-  category: number;
+  category?: number;
   status?: number;
   total_rating?: number;
   cover?: IGDBImage;
@@ -46,10 +41,10 @@ export interface IGDBGame {
   player_perspectives?: IGDBNamedItem[];
   keywords?: IGDBNamedItem[];
   involved_companies?: IGDBCompany[];
-  age_ratings?: {
-    id: number;
-    organization: number;
-    rating_category: number;
-  }[];
+  age_ratings?: IGDBAgeRating[];
   alternative_names?: IGDBNamedItem[];
+}
+
+export interface ScoredIGDBGame extends IGDBGame {
+  match_score: number;
 }

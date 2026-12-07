@@ -1,134 +1,166 @@
-/**
- * src/api/client.ts
- *
- * The main communication channel between the React App and the Vercel Proxy.
- */
-
-import axios, { AxiosError } from 'axios';
-import type { FilterState, GameResult } from '@/models/AppTypes';
-import type { FiltersResponse } from '@/models/SearchFilters';
-import type { IGDBGame } from '@/models/IGDBTypes';
+import { env } from '@/config/env';
 import i18n from '@/config/i18n';
+import type { FilterState, GameResult } from '@/models/AppTypes';
+import type { IGDBCompany, IGDBGame, IGDBNamedItem, ScoredIGDBGame } from '@/models/IGDBTypes';
+import type { FiltersResponse } from '@/models/SearchFilters';
 
-interface ScoredIGDBGame extends IGDBGame {
-  match_score: number;
+const REQUEST_TIMEOUT_MS = 30_000;
+
+export class ApiError extends Error {
+  public readonly status: number;
+
+  public constructor(message: string, status: number, options?: ErrorOptions) {
+    super(message, options);
+    this.name = 'ApiError';
+    this.status = status;
+  }
 }
 
-const agent = axios.create({
-  baseURL: '/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  timeout: 30000, // 30s to allow for translation + IGDB query
-});
-
-agent.interceptors.response.use(
-  (response) => response,
-  (error: AxiosError) => {
-    if (error.response) {
-      if (error.response.status === 429) {
-        console.error('SYSTEM OVERLOAD: Too many detectives searching at once.');
-        return Promise.reject(new Error('Rate limit exceeded. Please wait a moment.'));
-      }      
-      if (error.response.status >= 500) {
-        console.error('PROXY FAILURE: The Vercel function crashed.');
-      }
-    }
-    return Promise.reject(error);
+const buildJsonHeaders = (extraHeaders?: HeadersInit): Headers => {
+  const headers = new Headers(extraHeaders);
+  if (!headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
   }
-);
+  return headers;
+};
 
-export const mapIGDBGameToGameResult = (game: IGDBGame & { match_score?: number }): GameResult => {
-  const year = game.first_release_date
-    ? new Date(game.first_release_date * 1000).getFullYear()
-    : undefined;
+const requestJson = async <T>(path: string, init?: RequestInit): Promise<T> => {
+  try {
+    const response = await fetch(`${env.API_URL}${path}`, {
+      ...init,
+      headers: buildJsonHeaders(init?.headers),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
 
-  const firstReleaseDate = game.first_release_date
-    ? new Date(game.first_release_date * 1000).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      })
-    : undefined;
+    if (!response.ok) {
+      if (response.status === 429) {
+        throw new ApiError('Rate limit exceeded. Please wait a moment.', 429);
+      }
+      if (response.status >= 500) {
+        throw new ApiError('Server error while loading data.', response.status);
+      }
+      throw new ApiError(`Request failed with status ${response.status}`, response.status);
+    }
 
-  const coverUrl = game.cover?.url
-    ? `https:${game.cover.url.replace('t_thumb', 't_cover_big')}`
-    : undefined;
+    return (await response.json()) as T;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Network request failed', 0, { cause: error });
+  }
+};
 
-  const platformNames = game.platforms?.map((p) => p.name) || [];
-  const genreNames = game.genres?.map((g) => g.name) || [];
-  
-  const companyNames = game.involved_companies?.map((c) => {
-    const roles: string[] = [];
-    if (c.developer) roles.push('Developer');
-    if (c.publisher) roles.push('Publisher');
-    if (c.porting) roles.push('Porting');
-    if (c.supporting) roles.push('Supporting');
-    return roles.length > 0 ? `${c.company.name} (${roles.join(', ')})` : c.company.name;
-  }) || [];
+const extractNames = (items: readonly IGDBNamedItem[] | undefined): string[] =>
+  items?.map((item) => item.name) ?? [];
 
-  const screenshotUrls = game.screenshots?.map((s) =>
-    `https:${s.url.replace('t_thumb', 't_1080p')}`
-  ) || [];
+const formatCompanyLabel = (entry: IGDBCompany): string | null => {
+  const companyName = entry.company?.name;
+  if (!companyName) {
+    return null;
+  }
+  const roles: string[] = [];
+  if (entry.developer) roles.push('Developer');
+  if (entry.publisher) roles.push('Publisher');
+  if (entry.porting) roles.push('Porting');
+  if (entry.supporting) roles.push('Supporting');
+  return roles.length > 0 ? `${companyName} (${roles.join(', ')})` : companyName;
+};
 
-  const themeNames = game.themes?.map((t) => t.name) || [];
-  const modeNames = game.game_modes?.map((m) => m.name) || [];
-  const perspectiveNames = game.player_perspectives?.map((p) => p.name) || [];
-  const keywords = game.keywords?.map((k) => k.name) || [];
-  const totalRating = game.total_rating ? Math.round(game.total_rating) : undefined;
-  const alternativeNames = game.alternative_names?.map(an => an.name) || [];
-  const ageRatings = game.age_ratings?.map((ar) => ({
-      id: ar.id,
-      category: ar.organization,
-      rating: ar.rating_category
-    })) || [];
+const extractCompanies = (entries: readonly IGDBCompany[] | undefined): string[] =>
+  (entries ?? []).map(formatCompanyLabel).filter((label): label is string => label !== null);
+
+const formatReleaseInfo = (
+  timestamp: number | undefined,
+): { year: number | undefined; firstReleaseDate: string | undefined } => {
+  if (timestamp === undefined) {
+    return { year: undefined, firstReleaseDate: undefined };
+  }
+  const date = new Date(timestamp * 1000);
+  return {
+    year: date.getFullYear(),
+    firstReleaseDate: date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }),
+  };
+};
+
+const toCoverUrl = (url: string | undefined): string | undefined =>
+  url ? `https:${url.replace('t_thumb', 't_cover_big')}` : undefined;
+
+const toScreenshotUrls = (game: IGDBGame): string[] =>
+  (game.screenshots ?? []).map((shot) => `https:${shot.url.replace('t_thumb', 't_1080p')}`);
+
+const toAgeRatings = (game: IGDBGame): GameResult['ageRatings'] =>
+  (game.age_ratings ?? []).map((item) => ({
+    id: item.id,
+    category: item.organization,
+    rating: item.rating_category,
+  }));
+
+export const mapIGDBGameToGameResult = (
+  game: IGDBGame & { match_score?: number | undefined },
+): GameResult => {
+  const { year, firstReleaseDate } = formatReleaseInfo(game.first_release_date);
 
   return {
     id: game.id,
     title: game.name,
-    ageRatings: ageRatings,
-    alternativeNames: alternativeNames,
+    ageRatings: toAgeRatings(game),
+    alternativeNames: extractNames(game.alternative_names),
     category: game.category ?? 0,
-    companies: companyNames,
-    coverUrl: coverUrl,
-    firstReleaseDate: firstReleaseDate,
-    gameModes: modeNames,
-    genres: genreNames,
-    keywords: keywords,
-    matchScore: game.match_score || 0,
-    perspectives: perspectiveNames,
-    platforms: platformNames,
-    rating: totalRating,
-    screenshots: screenshotUrls,
+    companies: extractCompanies(game.involved_companies),
+    coverUrl: toCoverUrl(game.cover?.url),
+    firstReleaseDate,
+    gameModes: extractNames(game.game_modes),
+    genres: extractNames(game.genres),
+    keywords: extractNames(game.keywords),
+    matchScore: game.match_score ?? 0,
+    perspectives: extractNames(game.player_perspectives),
+    platforms: extractNames(game.platforms),
+    rating: game.total_rating !== undefined ? Math.round(game.total_rating) : undefined,
+    screenshots: toScreenshotUrls(game),
     status: game.status ?? 0,
     storyline: game.storyline,
     summary: game.summary,
-    themes: themeNames,
-    year: year,
+    themes: extractNames(game.themes),
+    year,
   };
 };
 
 export const searchGames = async (filters: FilterState): Promise<GameResult[]> => {
-  const payload = {
-    ...filters,
-    uiLanguage: i18n.language || 'en',
-  };
-  
-  const { data } = await agent.post<ScoredIGDBGame[]>('/search', payload);
-
+  const data = await requestJson<ScoredIGDBGame[]>('/search', {
+    method: 'POST',
+    body: JSON.stringify({
+      ...filters,
+      uiLanguage: i18n.language || 'en',
+    }),
+  });
   return data.map(mapIGDBGameToGameResult);
 };
 
 export const fetchGameById = async (id: number): Promise<GameResult> => {
-  const { data } = await agent.get<IGDBGame>(`/game?id=${id}`);
+  const data = await requestJson<IGDBGame>(`/game?id=${id}`, {
+    method: 'GET',
+  });
   return mapIGDBGameToGameResult(data);
 };
 
-export const findFilters = async (description: string): Promise<FiltersResponse> => {
-  const { data } = await agent.post<FiltersResponse>('/filters', {
-    description,
-    uiLanguage: i18n.language || 'en',
+export const findFilters = async (description: string): Promise<FiltersResponse> =>
+  await requestJson<FiltersResponse>('/filters', {
+    method: 'POST',
+    body: JSON.stringify({
+      description,
+      uiLanguage: i18n.language || 'en',
+    }),
   });
 
-  return data;
+export const translateGameText = async (text: string, targetLang: string): Promise<string> => {
+  const data = await requestJson<{ translatedText?: string }>('/translate', {
+    method: 'POST',
+    body: JSON.stringify({ text, targetLang }),
+  });
+  return data.translatedText ?? '';
 };

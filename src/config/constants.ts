@@ -1,20 +1,8 @@
-/**
- * src/config/constants.ts
- * * Static data used across the application.
- * These IDs correspond strictly to the IGDB database IDs.
- * Hardcoded to save API calls for data that rarely changes.
- */
-
-export const PLATFORMS = [
-  // === PRIORITY PLATFORMS (Most searched for old games) ===
-
-  // --- PC/Computing ---
+export const PLATFORMS = [
   { id: 6, name: 'PC (Microsoft Windows)' },
   { id: 13, name: 'DOS' },
   { id: 3, name: 'Linux' },
-  { id: 82, name: 'Web browser' },
-
-  // --- Nintendo (oldest first) ---
+  { id: 82, name: 'Web browser' },
   { id: 18, name: 'Nintendo Entertainment System' },
   { id: 99, name: 'Family Computer' },
   { id: 33, name: 'Game Boy' },
@@ -34,9 +22,7 @@ export const PLATFORMS = [
   { id: 51, name: 'Family Computer Disk System' },
   { id: 416, name: '64DD' },
   { id: 159, name: 'Nintendo DSi' },
-  { id: 137, name: 'New Nintendo 3DS' },
-
-  // --- Sega (oldest first) ---
+  { id: 137, name: 'New Nintendo 3DS' },
   { id: 64, name: 'Sega Master System/Mark III' },
   { id: 29, name: 'Sega Mega Drive/Genesis' },
   { id: 35, name: 'Sega Game Gear' },
@@ -45,9 +31,7 @@ export const PLATFORMS = [
   { id: 32, name: 'Sega Saturn' },
   { id: 23, name: 'Dreamcast' },
   { id: 84, name: 'SG-1000' },
-  { id: 482, name: 'Sega CD 32X' },
-
-  // --- PlayStation (oldest first) ---
+  { id: 482, name: 'Sega CD 32X' },
   { id: 7, name: 'PlayStation' },
   { id: 8, name: 'PlayStation 2' },
   { id: 38, name: 'PlayStation Portable' },
@@ -57,9 +41,7 @@ export const PLATFORMS = [
   { id: 167, name: 'PlayStation 5' },
   { id: 390, name: 'PlayStation VR2' },
   { id: 165, name: 'PlayStation VR' },
-  { id: 441, name: 'PocketStation' },
-
-  // --- Atari (oldest first) ---
+  { id: 441, name: 'PocketStation' },
   { id: 59, name: 'Atari 2600' },
   { id: 66, name: 'Atari 5200' },
   { id: 60, name: 'Atari 7800' },
@@ -67,15 +49,11 @@ export const PLATFORMS = [
   { id: 63, name: 'Atari ST/STE' },
   { id: 61, name: 'Atari Lynx' },
   { id: 62, name: 'Atari Jaguar' },
-  { id: 410, name: 'Atari Jaguar CD' },
-
-  // --- Xbox ---
+  { id: 410, name: 'Atari Jaguar CD' },
   { id: 11, name: 'Xbox' },
   { id: 12, name: 'Xbox 360' },
   { id: 49, name: 'Xbox One' },
-  { id: 169, name: 'Xbox Series X|S' },
-
-  // --- Mobile ---
+  { id: 169, name: 'Xbox Series X|S' },
   { id: 34, name: 'Android' },
   { id: 39, name: 'iOS' },
   { id: 14, name: 'Mac' },
@@ -83,11 +61,7 @@ export const PLATFORMS = [
   { id: 74, name: 'Windows Phone' },
   { id: 73, name: 'BlackBerry OS' },
   { id: 405, name: 'Windows Mobile' },
-  { id: 417, name: 'Palm OS' },
-
-  // === REMAINING PLATFORMS ===
-
-  // --- 1st gen (1972–1980) ---
+  { id: 417, name: 'Palm OS' },
   { id: 88, name: 'Odyssey' },
   { id: 140, name: 'AY-3-8500' },
   { id: 145, name: 'AY-3-8603' },
@@ -98,9 +72,7 @@ export const PLATFORMS = [
   { id: 144, name: 'AY-3-8710' },
   { id: 143, name: 'AY-3-8760' },
   { id: 142, name: 'PC-50X Family' },
-  { id: 505, name: 'Elektor TV Games Computer' },
-
-  // --- 2nd gen (1976–1992) ---
+  { id: 505, name: 'Elektor TV Games Computer' },
   { id: 127, name: 'Fairchild Channel F' },
   { id: 59, name: 'Atari 2600' },
   { id: 91, name: 'Bally Astrocade' },
@@ -118,9 +90,7 @@ export const PLATFORMS = [
   { id: 90, name: 'Commodore PET' },
   { id: 71, name: 'Commodore VIC-20' },
   { id: 85, name: 'Donner Model 30' },
-  { id: 100, name: 'Analogue electronics' },
-
-  // --- 3rd gen (1983–2003) ---
+  { id: 100, name: 'Analogue electronics' },
   { id: 376, name: 'Epoch Super Cassette Vision' },
   { id: 25, name: 'Amstrad CPC' },
   { id: 69, name: 'BBC Microcomputer System' },
@@ -133,9 +103,7 @@ export const PLATFORMS = [
   { id: 112, name: 'Microcomputer' },
   { id: 26, name: 'ZX Spectrum' },
   { id: 373, name: 'Sinclair ZX81' },
-  { id: 152, name: 'FM-7' },
-
-  // --- 4th gen (1987–2004) ---
+  { id: 152, name: 'FM-7' },
   { id: 86, name: 'TurboGrafx-16/PC Engine' },
   { id: 128, name: 'PC Engine SuperGrafx' },
   { id: 150, name: 'Turbografx-16/PC Engine CD' },
@@ -151,9 +119,7 @@ export const PLATFORMS = [
   { id: 125, name: 'PC-8800 Series' },
   { id: 149, name: 'PC-9800 Series' },
   { id: 121, name: 'Sharp X68000' },
-  { id: 77, name: 'Sharp X1' },
-
-  // --- 5th gen (1993–2006) ---
+  { id: 77, name: 'Sharp X1' },
   { id: 50, name: '3DO Interactive Multiplayer' },
   { id: 114, name: 'Amiga CD32' },
   { id: 380, name: 'Casio Loopy' },
@@ -167,9 +133,7 @@ export const PLATFORMS = [
   { id: 118, name: 'FM Towns' },
   { id: 158, name: 'Commodore CDTV' },
   { id: 378, name: 'Gamate' },
-  { id: 475, name: 'R-Zone' },
-
-  // --- 6th gen (1998–2015) ---
+  { id: 475, name: 'R-Zone' },
   { id: 119, name: 'Neo Geo Pocket' },
   { id: 120, name: 'Neo Geo Pocket Color' },
   { id: 57, name: 'WonderSwan' },
@@ -178,13 +142,9 @@ export const PLATFORMS = [
   { id: 42, name: 'N-Gage' },
   { id: 44, name: 'Tapwave Zodiac' },
   { id: 440, name: 'Visual Memory Unit / Visual Memory System' },
-  { id: 240, name: 'Zeebo' },
-
-  // --- 7th gen (2004–2017) ---
+  { id: 240, name: 'Zeebo' },
   { id: 306, name: 'Satellaview' },
-  { id: 439, name: 'V.Smile' },
-
-  // --- 8th gen (2011–PRESENTE) ---
+  { id: 439, name: 'V.Smile' },
   { id: 72, name: 'Ouya' },
   { id: 170, name: 'Google Stadia' },
   { id: 203, name: 'DUPLICATE Stadia' },
@@ -192,15 +152,9 @@ export const PLATFORMS = [
   { id: 381, name: 'Playdate' },
   { id: 132, name: 'Amazon Fire TV' },
   { id: 389, name: 'AirConsole' },
-  { id: 164, name: 'Daydream' },
-
-  // --- 9th gen (2020–PRESENTE) ---
+  { id: 164, name: 'Daydream' },
   { id: 471, name: 'Meta Quest 3' },
-  { id: 472, name: 'visionOS' },
-
-
-
-  // --- VR ---
+  { id: 472, name: 'visionOS' },
   { id: 386, name: 'Meta Quest 2' },
   { id: 384, name: 'Oculus Quest' },
   { id: 385, name: 'Oculus Rift' },
@@ -208,14 +162,10 @@ export const PLATFORMS = [
   { id: 162, name: 'Oculus VR' },
   { id: 163, name: 'SteamVR' },
   { id: 161, name: 'Windows Mixed Reality' },
-  { id: 388, name: 'Gear VR' },
-
-  // --- Arcade ---
+  { id: 388, name: 'Gear VR' },
   { id: 52, name: 'Arcade' },
   { id: 135, name: 'Hyper Neo Geo 64' },
-  { id: 372, name: 'OOParts' },
-
-  // --- classic microcomputers ---
+  { id: 372, name: 'OOParts' },
   { id: 116, name: 'Acorn Archimedes' },
   { id: 134, name: 'Acorn Electron' },
   { id: 154, name: 'Amstrad PCW' },
@@ -238,9 +188,7 @@ export const PLATFORMS = [
   { id: 108, name: 'PDP-11' },
   { id: 103, name: 'PDP-7' },
   { id: 97, name: 'PDP-8' },
-  { id: 237, name: 'Sol-20' },
-
-  // --- Education and others ---
+  { id: 237, name: 'Sol-20' },
   { id: 339, name: 'Sega Pico' },
   { id: 507, name: 'Advanced Pico Beena' },
   { id: 412, name: 'Leapster' },
@@ -344,54 +292,41 @@ export const AGE_RATING_ORGANIZATIONS = [
   { id: 7, name: 'ACB' },
 ];
 
-export const AGE_RATING_VALUES = [
-  // ESRB (Organization 1)
+export const AGE_RATING_VALUES = [
   { id: 1, name: 'RP' },
   { id: 2, name: 'EC' },
   { id: 3, name: 'E' },
   { id: 4, name: 'E10+' },
   { id: 5, name: 'T' },
   { id: 6, name: 'M' },
-  { id: 7, name: 'AO' },
-
-  // PEGI (Organization 2)
+  { id: 7, name: 'AO' },
   { id: 8, name: '3' },
   { id: 9, name: '7' },
   { id: 10, name: '12' },
   { id: 11, name: '16' },
-  { id: 12, name: '18' },
-
-  // CERO (Organization 3)
+  { id: 12, name: '18' },
   { id: 13, name: 'A' },
   { id: 14, name: 'B' },
   { id: 15, name: 'C' },
   { id: 16, name: 'D' },
-  { id: 17, name: 'Z' },
-
-  // USK (Organization 4)
+  { id: 17, name: 'Z' },
   { id: 18, name: '0' },
   { id: 19, name: '6' },
   { id: 20, name: '12' },
   { id: 21, name: '16' },
-  { id: 22, name: '18' },
-
-  // GRAC (Organization 5)
+  { id: 22, name: '18' },
   { id: 23, name: 'ALL' },
   { id: 24, name: '12+' },
   { id: 25, name: '15+' },
   { id: 26, name: '19+' },
   { id: 40, name: '18+' },
-  { id: 27, name: 'TESTING' },
-
-  // CLASS IND (Organization 6)
+  { id: 27, name: 'TESTING' },
   { id: 28, name: 'L' },
   { id: 29, name: '10' },
   { id: 30, name: '12' },
   { id: 31, name: '14' },
   { id: 32, name: '16' },
-  { id: 33, name: '18' },
-
-  // ACB (Organization 7)
+  { id: 33, name: '18' },
   { id: 34, name: 'G' },
   { id: 35, name: 'PG' },
   { id: 36, name: 'M' },
@@ -427,10 +362,7 @@ export const GAME_STATUSES = [
   { id: 6, name: 'Cancelled' },
   { id: 7, name: 'Rumored' },
   { id: 8, name: 'Delisted' },
-];
-
-// Reverse lookups by (lowercased) name, used to resolve i18n keys (`genres.2`, `platforms.82`, ...)
-// for data that arrives from IGDB as English names (e.g. game detail badges).
+];
 const buildNameMap = (list: { id: number; name: string }[]): Map<string, number> =>
   new Map(list.map((item) => [item.name.toLowerCase().trim(), item.id]));
 

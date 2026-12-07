@@ -1,10 +1,5 @@
-/**
- * src/hooks/useRecentSearches.ts
- * 
- * Custom hook to manage recent search history in localStorage.
- */
-
-import { createContext, useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import { readStorageJson, writeStorageJson } from '@/lib/storage';
 import type { FilterState } from '@/models/AppTypes';
 
 const STORAGE_KEY = 'findthagame_recent_searches';
@@ -15,56 +10,52 @@ export interface RecentSearch {
   filters: FilterState;
   timestamp: number;
   resultCount: number;
-  isBookmarked?: boolean;
+  isBookmarked?: boolean | undefined;
 }
 
-/**
- * Comparison for FilterState to detect duplicates
- */
-const areFiltersEqual = (a: FilterState, b: FilterState): boolean => {
-  return JSON.stringify(a) === JSON.stringify(b);
+const isRecentSearchArray = (value: unknown): value is RecentSearch[] =>
+  Array.isArray(value) &&
+  value.every(
+    (entry) =>
+      typeof entry === 'object' &&
+      entry !== null &&
+      'id' in entry &&
+      'filters' in entry &&
+      'timestamp' in entry,
+  );
+
+const areFiltersEqual = (a: FilterState, b: FilterState): boolean =>
+  JSON.stringify(a) === JSON.stringify(b);
+
+const loadSearches = (): RecentSearch[] =>
+  readStorageJson(STORAGE_KEY, isRecentSearchArray, []);
+
+const saveSearches = (searches: readonly RecentSearch[]): void => {
+  writeStorageJson(STORAGE_KEY, searches);
 };
 
-/**
- * Load searches from localStorage
- */
-const loadSearches = (): RecentSearch[] => {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-};
-
-/**
- * Save searches to localStorage
- */
-const saveSearches = (searches: RecentSearch[]): void => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(searches));
-};
-
-export const RecentSearchesContext = createContext<{
+export interface UseRecentSearchesResult {
+  searches: RecentSearch[];
+  bookmarkedSearches: RecentSearch[];
   addSearch: (filters: FilterState, resultCount: number) => void;
-} | null>(null);
+  removeSearch: (id: string) => void;
+  clearAll: () => void;
+  toggleBookmark: (id: string) => void;
+  isBookmarked: (id: string) => boolean;
+}
 
-export const useRecentSearches = () => {
-  // Lazy initial state to load from localStorage
-  const [searches, setSearches] = useState<RecentSearch[]>(() => loadSearches());
+export const useRecentSearches = (): UseRecentSearchesResult => {
+  const [searches, setSearches] = useState<RecentSearch[]>(loadSearches);
 
   const addSearch = useCallback((filters: FilterState, resultCount: number) => {
     setSearches((prev) => {
-      // Remove any existing search with identical filters
-      const deduplicated = prev.filter((s) => !areFiltersEqual(s.filters, filters));
-      
-      // Create new search entry
+      const deduplicated = prev.filter((item) => !areFiltersEqual(item.filters, filters));
       const newSearch: RecentSearch = {
         id: Date.now().toString(),
         filters,
         timestamp: Date.now(),
         resultCount,
       };
-
       const updated = [newSearch, ...deduplicated].slice(0, MAX_SEARCHES);
       saveSearches(updated);
       return updated;
@@ -73,39 +64,36 @@ export const useRecentSearches = () => {
 
   const removeSearch = useCallback((id: string) => {
     setSearches((prev) => {
-      const updated = prev.filter((s) => s.id !== id);
+      const updated = prev.filter((item) => item.id !== id);
       saveSearches(updated);
       return updated;
     });
   }, []);
 
   const clearAll = useCallback(() => {
-    // Only clear non-bookmarked searches
     setSearches((prev) => {
-      const bookmarked = prev.filter((s) => s.isBookmarked);
+      const bookmarked = prev.filter((item) => Boolean(item.isBookmarked));
       saveSearches(bookmarked);
       return bookmarked;
     });
   }, []);
 
-  // Toggle bookmark status
   const toggleBookmark = useCallback((id: string) => {
     setSearches((prev) => {
-      const updated = prev.map((s) =>
-        s.id === id ? { ...s, isBookmarked: !s.isBookmarked } : s
+      const updated = prev.map((item) =>
+        item.id === id ? { ...item, isBookmarked: !item.isBookmarked } : item,
       );
       saveSearches(updated);
       return updated;
     });
   }, []);
 
-  // Check if a search is bookmarked
-  const isBookmarked = useCallback((id: string) => {
-    return searches.some((s) => s.id === id && s.isBookmarked);
-  }, [searches]);
+  const isBookmarked = useCallback(
+    (id: string) => searches.some((item) => item.id === id && Boolean(item.isBookmarked)),
+    [searches],
+  );
 
-  // Get only bookmarked searches
-  const bookmarkedSearches = searches.filter((s) => s.isBookmarked);
+  const bookmarkedSearches = searches.filter((item) => Boolean(item.isBookmarked));
 
   return {
     searches,
