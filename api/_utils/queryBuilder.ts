@@ -1,189 +1,159 @@
+import { IGDB_GAME_FIELDS } from './igdbClient.js';
 import { parseSearchTerms } from './searchUtils.js';
 
 export interface QueryParams {
   search?: string;
-
   platformId?: number;
   platformIds?: number[];
   yearRange?: [number, number];
-
   genreIds?: number[];
   themeIds?: number[];
   gameModeId?: number;
   perspectiveId?: number;
-  
   categoryId?: number;
   statusId?: number;
   developerName?: string;
   minRating?: number;
-
   ageRatingOrg?: number;
   ageRatingValue?: number;
 }
 
-// Create a custom type alias for the values the filters accept (either a single ID or a list of IDs).
-type FilterValue = number | number[]
+const stripControlChars = (value: string): string => {
+  let cleaned = '';
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    cleaned += code <= 31 || code === 127 ? ' ' : ch;
+  }
+  return cleaned.replace(/\s+/g, ' ').trim();
+};
 
-interface FilterRule {
-  key: keyof QueryParams
-  build: (val: number | number[]) => string
-}
+export const escapeApicalypseString = (value: string): string =>
+  stripControlChars(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 
-// Field list for IGDB queries
-const FIELDS_LIST = [
-  'name',
-  'summary',
-  'storyline',
-  'first_release_date',
-  'total_rating',
-  'category',
-  'status', 
-  'cover.url',
-  // screenshots.url fetched separately for top results
-  'platforms.name',
-  'genres.name',
-  'themes.name',
-  'game_modes.name',
-  'player_perspectives.name',
-  'keywords.name',
-  'alternative_names.name',
-  'involved_companies.company.name',
-  'involved_companies.developer',
-  'involved_companies.publisher',
-  'involved_companies.porting',
-  'involved_companies.supporting',
-  'age_ratings.organization',
-  'age_ratings.rating_category'
-].join(', ');
+const appendArrayClauses = (params: QueryParams, clauses: string[]): void => {
+  const arrayFilters: readonly [number[] | undefined, string][] = [
+    [params.platformIds, 'platforms'],
+    [params.genreIds, 'genres'],
+    [params.themeIds, 'themes'],
+  ];
 
-/**
- * Builds filter (non-text) where clauses from query params.
- * These are used by both Strict and Broad queries.
- */
+  for (const [ids, field] of arrayFilters) {
+    if (ids !== undefined && ids.length > 0) {
+      clauses.push(`${field} = (${ids.join(',')})`);
+    }
+  }
+};
+
+const appendScalarClauses = (params: QueryParams, clauses: string[]): void => {
+  if (params.gameModeId !== undefined) {
+    clauses.push(`game_modes = (${params.gameModeId})`);
+  }
+  if (params.perspectiveId !== undefined) {
+    clauses.push(`player_perspectives = (${params.perspectiveId})`);
+  }
+  if (params.categoryId !== undefined) {
+    clauses.push(
+      params.categoryId === 0
+        ? '(category = 0 | category = null)'
+        : `game_type = (${params.categoryId})`,
+    );
+  }
+  if (params.statusId !== undefined) {
+    clauses.push(
+      params.statusId === 0 ? '(status = 0 | status = null)' : `status = (${params.statusId})`,
+    );
+  }
+  if (params.minRating !== undefined) {
+    clauses.push(`total_rating >= ${params.minRating}`);
+  }
+  if (params.ageRatingOrg !== undefined) {
+    clauses.push(`age_ratings.organization = (${params.ageRatingOrg})`);
+  }
+  if (params.ageRatingValue !== undefined) {
+    clauses.push(`age_ratings.rating_category = (${params.ageRatingValue})`);
+  }
+};
+
 const buildFilterClauses = (params: QueryParams): string[] => {
-  const whereClauses: string[] = [];
+  const clauses: string[] = [];
 
   if (params.developerName) {
-    whereClauses.push(`involved_companies.company.name ~ *"${params.developerName}"*`);
+    const escapedDev = escapeApicalypseString(params.developerName);
+    if (escapedDev.length > 0) {
+      clauses.push(`involved_companies.company.name ~ *"${escapedDev}"*`);
+    }
   }
 
-  if (params.yearRange) {
+  if (params.yearRange !== undefined) {
     const [startYear, endYear] = params.yearRange;
     const startTimestamp = Math.floor(new Date(`${startYear}-01-01`).getTime() / 1000);
     const endTimestamp = Math.floor(new Date(`${endYear}-12-31`).getTime() / 1000);
-    whereClauses.push(`first_release_date >= ${startTimestamp}`);
-    whereClauses.push(`first_release_date <= ${endTimestamp}`);
+    clauses.push(`first_release_date >= ${startTimestamp}`);
+    clauses.push(`first_release_date <= ${endTimestamp}`);
   }
 
-  const filterMap: FilterRule[] = [
-    { key: 'platformIds', build: (v) => `platforms = (${(v as number[]).join(',')})` },
-    { key: 'genreIds', build: (v) => `genres = (${(v as number[]).join(',')})` },
-    { key: 'themeIds', build: (v) => `themes = (${(v as number[]).join(',')})` },
-    { key: 'gameModeId', build: (v) => `game_modes = (${v})` },
-    { key: 'perspectiveId', build: (v) => `player_perspectives = (${v})` },
-    { key: 'categoryId', build: (v) => v === 0 ? `(category = 0 | category = null)` : `game_type = (${v})` },
-    { key: 'statusId', build: (v) => v === 0 ? `(status = 0 | status = null)` : `status = (${v})` },
-    { key: 'minRating', build: (v) => `total_rating >= ${v}` },
-    { key: 'ageRatingOrg', build: (v) => `age_ratings.organization = (${v})` },
-    { key: 'ageRatingValue', build: (v) => `age_ratings.rating_category = (${v})` }
-  ];
-
-  filterMap.forEach((rule) => {
-    const value = params[rule.key];
-    if (value !== undefined && value !== null) {
-      if (Array.isArray(value) && value.length === 0) {
-        return;
-      }
-      whereClauses.push(rule.build(value as FilterValue));
-    }
-  });
-
-  return whereClauses;
+  appendArrayClauses(params, clauses);
+  appendScalarClauses(params, clauses);
+  return clauses;
 };
 
-/**
- * Builds text search clauses for the Broad query.
- * Searches individual keywords (NOT the full phrase).
- */
+const FIRST_KEYWORD_FIELDS = ['name', 'alternative_names.name', 'summary', 'keywords.name'] as const;
+const SECOND_KEYWORD_FIELDS = ['name', 'alternative_names.name', 'keywords.name'] as const;
+const LATER_KEYWORD_FIELDS = ['keywords.name'] as const;
+
+const fieldsForKeywordIndex = (index: number): readonly string[] => {
+  if (index === 0) return FIRST_KEYWORD_FIELDS;
+  if (index === 1) return SECOND_KEYWORD_FIELDS;
+  return LATER_KEYWORD_FIELDS;
+};
+
 const buildBroadTextClauses = (searchTerm: string): string[] => {
   const keywords = parseSearchTerms(searchTerm);
-  if (keywords.length === 0) return [];
+  if (keywords.length === 0) {
+    return [];
+  }
 
-  // 1st keyword: thorough search (no storyline)
-  const firstKeywordFields = ['name', 'alternative_names.name', 'summary', 'keywords.name'];
-  // 2nd keyword: name, alt, and keywords
-  const secondKeywordFields = ['name', 'alternative_names.name', 'keywords.name'];
-  // 3rd+ keywords: only keywords.name
-  const laterKeywordFields = ['keywords.name'];
-
-  const allClauses: string[] = [];
-
-  // NOTE: We deliberately skip the full phrase clause here.
-  // The full phrase is handled by the Strict query using IGDB's `search` param.
-
-  // Add individual keyword clauses
+  const allClauses = new Set<string>();
   keywords.forEach((keyword, index) => {
-    const escapedKeyword = keyword.replace(/"/g, '\\"');
-    let fields: string[];
-    if (index === 0) {
-      fields = firstKeywordFields;
-    } else if (index === 1) {
-      fields = secondKeywordFields;
-    } else {
-      fields = laterKeywordFields;
+    const escapedKeyword = escapeApicalypseString(keyword);
+    if (escapedKeyword.length === 0) {
+      return;
     }
-    
-    fields.forEach(field => {
-      allClauses.push(`${field} ~ *"${escapedKeyword}"*`);
-    });
+    for (const field of fieldsForKeywordIndex(index)) {
+      allClauses.add(`${field} ~ *"${escapedKeyword}"*`);
+    }
   });
 
-  return [...new Set(allClauses)];
+  return [...allClauses];
 };
 
-/**
- * Converts QueryParams into the raw text string for IGDB.
- * Returns a multi-query string if search term exists, otherwise a single query.
- */
+const formatSubQuery = (name: string, whereClauses: readonly string[], limit: number): string => {
+  const lines = [`query games "${name}" {`, `\tfields ${IGDB_GAME_FIELDS};`];
+  if (whereClauses.length > 0) {
+    lines.push(`\twhere ${whereClauses.join(' & ')};`);
+  }
+  lines.push(`\tlimit ${limit};`, '};');
+  return lines.join('\n');
+};
+
 export const buildIgdbQuery = (params: QueryParams): string => {
   const filterClauses = buildFilterClauses(params);
 
-  // If NO search term, return a single query with limit 200
   if (!params.search) {
     const whereString = filterClauses.length > 0 ? `where ${filterClauses.join(' & ')};` : '';
-    return `fields ${FIELDS_LIST}; ${whereString} limit 200;`;
+    return `fields ${IGDB_GAME_FIELDS}; ${whereString} limit 200;`;
   }
 
-  // If search term EXISTS, return a multi-query
-  const escapedSearch = params.search.replace(/"/g, '\\"');
-
-  // Query 1: Strict (searches the FULL PHRASE in name and alt_names)
-  // Note: We use 'where' with name match instead of 'search' because 'search' is not supported in multiquery
+  const escapedSearch = escapeApicalypseString(params.search);
   const strictTextClause = `(name ~ *"${escapedSearch}"* | alternative_names.name ~ *"${escapedSearch}"*)`;
-  const strictClauses = [...filterClauses, strictTextClause];
-  const strictWhere = `\twhere ${strictClauses.join(' & ')};`;
-  const query1Parts = [
-    `query games "Strict" {`,
-    `\tfields ${FIELDS_LIST};`,
-    strictWhere,
-    `\tlimit 100;`,
-    `};`
-  ].filter(line => line.trim()).join('\n');
+  const strictQuery = formatSubQuery('Strict', [...filterClauses, strictTextClause], 100);
 
-  // Query 2: Broad (uses keyword-based matching, NO full phrase)
   const broadTextClauses = buildBroadTextClauses(params.search);
-  const allBroadClauses = [...filterClauses];
-  if (broadTextClauses.length > 0) {
-    allBroadClauses.push(`(${broadTextClauses.join(' | ')})`);
-  }
-  const broadWhere = allBroadClauses.length > 0 ? `\twhere ${allBroadClauses.join(' & ')};` : '';
-  const query2Parts = [
-    `query games "Broad" {`,
-    `\tfields ${FIELDS_LIST};`,
-    broadWhere,
-    `\tlimit 300;`,
-    `};`
-  ].filter(line => line.trim()).join('\n');
+  const allBroadClauses =
+    broadTextClauses.length > 0
+      ? [...filterClauses, `(${broadTextClauses.join(' | ')})`]
+      : [...filterClauses];
+  const broadQuery = formatSubQuery('Broad', allBroadClauses, 300);
 
-  return `${query1Parts}\n\n${query2Parts}`;
+  return `${strictQuery}\n\n${broadQuery}`;
 };
