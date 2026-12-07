@@ -82,7 +82,19 @@ describe('API trust boundaries', () => {
       headers: {},
     });
     await gameHandler(noOrigin.req, noOrigin.res);
-    expect(noOrigin.state.headers['access-control-allow-origin']).not.toBe('*');
+    expect(noOrigin.state.headers['access-control-allow-origin']).toBeUndefined();
+    expect(noOrigin.state.headers['access-control-allow-credentials']).toBeUndefined();
+
+    for (const disallowedOrigin of ['https://evil.example', 'null']) {
+      const blocked = createMockReqRes({
+        method: 'OPTIONS',
+        headers: { origin: disallowedOrigin },
+      });
+      await gameHandler(blocked.req, blocked.res);
+      expect(blocked.state.headers['access-control-allow-origin']).toBeUndefined();
+      expect(blocked.state.headers['access-control-allow-credentials']).toBeUndefined();
+      expect(blocked.state.headers.vary).toBe('Origin');
+    }
   });
 
   it('rejects non-allowlisted targetLang and handles OPTIONS on /api/translate without GROQ_API_KEY', async () => {

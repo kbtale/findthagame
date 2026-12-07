@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-const ALLOWED_ORIGINS = new Set([
-  'http://localhost:5173',
-  'https://findthagame.vercel.app',
-  'https://findthagame.com',
-  'https://www.findthagame.com',
+const ALLOWED_ORIGINS = new Map<string, string>([
+  ['http://localhost:5173', 'http://localhost:5173'],
+  ['https://findthagame.vercel.app', 'https://findthagame.vercel.app'],
+  ['https://findthagame.com', 'https://findthagame.com'],
+  ['https://www.findthagame.com', 'https://www.findthagame.com'],
 ]);
 
 const ALLOWED_HEADERS =
@@ -28,14 +28,12 @@ export const applyCorsHeaders = (
   methods: readonly string[],
 ): void => {
   const origin = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+  const allowedOrigin = origin !== undefined ? ALLOWED_ORIGINS.get(origin) : undefined;
 
-  if (origin !== undefined && ALLOWED_ORIGINS.has(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
+  if (allowedOrigin !== undefined) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
-    res.setHeader('Vary', 'Origin');
-  } else if (origin !== undefined) {
-    res.setHeader('Access-Control-Allow-Origin', 'null');
-    res.setHeader('Vary', 'Origin');
   }
 
   res.setHeader('Access-Control-Allow-Methods', methods.join(','));
