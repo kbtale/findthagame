@@ -1,82 +1,65 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { findFilters } from '@/api/client';
-import type { FiltersResponse } from '@/models/SearchFilters';
-import type { FilterState } from '@/models/AppTypes';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { PencilLine } from 'lucide-react';
+import { findFilters } from '@/api/client';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { readSessionString, writeSessionString } from '@/lib/storage';
+import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
 
 interface DescribeGameProps {
   onDescribed: (result: FiltersResponse) => void;
   compact?: boolean;
-  onSearch?: (filters: Partial<FilterState>, search: string) => void;
+  onSearch?: ((filters: SearchFilters, search: string) => void) | undefined;
 }
+
+type ParseUiState =
+  | { status: 'idle' }
+  | { status: 'parsing' }
+  | { status: 'error'; message: string };
 
 const DRAFT_KEY = 'ftg-describe-draft';
 
-const readDraft = () => {
-  try {
-    return sessionStorage.getItem(DRAFT_KEY) ?? '';
-  } catch {
-    return '';
-  }
-};
+interface DescribeFormProps {
+  compact: boolean;
+  description: string;
+  parseState: ParseUiState;
+  onDescriptionChange: (value: string) => void;
+  onSubmit: () => void;
+}
 
-export const DescribeGame = ({ onDescribed, compact = false, onSearch }: DescribeGameProps) => {
+const DescribeForm = ({
+  compact,
+  description,
+  parseState,
+  onDescriptionChange,
+  onSubmit,
+}: DescribeFormProps): ReactNode => {
   const { t } = useTranslation();
-  const [description, setDescription] = useState(readDraft);
-  const [isParsing, setIsParsing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [isModalOpen, setModalOpen] = useState(false);
+  const isParsing = parseState.status === 'parsing';
 
-  const handleDescriptionChange = (value: string) => {
-    setDescription(value);
-    try {
-      sessionStorage.setItem(DRAFT_KEY, value);
-    } catch {
-      // storage unavailable, the draft simply will not survive navigation
-    }
-  };
-
-  const handleDescribe = async () => {
-    const text = description.trim();
-    if (!text || isParsing) return;
-
-    setIsParsing(true);
-    setError(null);
-
-    try {
-      const result = await findFilters(text);
-      onDescribed(result);
-      setModalOpen(false);
-
-      // Parsing finished, so run the search right away. The user pressed
-      // Search, so they get a search, wherever the box is rendered.
-      onSearch?.(result.filters, result.search || result.filters.search || '');
-    } catch {
-      setError(t('describe.error'));
-    } finally {
-      setIsParsing(false);
-    }
-  };
-
-  const form = (
+  return (
     <>
       {!compact && (
         <label className="text-xs font-heading uppercase tracking-widest mb-2 block">
           {t('describe.title')}
         </label>
       )}
-
       <Textarea
         value={description}
-        onChange={(e) => handleDescriptionChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            void handleDescribe();
+        onChange={(event) => onDescriptionChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            onSubmit();
           }
         }}
         placeholder={t('describe.placeholder')}
@@ -85,26 +68,75 @@ export const DescribeGame = ({ onDescribed, compact = false, onSearch }: Describ
         autoFocus={compact}
         className="resize-y shadow-shadow"
       />
-
       <div className="mt-2">
         <Button
-          onClick={handleDescribe}
+          onClick={onSubmit}
           disabled={isParsing || description.trim().length === 0}
           className="w-full"
         >
           {isParsing ? t('describe.parsing') : t('describe.button')}
         </Button>
       </div>
-
-      {error && <p className="mt-2 text-sm font-heading">{error}</p>}
+      {parseState.status === 'error' && (
+        <p className="mt-2 text-sm font-heading">{parseState.message}</p>
+      )}
     </>
+  );
+};
+
+export const DescribeGame = ({
+  onDescribed,
+  compact = false,
+  onSearch,
+}: DescribeGameProps): ReactNode => {
+  const { t } = useTranslation();
+  const [description, setDescription] = useState(() => readSessionString(DRAFT_KEY));
+  const [parseState, setParseState] = useState<ParseUiState>({ status: 'idle' });
+  const [isModalOpen, setModalOpen] = useState(false);
+
+  const handleDescriptionChange = (value: string) => {
+    setDescription(value);
+    writeSessionString(DRAFT_KEY, value);
+  };
+
+  const handleDescribe = async () => {
+    const text = description.trim();
+    if (text.length === 0 || parseState.status === 'parsing') return;
+
+    setParseState({ status: 'parsing' });
+    try {
+      const result = await findFilters(text);
+      onDescribed(result);
+      setModalOpen(false);
+      setParseState({ status: 'idle' });
+      const resolvedSearch =
+        result.search.length > 0 ? result.search : (result.filters.search ?? '');
+      onSearch?.(result.filters, resolvedSearch);
+    } catch {
+      setParseState({ status: 'error', message: t('describe.error') });
+    }
+  };
+
+  const formNode = (
+    <DescribeForm
+      compact={compact}
+      description={description}
+      parseState={parseState}
+      onDescriptionChange={handleDescriptionChange}
+      onSubmit={() => void handleDescribe()}
+    />
   );
 
   if (compact) {
     return (
       <Dialog open={isModalOpen} onOpenChange={setModalOpen}>
         <DialogTrigger asChild>
-          <Button variant="neutral" size="sm" className="w-full md:w-auto md:px-3" title={t('describe.trigger')}>
+          <Button
+            variant="neutral"
+            size="sm"
+            className="w-full md:w-auto md:px-3"
+            title={t('describe.trigger')}
+          >
             <PencilLine className="h-4 w-4" />
             {t('describe.trigger')}
           </Button>
@@ -114,11 +146,11 @@ export const DescribeGame = ({ onDescribed, compact = false, onSearch }: Describ
             <DialogTitle className="font-heading">{t('describe.titleCompact')}</DialogTitle>
             <DialogDescription>{t('describe.description')}</DialogDescription>
           </DialogHeader>
-          <div className="text-left">{form}</div>
+          <div className="text-left">{formNode}</div>
         </DialogContent>
       </Dialog>
     );
   }
 
-  return <div className="w-full max-w-4xl text-left">{form}</div>;
+  return <div className="w-full max-w-4xl text-left">{formNode}</div>;
 };

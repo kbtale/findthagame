@@ -1,61 +1,49 @@
 import i18n from 'i18next';
-// Import the React binding to allow components to use the hook useTranslation().
-import { initReactI18next } from 'react-i18next';
-// Import the backend plugin to load translation files from the server (public/locales).
 import HttpBackend from 'i18next-http-backend';
+import { initReactI18next } from 'react-i18next';
+import { readStorageString, writeStorageString } from '@/lib/storage';
 
-// Detect browser language and validate against supported languages
-const supportedLanguages = ['en', 'es', 'fr', 'de', 'it', 'pt', 'ja', 'ko', 'zh', 'ru', 'ar'];
-const storageKey = 'ftg-language';
+const SUPPORTED_LANGUAGES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'ja', 'ko', 'zh', 'ru', 'ar'];
+const STORAGE_KEY = 'ftg-language';
 
-// Use persisted preference first, then fall back to browser detection
 const getInitialLanguage = (): string => {
-  try {
-    const stored = localStorage.getItem(storageKey);
-    if (stored && supportedLanguages.includes(stored)) return stored;
-  } catch {
-    // localStorage unavailable (e.g. privacy mode)
+  const stored = readStorageString(STORAGE_KEY);
+  if (stored !== null && SUPPORTED_LANGUAGES.includes(stored)) {
+    return stored;
   }
-  const browserLang = navigator.language.split('-')[0];
-  return supportedLanguages.includes(browserLang) ? browserLang : 'en';
+  const browserLang =
+    typeof navigator !== 'undefined' ? (navigator.language.split('-')[0] ?? 'en') : 'en';
+  return SUPPORTED_LANGUAGES.includes(browserLang) ? browserLang : 'en';
 };
 
-const applyDocumentLanguage = (lng: string) => {
+const applyDocumentLanguage = (lng: string): void => {
+  if (typeof document === 'undefined') {
+    return;
+  }
   document.documentElement.lang = lng;
   document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
 };
 
-i18n
-  // Register the HttpBackend plugin (loads JSON files via fetch).
+void i18n
   .use(HttpBackend)
-  // Register the React plugin (connects i18n to React's component tree).
   .use(initReactI18next)
   .init({
     lng: getInitialLanguage(),
     fallbackLng: 'en',
-    
     debug: false,
-
     interpolation: {
-      // escapeValue: React already escapes values to prevent XSS, so this is disabled here.
       escapeValue: false,
     },
-
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
   });
 
-// Persist the chosen language and keep <html lang>/dir in sync
 i18n.on('languageChanged', (lng) => {
-  try {
-    localStorage.setItem(storageKey, lng);
-  } catch {
-    // localStorage unavailable
-  }
+  writeStorageString(STORAGE_KEY, lng);
   applyDocumentLanguage(lng);
 });
 
-applyDocumentLanguage(i18n.language);
+applyDocumentLanguage(i18n.language || 'en');
 
 export default i18n;

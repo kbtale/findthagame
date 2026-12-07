@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 
 import { cn } from "@/lib/utils"
 
-function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+function Pagination({ className, ...props }: React.ComponentProps<"nav">): React.ReactNode {
   return (
     <nav
       data-slot="pagination"
@@ -21,7 +21,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
 function PaginationContent({
   className,
   ...props
-}: React.ComponentProps<"ul">) {
+}: React.ComponentProps<"ul">): React.ReactNode {
   return (
     <ul
       data-slot="pagination-content"
@@ -31,7 +31,7 @@ function PaginationContent({
   )
 }
 
-function PaginationItem({ className, ...props }: React.ComponentProps<"li">) {
+function PaginationItem({ className, ...props }: React.ComponentProps<"li">): React.ReactNode {
   return (
     <li data-slot="pagination-item" className={cn("", className)} {...props} />
   )
@@ -45,7 +45,7 @@ function PaginationLink({
 }: React.ComponentProps<"a"> & {
   isActive?: boolean
   size?: "default" | "sm" | "lg" | "icon"
-}) {
+}): React.ReactNode {
   return (
     <a
       data-slot="pagination-link"
@@ -66,7 +66,7 @@ function PaginationLink({
 function PaginationPrevious({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: React.ComponentProps<typeof PaginationLink>): React.ReactNode {
   return (
     <PaginationLink
       data-slot="pagination-previous"
@@ -84,7 +84,7 @@ function PaginationPrevious({
 function PaginationNext({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: React.ComponentProps<typeof PaginationLink>): React.ReactNode {
   return (
     <PaginationLink
       data-slot="pagination-next"
@@ -102,7 +102,7 @@ function PaginationNext({
 function PaginationEllipsis({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: React.ComponentProps<"span">): React.ReactNode {
   return (
     <span
       data-slot="pagination-ellipsis"

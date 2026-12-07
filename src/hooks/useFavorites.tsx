@@ -1,21 +1,23 @@
-import { useState, useEffect, useCallback, createContext, useContext } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { readStorageJson, writeStorageJson } from '@/lib/storage';
 import type { GameResult } from '@/models/AppTypes';
 
 const STORAGE_KEY = 'ftg-favorites';
 
-function loadFavorites(): GameResult[] {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      return JSON.parse(stored);
-    }
-  } catch (error) {
-    console.error('Failed to load favorites:', error);
-  }
-  return [];
-}
+const isGameResultArray = (value: unknown): value is GameResult[] =>
+  Array.isArray(value) &&
+  value.every(
+    (entry) =>
+      typeof entry === 'object' &&
+      entry !== null &&
+      'id' in entry &&
+      'title' in entry,
+  );
 
-interface FavoritesContextType {
+const loadFavorites = (): GameResult[] =>
+  readStorageJson(STORAGE_KEY, isGameResultArray, []);
+
+export interface FavoritesContextType {
   favorites: GameResult[];
   addFavorite: (game: GameResult) => void;
   removeFavorite: (gameId: number) => void;
@@ -25,50 +27,49 @@ interface FavoritesContextType {
 
 const FavoritesContext = createContext<FavoritesContextType | null>(null);
 
-export function FavoritesProvider({ children }: { children: React.ReactNode }) {
+export function FavoritesProvider({ children }: { children: ReactNode }): ReactNode {
   const [favorites, setFavorites] = useState<GameResult[]>(loadFavorites);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-    } catch (error) {
-      console.error('Failed to save favorites:', error);
-    }
+    writeStorageJson(STORAGE_KEY, favorites);
   }, [favorites]);
 
   const addFavorite = useCallback((game: GameResult) => {
-    setFavorites(prev => {
-      if (prev.some(g => g.id === game.id)) return prev;
-      return [...prev, game];
-    });
+    setFavorites((prev) => (prev.some((item) => item.id === game.id) ? prev : [...prev, game]));
   }, []);
 
   const removeFavorite = useCallback((gameId: number) => {
-    setFavorites(prev => prev.filter(g => g.id !== gameId));
+    setFavorites((prev) => prev.filter((item) => item.id !== gameId));
   }, []);
 
-  const isFavorite = useCallback((gameId: number) => {
-    return favorites.some(g => g.id === gameId);
-  }, [favorites]);
+  const isFavorite = useCallback(
+    (gameId: number) => favorites.some((item) => item.id === gameId),
+    [favorites],
+  );
 
-  const toggleFavorite = useCallback((game: GameResult) => {
-    if (isFavorite(game.id)) {
-      removeFavorite(game.id);
-    } else {
-      addFavorite(game);
-    }
-  }, [isFavorite, removeFavorite, addFavorite]);
+  const toggleFavorite = useCallback(
+    (game: GameResult) => {
+      if (isFavorite(game.id)) {
+        removeFavorite(game.id);
+      } else {
+        addFavorite(game);
+      }
+    },
+    [isFavorite, removeFavorite, addFavorite],
+  );
 
   return (
-    <FavoritesContext.Provider value={{ favorites, addFavorite, removeFavorite, isFavorite, toggleFavorite }}>
+    <FavoritesContext.Provider
+      value={{ favorites, addFavorite, removeFavorite, isFavorite, toggleFavorite }}
+    >
       {children}
     </FavoritesContext.Provider>
   );
 }
 
-export function useFavorites() {
+export function useFavorites(): FavoritesContextType {
   const context = useContext(FavoritesContext);
-  if (!context) {
+  if (context === null) {
     throw new Error('useFavorites must be used within a FavoritesProvider');
   }
   return context;

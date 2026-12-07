@@ -1,19 +1,15 @@
-/**
- * src/components/FavoritesDialog.tsx
- * Dialog showing list of favorite games as compact cards.
- */
-
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GameResult } from '@/models/AppTypes';
+import { X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { optionLabel } from '@/lib/optionLabels';
+import type { GameResult } from '@/models/AppTypes';
 
 interface FavoritesDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  favorites: GameResult[];
+  favorites: readonly GameResult[];
   onSelectGame: (game: GameResult) => void;
   onRemoveFavorite: (gameId: number) => void;
 }
@@ -24,8 +20,9 @@ export const FavoritesDialog = ({
   favorites,
   onSelectGame,
   onRemoveFavorite,
-}: FavoritesDialogProps) => {
+}: FavoritesDialogProps): ReactNode => {
   const { t } = useTranslation();
+
   const handleSelectGame = (game: GameResult) => {
     onSelectGame(game);
     onOpenChange(false);
@@ -37,7 +34,7 @@ export const FavoritesDialog = ({
         <DialogHeader>
           <DialogTitle className="font-heading text-xl">{t('favorites.title')}</DialogTitle>
         </DialogHeader>
-        
+
         {favorites.length === 0 ? (
           <div className="flex-1 flex items-center justify-center py-12 text-muted-foreground">
             <p>{t('favorites.empty')}</p>
@@ -50,8 +47,7 @@ export const FavoritesDialog = ({
                 className="flex items-center gap-3 p-3 border-2 border-border rounded-base bg-background hover:bg-secondary-background transition-colors group cursor-pointer"
                 onClick={() => handleSelectGame(game)}
               >
-                {/* Cover thumbnail */}
-                {game.coverUrl ? (
+                {game.coverUrl !== undefined ? (
                   <img
                     src={game.coverUrl}
                     alt={game.title}
@@ -63,21 +59,23 @@ export const FavoritesDialog = ({
                   </div>
                 )}
 
-                {/* Info */}
                 <div className="flex-1 min-w-0">
                   <h3 className="font-heading text-sm truncate">{game.title}</h3>
                   <p className="text-xs text-muted-foreground">
-                    {game.year ?? t('favorites.unknownYear')} • {game.platforms?.slice(0, 2).map((p) => optionLabel(t, 'platforms', p)).join(', ')}
+                    {game.year ?? t('favorites.unknownYear')} •{' '}
+                    {game.platforms
+                      .slice(0, 2)
+                      .map((platform) => optionLabel(t, 'platforms', platform))
+                      .join(', ')}
                   </p>
                 </div>
 
-                {/* Remove button */}
                 <Button
                   variant="neutral"
                   size="icon"
                   className="md:opacity-0 md:group-hover:opacity-100 transition-opacity h-8 w-8"
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  onClick={(event) => {
+                    event.stopPropagation();
                     onRemoveFavorite(game.id);
                   }}
                   title={t('favorites.removeTitle')}

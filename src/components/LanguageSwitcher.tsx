@@ -1,13 +1,14 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
 const LANGUAGES = [
@@ -22,9 +23,9 @@ const LANGUAGES = [
   { code: 'zh', label: '中文' },
   { code: 'ru', label: 'Русский' },
   { code: 'ar', label: 'العربية' },
-];
+] as const;
 
-export const LanguageSwitcher = () => {
+export const LanguageSwitcher = (): ReactNode => {
   const { i18n } = useTranslation();
 
   return (
@@ -40,7 +41,7 @@ export const LanguageSwitcher = () => {
         {LANGUAGES.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => i18n.changeLanguage(lang.code)}
+            onClick={() => void i18n.changeLanguage(lang.code)}
             className={lang.code === i18n.language ? 'font-heading' : ''}
           >
             {lang.code === i18n.language && <Check className="w-4 h-4" />}

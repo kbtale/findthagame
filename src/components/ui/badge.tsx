@@ -28,7 +28,7 @@ function Badge({
 }: React.ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & {
     asChild?: boolean
-  }) {
+  }): React.ReactNode {
   const Comp = asChild ? Slot : "span"
 
   return (
