@@ -1,3 +1,5 @@
+import type { MatchReason } from './MatchReason';
+
 export interface GameTranslation {
   summary?: string | undefined;
   storyline?: string | undefined;
@@ -22,6 +24,7 @@ export interface GameResult {
   genres: string[];
   keywords: string[];
   matchScore: number;
+  matchReasons?: MatchReason[] | undefined;
   perspectives: string[];
   platforms: string[];
   rating?: number | undefined;

@@ -306,5 +306,19 @@
     "translate": "翻訳",
     "translating": "翻訳中...",
     "seeOriginal": "原文を見る"
+  },
+  "matchReasons": {
+    "title": "一致した理由",
+    "exactTitle": "タイトル完全一致",
+    "titleMatch": "タイトル一致",
+    "altTitle": "別名一致",
+    "keywordMatch": "キーワード一致",
+    "summaryMatch": "説明文一致",
+    "yearMatch": "{{year}}年発売",
+    "ageRating": "年齢区分一致",
+    "developer": "開発",
+    "publisher": "販売",
+    "porting": "移植",
+    "supporting": "協力"
   }
 }

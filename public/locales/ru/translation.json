@@ -306,5 +306,19 @@
     "translate": "Перевести",
     "translating": "Перевод...",
     "seeOriginal": "Показать оригинал"
+  },
+  "matchReasons": {
+    "title": "Почему подходит",
+    "exactTitle": "Точное название",
+    "titleMatch": "Совпадение в названии",
+    "altTitle": "Альтернативное название",
+    "keywordMatch": "Ключевое слово",
+    "summaryMatch": "Совпадение в описании",
+    "yearMatch": "Вышла в {{year}}",
+    "ageRating": "Возрастной рейтинг",
+    "developer": "Разработчик",
+    "publisher": "Издатель",
+    "porting": "Порт",
+    "supporting": "Поддержка"
   }
 }

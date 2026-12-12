@@ -1,3 +1,5 @@
+import type { MatchReason } from './MatchReason.js';
+
 export interface IGDBNamedItem {
   id: number;
   name: string;
@@ -47,4 +49,5 @@ export interface IGDBGame {
 
 export interface ScoredIGDBGame extends IGDBGame {
   match_score: number;
+  match_reasons?: MatchReason[];
 }

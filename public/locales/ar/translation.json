@@ -306,5 +306,19 @@
     "translate": "ترجمة",
     "translating": "جاري الترجمة...",
     "seeOriginal": "عرض الأصلي"
+  },
+  "matchReasons": {
+    "title": "سبب التطابق",
+    "exactTitle": "تطابق تام للعنوان",
+    "titleMatch": "تطابق في العنوان",
+    "altTitle": "عنوان بديل",
+    "keywordMatch": "كلمة مفتاحية مطابقة",
+    "summaryMatch": "تطابق في الوصف",
+    "yearMatch": "صدرت عام {{year}}",
+    "ageRating": "تطابق التصنيف العمري",
+    "developer": "المطور",
+    "publisher": "الناشر",
+    "porting": "نقل",
+    "supporting": "دعم"
   }
 }

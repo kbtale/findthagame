@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IGDBCompany, IGDBGame } from '../../../src/models/IGDBTypes.js';
-import { calculateMatchScore } from '../scoring.js';
+import { calculateMatchScore, evaluateMatch } from '../scoring.js';
 
 const baseGame = (overrides: Partial<IGDBGame> = {}): IGDBGame => ({
   id: 1,
@@ -78,5 +78,43 @@ describe('calculateMatchScore', () => {
     );
 
     expect(inRange).toBeGreaterThan(outOfRange);
+  });
+
+  it('returns structured match reasons for title, platform, genre, company, and year', () => {
+    const release2001 = Math.floor(new Date('2001-09-24T00:00:00Z').getTime() / 1000);
+    const result = evaluateMatch(
+      baseGame({
+        name: 'Silent Hill 2',
+        first_release_date: release2001,
+        platforms: [{ id: 8, name: 'PlayStation 2' }],
+        genres: [{ id: 31, name: 'Adventure' }],
+        involved_companies: [
+          {
+            id: 1,
+            developer: true,
+            publisher: false,
+            porting: false,
+            supporting: false,
+            company: { id: 2, name: 'Konami' },
+          },
+        ],
+      }),
+      {
+        search: 'silent hill',
+        platformIds: [8],
+        genreIds: [31],
+        developerName: 'konami',
+        yearRange: [2000, 2005],
+      },
+    );
+
+    expect(result.score).toBeGreaterThan(0);
+    expect(result.reasons).toEqual([
+      { kind: 'titleMatch' },
+      { kind: 'genre', name: 'Adventure' },
+      { kind: 'platform', name: 'PlayStation 2' },
+      { kind: 'company', name: 'Konami', role: 'developer' },
+      { kind: 'year', year: 2001 },
+    ]);
   });
 });

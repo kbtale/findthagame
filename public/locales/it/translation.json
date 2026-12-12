@@ -306,5 +306,19 @@
     "translate": "Traduci",
     "translating": "Traduzione...",
     "seeOriginal": "Vedi originale"
+  },
+  "matchReasons": {
+    "title": "Perché corrisponde",
+    "exactTitle": "Titolo esatto",
+    "titleMatch": "Corrispondenza titolo",
+    "altTitle": "Titolo alternativo",
+    "keywordMatch": "Parola chiave",
+    "summaryMatch": "Corrispondenza descrizione",
+    "yearMatch": "Uscito nel {{year}}",
+    "ageRating": "Classificazione età",
+    "developer": "Sviluppatore",
+    "publisher": "Editore",
+    "porting": "Porting",
+    "supporting": "Supporto"
   }
 }

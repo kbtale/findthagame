@@ -4,7 +4,7 @@ import { parseSearchRequest } from './_utils/filterCatalog.js';
 import { handlePreflightAndMethod } from './_utils/http.js';
 import { executeIgdbQuery, fetchScreenshotsByGameIds } from './_utils/igdbClient.js';
 import { buildIgdbQuery, type QueryParams } from './_utils/queryBuilder.js';
-import { calculateMatchScore } from './_utils/scoring.js';
+import { evaluateMatch } from './_utils/scoring.js';
 import { needsTranslation, translateToEnglish } from './_utils/translateSearch.js';
 
 interface MultiQueryResultItem {
@@ -39,10 +39,14 @@ const fetchMatchingGames = async (queryString: string): Promise<IGDBGame[]> => {
 };
 
 const scoreAndRankGames = (games: readonly IGDBGame[], params: QueryParams): ScoredIGDBGame[] => {
-  const scored: ScoredIGDBGame[] = games.map((game) => ({
-    ...game,
-    match_score: calculateMatchScore(game, params),
-  }));
+  const scored: ScoredIGDBGame[] = games.map((game) => {
+    const { score, reasons } = evaluateMatch(game, params);
+    return {
+      ...game,
+      match_score: score,
+      match_reasons: reasons,
+    };
+  });
 
   scored.sort((a, b) => {
     const scoreDiff = b.match_score - a.match_score;

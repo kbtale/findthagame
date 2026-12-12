@@ -306,5 +306,19 @@
     "translate": "번역",
     "translating": "번역 중...",
     "seeOriginal": "원문 보기"
+  },
+  "matchReasons": {
+    "title": "일치 이유",
+    "exactTitle": "제목 완전 일치",
+    "titleMatch": "제목 일치",
+    "altTitle": "별칭 일치",
+    "keywordMatch": "키워드 일치",
+    "summaryMatch": "설명 일치",
+    "yearMatch": "{{year}}년 출시",
+    "ageRating": "등급 일치",
+    "developer": "개발사",
+    "publisher": "배급사",
+    "porting": "이식",
+    "supporting": "지원"
   }
 }

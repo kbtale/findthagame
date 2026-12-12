@@ -2,6 +2,7 @@ import { env } from '@/config/env';
 import i18n from '@/config/i18n';
 import type { FilterState, GameResult } from '@/models/AppTypes';
 import type { IGDBCompany, IGDBGame, IGDBNamedItem, ScoredIGDBGame } from '@/models/IGDBTypes';
+import type { MatchReason } from '@/models/MatchReason';
 import type { FiltersResponse } from '@/models/SearchFilters';
 
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -101,7 +102,7 @@ const toAgeRatings = (game: IGDBGame): GameResult['ageRatings'] =>
   }));
 
 export const mapIGDBGameToGameResult = (
-  game: IGDBGame & { match_score?: number | undefined },
+  game: IGDBGame & { match_score?: number | undefined; match_reasons?: MatchReason[] | undefined },
 ): GameResult => {
   const { year, firstReleaseDate } = formatReleaseInfo(game.first_release_date);
 
@@ -118,6 +119,7 @@ export const mapIGDBGameToGameResult = (
     genres: extractNames(game.genres),
     keywords: extractNames(game.keywords),
     matchScore: game.match_score ?? 0,
+    matchReasons: game.match_reasons ?? [],
     perspectives: extractNames(game.player_perspectives),
     platforms: extractNames(game.platforms),
     rating: game.total_rating !== undefined ? Math.round(game.total_rating) : undefined,
