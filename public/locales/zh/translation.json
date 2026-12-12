@@ -101,7 +101,11 @@
     "cardView": "卡片",
     "listView": "列表",
     "noResultsTitle": "未找到游戏",
-    "noResultsDescription": "尝试调整筛选条件或搜索词以找到更多游戏。"
+    "noResultsDescription": "尝试调整筛选条件或搜索词以找到更多游戏。",
+    "screenshotsView": "实机截图",
+    "noScreenshots": "仅封面",
+    "prevScreenshot": "上一张截图",
+    "nextScreenshot": "下一张截图"
   },
   "genres": {
     "2": "点击式冒险",

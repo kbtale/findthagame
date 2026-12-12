@@ -101,7 +101,11 @@
     "cardView": "Schede",
     "listView": "Elenco",
     "noResultsTitle": "Nessun gioco trovato",
-    "noResultsDescription": "Modifica i filtri per trovare più giochi."
+    "noResultsDescription": "Modifica i filtri per trovare più giochi.",
+    "screenshotsView": "Screenshot",
+    "noScreenshots": "Solo copertina",
+    "prevScreenshot": "Screenshot precedente",
+    "nextScreenshot": "Screenshot successivo"
   },
   "genres": {
     "2": "Punta e clicca",

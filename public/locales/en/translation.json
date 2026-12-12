@@ -101,7 +101,11 @@
     "cardView": "Cards",
     "listView": "List",
     "noResultsTitle": "No games found",
-    "noResultsDescription": "Try adjusting your filters or search term to find more games."
+    "noResultsDescription": "Try adjusting your filters or search term to find more games.",
+    "screenshotsView": "Gameplay",
+    "noScreenshots": "Cover only",
+    "prevScreenshot": "Previous screenshot",
+    "nextScreenshot": "Next screenshot"
   },
   "sorting": {
     "title": "Sort by",

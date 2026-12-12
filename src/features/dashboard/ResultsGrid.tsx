@@ -1,7 +1,11 @@
 import { useMemo, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchLoading } from '@/components/SearchLoading';
-import { GameResultCard, GameResultRow } from '@/features/dashboard/results/GameResultItem';
+import {
+  GameResultCard,
+  GameResultRow,
+  GameScreenshotCard,
+} from '@/features/dashboard/results/GameResultItem';
 import { ResultsPagination } from '@/features/dashboard/results/ResultsPagination';
 import { ResultsToolbar } from '@/features/dashboard/results/ResultsToolbar';
 import { WelcomeState } from '@/features/dashboard/results/WelcomeState';
@@ -27,6 +31,27 @@ interface ResultsGridProps {
   onSearchFilters?: ((filters: SearchFilters, search: string) => void) | undefined;
 }
 
+const VIEW_CONTAINER_CLASSES: Record<ResultsViewMode, string> = {
+  card: 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6',
+  screenshots: 'grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6',
+  list: 'flex flex-col gap-3',
+};
+
+const renderResultItem = (
+  viewMode: ResultsViewMode,
+  game: GameResult,
+  onSelect: (event: MouseEvent<HTMLElement>) => void,
+): ReactNode => {
+  switch (viewMode) {
+    case 'card':
+      return <GameResultCard key={game.id} game={game} onSelect={onSelect} />;
+    case 'screenshots':
+      return <GameScreenshotCard key={game.id} game={game} onSelect={onSelect} />;
+    case 'list':
+      return <GameResultRow key={game.id} game={game} onSelect={onSelect} />;
+  }
+};
+
 const ResultsItemsList = ({
   items,
   pageOffset,
@@ -38,29 +63,10 @@ const ResultsItemsList = ({
   viewMode: ResultsViewMode;
   onCardClick: (event: MouseEvent<HTMLElement>, index: number) => void;
 }): ReactNode => (
-  <div
-    className={
-      viewMode === 'card'
-        ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6'
-        : 'flex flex-col gap-3'
-    }
-  >
-    {items.map((game, index) => {
-      const gameIndex = pageOffset + index;
-      return viewMode === 'card' ? (
-        <GameResultCard
-          key={game.id}
-          game={game}
-          onSelect={(event) => onCardClick(event, gameIndex)}
-        />
-      ) : (
-        <GameResultRow
-          key={game.id}
-          game={game}
-          onSelect={(event) => onCardClick(event, gameIndex)}
-        />
-      );
-    })}
+  <div className={VIEW_CONTAINER_CLASSES[viewMode]}>
+    {items.map((game, index) =>
+      renderResultItem(viewMode, game, (event) => onCardClick(event, pageOffset + index)),
+    )}
   </div>
 );
 
