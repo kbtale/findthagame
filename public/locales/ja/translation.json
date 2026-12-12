@@ -79,7 +79,10 @@
     "noKeywordsTitle": "キーワードなし",
     "noKeywordsDescription": "キーワードなしでゲームを検索しようとしています。多くの結果が返される可能性があります。続行しますか？",
     "cancel": "キャンセル",
-    "proceed": "続行"
+    "proceed": "続行",
+    "mainGamesOnly": "本編のみ",
+    "removeFilter": "{{label}}を削除",
+    "activeFilters": "適用中のフィルター"
   },
   "results": {
     "noResults": "結果なし",

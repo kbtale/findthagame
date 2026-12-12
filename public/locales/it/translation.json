@@ -79,7 +79,10 @@
     "noKeywordsTitle": "Nessuna parola chiave",
     "noKeywordsDescription": "Stai per cercare giochi senza parole chiave. Questo potrebbe restituire molti risultati. Vuoi procedere?",
     "cancel": "Annulla",
-    "proceed": "Procedi"
+    "proceed": "Procedi",
+    "mainGamesOnly": "Solo giochi principali",
+    "removeFilter": "Rimuovi {{label}}",
+    "activeFilters": "Filtri attivi"
   },
   "results": {
     "noResults": "Nessun risultato",
