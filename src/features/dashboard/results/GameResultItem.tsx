@@ -1,39 +1,73 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { GameResult } from '@/models/AppTypes';
 
-const PEEK_INTERVAL_MS = 1400;
-const MAX_PEEK_DOTS = 5;
+const PEEK_START_DELAY_MS = 550;
+const PEEK_CYCLE_MS = 2200;
+const MAX_PEEK_SHOTS = 5;
 
 interface GameResultItemProps {
   game: GameResult;
   onSelect: (event: MouseEvent<HTMLElement>) => void;
 }
 
+const preloadImage = (url: string): Promise<boolean> =>
+  new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+
 const useHoverScreenshotPeek = (screenshots: readonly string[]) => {
-  const [peekIndex, setPeekIndex] = useState<number | null>(null);
+  const peekShots = useMemo(() => screenshots.slice(0, MAX_PEEK_SHOTS), [screenshots]);
+  const [isHovered, setHovered] = useState(false);
+  const [displayedIndex, setDisplayedIndex] = useState<number | null>(null);
+  const totalShots = peekShots.length;
 
   useEffect(() => {
-    if (peekIndex === null || screenshots.length <= 1) {
+    if (!isHovered || totalShots === 0) {
       return;
     }
-    const timer = setInterval(() => {
-      setPeekIndex((prev) => (prev === null ? 0 : (prev + 1) % screenshots.length));
-    }, PEEK_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [peekIndex, screenshots.length]);
 
-  const activeUrl = peekIndex !== null ? screenshots[peekIndex] : undefined;
+    let cancelled = false;
+    const nextIndex = displayedIndex === null ? 0 : (displayedIndex + 1) % totalShots;
+    const delayMs = displayedIndex === null ? PEEK_START_DELAY_MS : PEEK_CYCLE_MS;
+    const nextUrl = peekShots[nextIndex];
+
+    if (nextUrl === undefined || (displayedIndex !== null && totalShots <= 1)) {
+      return;
+    }
+
+    const loadPromise = preloadImage(nextUrl);
+    const timer = setTimeout(() => {
+      void loadPromise.then((loaded) => {
+        if (!cancelled && loaded) {
+          setDisplayedIndex(nextIndex);
+        }
+      });
+    }, delayMs);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [isHovered, displayedIndex, totalShots, peekShots]);
+
+  const activeUrl =
+    isHovered && displayedIndex !== null ? peekShots[displayedIndex] : undefined;
 
   return {
-    peekIndex,
+    displayedIndex: isHovered ? displayedIndex : null,
+    dotCount: totalShots,
     activeUrl,
-    onMouseEnter: () => {
-      if (screenshots.length > 0) setPeekIndex(0);
+    onMouseEnter: () => setHovered(true),
+    onMouseLeave: () => {
+      setHovered(false);
+      setDisplayedIndex(null);
     },
-    onMouseLeave: () => setPeekIndex(null),
   };
 };
 
@@ -54,11 +88,37 @@ const GameBadges = ({ game }: { game: GameResult }): ReactNode => {
   );
 };
 
+const PeekDots = ({
+  activeIndex,
+  count,
+}: {
+  activeIndex: number | null;
+  count: number;
+}): ReactNode => {
+  if (activeIndex === null || count <= 1) {
+    return null;
+  }
+
+  return (
+    <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+      {Array.from({ length: count }, (_, idx) => (
+        <span
+          key={idx}
+          className={
+            idx === activeIndex
+              ? 'w-2 h-2 rounded-full bg-main border border-border'
+              : 'w-1.5 h-1.5 rounded-full bg-foreground/30'
+          }
+        />
+      ))}
+    </div>
+  );
+};
+
 export const GameResultCard = ({ game, onSelect }: GameResultItemProps): ReactNode => {
   const { t } = useTranslation();
   const peek = useHoverScreenshotPeek(game.screenshots);
   const displayUrl = peek.activeUrl ?? game.coverUrl;
-  const dotCount = Math.min(game.screenshots.length, MAX_PEEK_DOTS);
 
   return (
     <div
@@ -79,27 +139,12 @@ export const GameResultCard = ({ game, onSelect }: GameResultItemProps): ReactNo
         )}
       </div>
 
-      {peek.peekIndex !== null && dotCount > 1 && (
-        <div className="absolute bottom-[62px] right-2 z-10 flex gap-1 px-1.5 py-1 rounded-base bg-black/75 border border-border">
-          {Array.from({ length: dotCount }, (_, idx) => {
-            const activeDot = (peek.peekIndex ?? 0) % dotCount;
-            return (
-              <span
-                key={idx}
-                className={
-                  idx === activeDot
-                    ? 'w-2 h-2 rounded-full bg-main'
-                    : 'w-2 h-2 rounded-full bg-white/40'
-                }
-              />
-            );
-          })}
-        </div>
-      )}
-
       <div className="absolute bottom-0 w-full p-3 bg-background/90 border-t-2 border-border backdrop-blur-sm">
         <h4 className="font-heading text-sm truncate">{game.title}</h4>
-        <span className="text-xs font-base opacity-70">{game.year ?? '-'}</span>
+        <div className="flex items-center justify-between gap-2 mt-0.5">
+          <span className="text-xs font-base opacity-70">{game.year ?? '-'}</span>
+          <PeekDots activeIndex={peek.displayedIndex} count={peek.dotCount} />
+        </div>
       </div>
     </div>
   );
@@ -121,7 +166,7 @@ export const GameScreenshotCard = ({ game, onSelect }: GameResultItemProps): Rea
   return (
     <div
       onClick={onSelect}
-      className="group relative bg-white border-2 border-border rounded-base shadow-shadow flex flex-col overflow-visible hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
+      className="group relative bg-white border-2 border-border rounded-base shadow-shadow flex flex-col overflow-visible hover:shadow-[2px_2px_0px_0px_var(--border)] transition-shadow cursor-pointer"
     >
       <div className="absolute -top-2 -left-2 z-10 flex gap-1">
         <GameBadges game={game} />
@@ -146,7 +191,7 @@ export const GameScreenshotCard = ({ game, onSelect }: GameResultItemProps): Rea
               type="button"
               aria-label={t('results.prevScreenshot')}
               onClick={(event) => stepShot(event, -1)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-base bg-background/90 border-2 border-border shadow-shadow opacity-90 hover:opacity-100 cursor-pointer"
+              className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-base bg-background/95 text-foreground border-2 border-border hover:bg-main hover:text-main-foreground transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -154,7 +199,7 @@ export const GameScreenshotCard = ({ game, onSelect }: GameResultItemProps): Rea
               type="button"
               aria-label={t('results.nextScreenshot')}
               onClick={(event) => stepShot(event, 1)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-base bg-background/90 border-2 border-border shadow-shadow opacity-90 hover:opacity-100 cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-base bg-background/95 text-foreground border-2 border-border hover:bg-main hover:text-main-foreground transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
