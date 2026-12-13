@@ -230,7 +230,7 @@
     "description": "Escreva o que você lembra e os filtros à esquerda serão preenchidos para você.",
     "error": "Não foi possível ler sua descrição. Tente novamente.",
     "filled": "Filtros preenchidos a partir da sua descrição. Revise-os à esquerda.",
-    "refineTrigger": "Refinar com IA",
+    "refineTrigger": "Refinar",
     "refineTitle": "Refine sua busca com outra pista",
     "refineDescription": "Adicione ou corrija detalhes e os filtros atuais serao atualizados.",
     "refinePlaceholder": "Na verdade era pixel art 2D, tinha co-op local e era de Game Boy Advance...",

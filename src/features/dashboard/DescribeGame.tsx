@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilLine, Sparkles } from 'lucide-react';
+import { PencilLine } from 'lucide-react';
 import { findFilters } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import {
@@ -159,7 +159,7 @@ export const DescribeGame = ({
             className="w-full md:w-auto md:px-3"
             title={triggerLabel}
           >
-            {isRefine ? <Sparkles className="h-4 w-4" /> : <PencilLine className="h-4 w-4" />}
+            <PencilLine className="h-4 w-4" />
             {triggerLabel}
           </Button>
         </DialogTrigger>

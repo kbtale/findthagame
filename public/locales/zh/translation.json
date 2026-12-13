@@ -230,7 +230,7 @@
     "description": "写下你记得的内容，左侧的筛选器将自动为你填写。",
     "error": "无法识别你的描述，请重试。",
     "filled": "已根据你的描述填充筛选器，请在左侧查看。",
-    "refineTrigger": "AI 优化搜索",
+    "refineTrigger": "优化搜索",
     "refineTitle": "用更多线索优化搜索",
     "refineDescription": "补充或修正细节，系统会自动更新当前筛选条件。",
     "refinePlaceholder": "其实是 2D 像素风，支持本地双人合作，平台是 Game Boy Advance...",
