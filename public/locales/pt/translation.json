@@ -305,6 +305,9 @@
     "linkCopied": "Link copiado para a área de transferência",
     "translate": "Traduzir",
     "translating": "Traduzindo...",
-    "seeOriginal": "Ver Original"
+    "seeOriginal": "Ver Original",
+    "openScreenshot": "Ver captura {{index}}",
+    "prevScreenshot": "Captura anterior",
+    "nextScreenshot": "Próxima captura"
   }
 }

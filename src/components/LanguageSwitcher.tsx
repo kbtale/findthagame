@@ -25,13 +25,17 @@ const LANGUAGES = [
   { code: 'ar', label: 'العربية' },
 ] as const;
 
-export const LanguageSwitcher = (): ReactNode => {
+interface LanguageSwitcherProps {
+  buttonClassName?: string | undefined;
+}
+
+export const LanguageSwitcher = ({ buttonClassName }: LanguageSwitcherProps): ReactNode => {
   const { i18n } = useTranslation();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="neutral" size="icon" title="Language">
+        <Button variant="neutral" size="icon" title="Language" className={buttonClassName}>
           <Languages className="w-4 h-4" />
         </Button>
       </DropdownMenuTrigger>

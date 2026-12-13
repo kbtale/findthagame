@@ -30,42 +30,57 @@ const MobileToolbarActions = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center gap-1">
-      <LanguageSwitcher />
+    <div className="flex items-center gap-1.5 shrink-0">
+      <LanguageSwitcher buttonClassName="h-8 w-8 shrink-0" />
       <Button
         variant="neutral"
         size="icon"
+        className="h-8 w-8 shrink-0"
         onClick={onOpenRecentSearches}
         title={t('dashboard.recentInquiries')}
       >
-        <RotateCcwClock className="w-5 h-5" />
+        <RotateCcwClock className="w-4 h-4" />
       </Button>
       {onOpenSavedSearches !== undefined && (
         <Button
           variant="neutral"
           size="icon"
+          className="h-8 w-8 shrink-0"
           onClick={onOpenSavedSearches}
           title={t('savedSearches.title')}
         >
-          <BookmarkCheck className="w-5 h-5" />
+          <BookmarkCheck className="w-4 h-4" />
         </Button>
       )}
       {onOpenFavorites !== undefined && (
-        <Button variant="neutral" size="icon" onClick={onOpenFavorites} title={t('favorites.title')}>
-          <Heart className="w-5 h-5" />
+        <Button
+          variant="neutral"
+          size="icon"
+          className="h-8 w-8 shrink-0"
+          onClick={onOpenFavorites}
+          title={t('favorites.title')}
+        >
+          <Heart className="w-4 h-4" />
         </Button>
       )}
       {onRandomize !== undefined && (
-        <Button variant="neutral" size="icon" onClick={onRandomize} title={t('dashboard.randomSearch')}>
-          <Dice5 className="w-5 h-5" />
+        <Button
+          variant="neutral"
+          size="icon"
+          className="h-8 w-8 shrink-0"
+          onClick={onRandomize}
+          title={t('dashboard.randomSearch')}
+        >
+          <Dice5 className="w-4 h-4" />
         </Button>
       )}
       <Button
         variant="neutral"
         size="icon"
+        className="h-8 w-8 shrink-0"
         onClick={() => window.open('https://github.com/kbtale/findthagame', '_blank')}
       >
-        <GithubIcon className="w-5 h-5" />
+        <GithubIcon className="w-4 h-4" />
       </Button>
     </div>
   );
@@ -100,15 +115,15 @@ export const MobileHeader = ({
 
   return (
     <header className="lg:hidden z-50 bg-background border-b-2 border-border flex flex-col relative shadow-sm">
-      <div className="p-4 pb-2 bg-main border-b-2 border-border flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="h-12">{brandHeader}</div>
+      <div className="px-3 py-2.5 bg-main border-b-2 border-border flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0 shrink-0">
+          <div className="h-9 shrink-0">{brandHeader}</div>
           <Button
             variant="neutral"
             size="icon"
             onClick={onOpenAbout}
             title={t('dashboard.about')}
-            className="h-8 w-8"
+            className="h-8 w-8 shrink-0"
           >
             <Info className="w-4 h-4" />
           </Button>
@@ -122,7 +137,7 @@ export const MobileHeader = ({
         />
       </div>
 
-      <div className="p-4 flex items-center gap-3 bg-background z-20 relative">
+      <div className="p-3.5 flex items-center gap-3 bg-background z-20 relative">
         <div className="flex-1">{mobileSearch}</div>
         {onMobileToggle !== undefined && (
           <Button variant="neutral" size="icon" onClick={onMobileToggle} className="shrink-0">

@@ -305,6 +305,9 @@
     "linkCopied": "تم نسخ الرابط إلى الحافظة",
     "translate": "ترجمة",
     "translating": "جاري الترجمة...",
-    "seeOriginal": "عرض الأصلي"
+    "seeOriginal": "عرض الأصلي",
+    "openScreenshot": "عرض اللقطة {{index}}",
+    "prevScreenshot": "اللقطة السابقة",
+    "nextScreenshot": "اللقطة التالية"
   }
 }

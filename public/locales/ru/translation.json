@@ -305,6 +305,9 @@
     "linkCopied": "Ссылка скопирована в буфер обмена",
     "translate": "Перевести",
     "translating": "Перевод...",
-    "seeOriginal": "Показать оригинал"
+    "seeOriginal": "Показать оригинал",
+    "openScreenshot": "Открыть скриншот {{index}}",
+    "prevScreenshot": "Предыдущий скриншот",
+    "nextScreenshot": "Следующий скриншот"
   }
 }

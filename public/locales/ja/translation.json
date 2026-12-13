@@ -305,6 +305,9 @@
     "linkCopied": "リンクをクリップボードにコピーしました",
     "translate": "翻訳",
     "translating": "翻訳中...",
-    "seeOriginal": "原文を見る"
+    "seeOriginal": "原文を見る",
+    "openScreenshot": "スクリーンショット{{index}}を表示",
+    "prevScreenshot": "前のスクリーンショット",
+    "nextScreenshot": "次のスクリーンショット"
   }
 }

@@ -305,6 +305,9 @@
     "linkCopied": "링크가 클립보드에 복사되었습니다",
     "translate": "번역",
     "translating": "번역 중...",
-    "seeOriginal": "원문 보기"
+    "seeOriginal": "원문 보기",
+    "openScreenshot": "스크린샷 {{index}} 보기",
+    "prevScreenshot": "이전 스크린샷",
+    "nextScreenshot": "다음 스크린샷"
   }
 }
