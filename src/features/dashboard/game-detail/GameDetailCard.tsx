@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { GameBadgeGroup } from '@/features/dashboard/game-detail/GameBadgeGroup';
 import { GameStatsRow } from '@/features/dashboard/game-detail/GameStatsRow';
+import { ScreenshotLightbox } from '@/features/dashboard/game-detail/ScreenshotLightbox';
 import { formatMatchReason } from '@/lib/formatMatchReason';
 import type { GameResult } from '@/models/AppTypes';
 
@@ -13,6 +14,7 @@ interface GameDetailCardProps {
   displaySummary: string | undefined;
   displayStoryline: string | undefined;
   onShare: () => void;
+  onLightboxOpenChange?: ((open: boolean) => void) | undefined;
 }
 
 const GameHeroSection = ({ game }: { game: GameResult }): ReactNode => {
@@ -83,9 +85,11 @@ const GameTextSection = ({
 const GameScreenshotsGrid = ({
   title,
   screenshots,
+  onOpenIndex,
 }: {
   title: string;
   screenshots: readonly string[];
+  onOpenIndex: (index: number) => void;
 }): ReactNode => {
   const { t } = useTranslation();
   if (screenshots.length === 0) return null;
@@ -97,12 +101,19 @@ const GameScreenshotsGrid = ({
       </span>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2">
         {screenshots.map((url, idx) => (
-          <img
+          <button
             key={url}
-            src={url}
-            alt={`${title} screenshot ${idx + 1}`}
-            className="w-full h-auto rounded-base border border-border"
-          />
+            type="button"
+            aria-label={t('gameDetail.openScreenshot', { index: idx + 1 })}
+            onClick={() => onOpenIndex(idx)}
+            className="block w-full overflow-hidden rounded-base border-2 border-border shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
+          >
+            <img
+              src={url}
+              alt={`${title} screenshot ${idx + 1}`}
+              className="w-full h-auto block"
+            />
+          </button>
         ))}
       </div>
     </div>
@@ -114,53 +125,73 @@ export const GameDetailCard = ({
   displaySummary,
   displayStoryline,
   onShare,
+  onLightboxOpenChange,
 }: GameDetailCardProps): ReactNode => {
   const { t } = useTranslation();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const handleChangeLightbox = (nextIndex: number | null) => {
+    setLightboxIndex(nextIndex);
+    onLightboxOpenChange?.(nextIndex !== null);
+  };
 
   return (
-    <div className="bg-background border-2 border-border rounded-base shadow-shadow">
-      <div className="p-4 border-b-2 border-border bg-main text-main-foreground flex items-center justify-between gap-2">
-        <h2 className="font-heading text-xl truncate">{game.title}</h2>
-        <Button
-          size="icon"
-          onClick={onShare}
-          className="bg-[var(--chart-3)] text-white hover:bg-[var(--chart-3)]/90 shrink-0"
-          title={t('gameDetail.shareGame')}
-        >
-          <Share2 className="w-4 h-4" />
-        </Button>
-      </div>
-
-      <div className="p-6 space-y-6">
-        <GameHeroSection game={game} />
-        <GameStatsRow game={game} className="md:hidden" />
-
-        <GameTextSection title={t('gameDetail.summary')} body={displaySummary} />
-        <GameTextSection title={t('gameDetail.storyline')} body={displayStoryline} />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <GameBadgeGroup label={t('results.genres')} items={game.genres} namespace="genres" />
-          <GameBadgeGroup label={t('results.themes')} items={game.themes} namespace="themes" />
-          <GameBadgeGroup
-            label={t('results.platforms')}
-            items={game.platforms}
-            namespace="platforms"
-          />
-          <GameBadgeGroup
-            label={t('results.modes')}
-            items={game.gameModes}
-            namespace="gameModes"
-          />
-          <GameBadgeGroup
-            label={t('results.perspective')}
-            items={game.perspectives}
-            namespace="perspectives"
-          />
-          <GameBadgeGroup label={t('gameDetail.keywords')} items={game.keywords} />
+    <>
+      <div className="bg-background border-2 border-border rounded-base shadow-shadow">
+        <div className="p-4 border-b-2 border-border bg-main text-main-foreground flex items-center justify-between gap-2">
+          <h2 className="font-heading text-xl truncate">{game.title}</h2>
+          <Button
+            size="icon"
+            onClick={onShare}
+            className="bg-[var(--chart-3)] text-white hover:bg-[var(--chart-3)]/90 shrink-0"
+            title={t('gameDetail.shareGame')}
+          >
+            <Share2 className="w-4 h-4" />
+          </Button>
         </div>
 
-        <GameScreenshotsGrid title={game.title} screenshots={game.screenshots} />
+        <div className="p-6 space-y-6">
+          <GameHeroSection game={game} />
+          <GameStatsRow game={game} className="md:hidden" />
+
+          <GameTextSection title={t('gameDetail.summary')} body={displaySummary} />
+          <GameTextSection title={t('gameDetail.storyline')} body={displayStoryline} />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <GameBadgeGroup label={t('results.genres')} items={game.genres} namespace="genres" />
+            <GameBadgeGroup label={t('results.themes')} items={game.themes} namespace="themes" />
+            <GameBadgeGroup
+              label={t('results.platforms')}
+              items={game.platforms}
+              namespace="platforms"
+            />
+            <GameBadgeGroup
+              label={t('results.modes')}
+              items={game.gameModes}
+              namespace="gameModes"
+            />
+            <GameBadgeGroup
+              label={t('results.perspective')}
+              items={game.perspectives}
+              namespace="perspectives"
+            />
+            <GameBadgeGroup label={t('gameDetail.keywords')} items={game.keywords} />
+          </div>
+
+          <GameScreenshotsGrid
+            title={game.title}
+            screenshots={game.screenshots}
+            onOpenIndex={handleChangeLightbox}
+          />
+        </div>
       </div>
-    </div>
+
+      <ScreenshotLightbox
+        title={game.title}
+        screenshots={game.screenshots}
+        activeIndex={lightboxIndex}
+        onChangeIndex={handleChangeLightbox}
+      />
+    </>
   );
 };

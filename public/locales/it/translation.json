@@ -312,7 +312,10 @@
     "linkCopied": "Link copiato negli appunti",
     "translate": "Traduci",
     "translating": "Traduzione...",
-    "seeOriginal": "Vedi originale"
+    "seeOriginal": "Vedi originale",
+    "openScreenshot": "Visualizza screenshot {{index}}",
+    "prevScreenshot": "Screenshot precedente",
+    "nextScreenshot": "Screenshot successivo"
   },
   "matchReasons": {
     "title": "Perché corrisponde",

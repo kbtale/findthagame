@@ -312,7 +312,10 @@
     "linkCopied": "链接已复制到剪贴板",
     "translate": "翻译",
     "translating": "翻译中...",
-    "seeOriginal": "查看原文"
+    "seeOriginal": "查看原文",
+    "openScreenshot": "查看截图 {{index}}",
+    "prevScreenshot": "上一张截图",
+    "nextScreenshot": "下一张截图"
   },
   "matchReasons": {
     "title": "匹配原因",

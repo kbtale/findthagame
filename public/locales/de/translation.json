@@ -312,7 +312,10 @@
     "linkCopied": "Link in die Zwischenablage kopiert",
     "translate": "Übersetzen",
     "translating": "Übersetzen...",
-    "seeOriginal": "Original anzeigen"
+    "seeOriginal": "Original anzeigen",
+    "openScreenshot": "Screenshot {{index}} ansehen",
+    "prevScreenshot": "Vorheriger Screenshot",
+    "nextScreenshot": "Nächster Screenshot"
   },
   "matchReasons": {
     "title": "Warum es passt",

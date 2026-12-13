@@ -312,7 +312,10 @@
     "linkCopied": "Lien copié dans le presse-papiers",
     "translate": "Traduire",
     "translating": "Traduction...",
-    "seeOriginal": "Voir l'original"
+    "seeOriginal": "Voir l'original",
+    "openScreenshot": "Voir la capture {{index}}",
+    "prevScreenshot": "Capture précédente",
+    "nextScreenshot": "Capture suivante"
   },
   "matchReasons": {
     "title": "Pourquoi ce résultat",

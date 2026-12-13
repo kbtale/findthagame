@@ -1,10 +1,11 @@
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
 import { translateGameText } from '@/api/client';
 import { GameDetailCard } from '@/features/dashboard/game-detail/GameDetailCard';
 import { NavigationHeader } from '@/features/dashboard/game-detail/NavigationHeader';
+import { isEditableTarget, resolveDetailShortcut } from '@/lib/keyboardShortcuts';
 import type { GameResult } from '@/models/AppTypes';
 import { updateGameTranslation } from '@/store/slices/resultsSlice';
 
@@ -120,6 +121,34 @@ const useGameTranslation = (game: GameResult | null, language: string) => {
   };
 };
 
+const useDetailKeyboardShortcuts = (options: {
+  enabled: boolean;
+  isLightboxOpen: boolean;
+  hasPrev: boolean;
+  hasNext: boolean;
+  onBack?: (() => void) | undefined;
+  onPrev?: (() => void) | undefined;
+  onNext?: (() => void) | undefined;
+}): void => {
+  const { enabled, isLightboxOpen, hasPrev, hasNext, onBack, onPrev, onNext } = options;
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (isEditableTarget(event.target)) return;
+      if (document.querySelector('[role="dialog"]') !== null) return;
+      const action = resolveDetailShortcut(event.key, { isLightboxOpen, hasPrev, hasNext });
+      if (action === 'back') onBack?.();
+      else if (action === 'prev') onPrev?.();
+      else if (action === 'next') onNext?.();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enabled, isLightboxOpen, hasPrev, hasNext, onBack, onPrev, onNext]);
+};
+
 export const GameDetail = ({
   game,
   onBack,
@@ -132,6 +161,17 @@ export const GameDetail = ({
 }: GameDetailProps): ReactNode => {
   const { t, i18n } = useTranslation();
   const translation = useGameTranslation(game, i18n.language);
+  const [isLightboxOpen, setLightboxOpen] = useState(false);
+
+  useDetailKeyboardShortcuts({
+    enabled: game !== null,
+    isLightboxOpen,
+    hasPrev,
+    hasNext,
+    onBack,
+    onPrev,
+    onNext,
+  });
 
   if (!game) {
     return null;
@@ -159,6 +199,7 @@ export const GameDetail = ({
         displaySummary={translation.displaySummary}
         displayStoryline={translation.displayStoryline}
         onShare={() => void shareCurrentPage(game.title, t('gameDetail.linkCopied'))}
+        onLightboxOpenChange={setLightboxOpen}
       />
     </div>
   );

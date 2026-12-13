@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
@@ -17,6 +17,7 @@ import {
 import { FilterPanel } from '@/features/dashboard/filterPanel';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useRecentSearches, type RecentSearch } from '@/hooks/useRecentSearches';
+import { isEditableTarget, isSearchFocusShortcut } from '@/lib/keyboardShortcuts';
 import { resetLastSearchedUrlKey } from '@/lib/searchKey';
 import { filterToSearchParams } from '@/lib/searchParams';
 import type { FilterState, GameResult } from '@/models/AppTypes';
@@ -156,6 +157,38 @@ const RootOverlays = ({
   </>
 );
 
+const focusVisibleSearchInput = (): void => {
+  const candidates = document.querySelectorAll<HTMLInputElement>('input[data-search-input]');
+  for (const input of candidates) {
+    if (input.offsetParent !== null) {
+      input.focus();
+      input.select();
+      return;
+    }
+  }
+};
+
+const useSearchFocusShortcut = (
+  isSidebarCollapsed: boolean,
+  setSidebarCollapsed: (collapsed: boolean) => void,
+): void => {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (isEditableTarget(event.target) || !isSearchFocusShortcut(event)) return;
+      event.preventDefault();
+      if (isSidebarCollapsed && window.innerWidth >= 1024) {
+        setSidebarCollapsed(false);
+        setTimeout(focusVisibleSearchInput, 150);
+        return;
+      }
+      focusVisibleSearchInput();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSidebarCollapsed, setSidebarCollapsed]);
+};
+
 export const RootLayout = (): ReactNode => {
   const routerState = useRouterState();
   const results = useSelector((state: RootState) => state.results.items);
@@ -171,6 +204,8 @@ export const RootLayout = (): ReactNode => {
   const [isSidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isFavoritesOpen, setFavoritesOpen] = useState(false);
   const [isSavedSearchesOpen, setSavedSearchesOpen] = useState(false);
+
+  useSearchFocusShortcut(isSidebarCollapsed, setSidebarCollapsed);
 
   const recent = useRecentSearches();
   const { favorites, removeFavorite } = useFavorites();

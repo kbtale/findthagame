@@ -36,6 +36,7 @@ export const DesktopSearchBar = ({
       </TooltipProvider>
       <div className="relative">
         <Input
+          data-search-input="desktop"
           placeholder={t('dashboard.searchPlaceholder')}
           value={searchTerm}
           onChange={(event) => onSearchTermChange(event.target.value)}
@@ -66,6 +67,7 @@ export const MobileSearchBar = ({
   return (
     <div className="relative flex-1">
       <Input
+        data-search-input="mobile"
         placeholder={t('dashboard.mobileSearchPlaceholder')}
         value={searchTerm}
         onChange={(event) => onSearchTermChange(event.target.value)}
