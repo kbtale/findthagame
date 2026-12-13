@@ -1,6 +1,7 @@
 import { useMemo, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchLoading } from '@/components/SearchLoading';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import {
   GameResultCard,
   GameResultRow,
@@ -123,26 +124,28 @@ export const ResultsGrid = ({
   const paginatedResults = sortedResults.slice(pageOffset, pageOffset + ITEMS_PER_PAGE);
 
   return (
-    <div className="flex flex-col gap-6 pb-20">
-      <ResultsToolbar
-        viewMode={viewMode}
-        onViewModeChange={onViewModeChange}
-        sortBy={sortBy}
-        onSortByChange={onSortByChange}
-        describeHandler={describeHandler}
-        onSearchFilters={onSearchFilters}
-      />
-      <ResultsItemsList
-        items={paginatedResults}
-        pageOffset={pageOffset}
-        viewMode={viewMode}
-        onCardClick={handleCardClick}
-      />
-      <ResultsPagination
-        currentPage={safePage}
-        totalPages={totalPages}
-        onPageChange={handlePageChange}
-      />
-    </div>
+    <TooltipProvider>
+      <div className="flex flex-col gap-6 pb-20">
+        <ResultsToolbar
+          viewMode={viewMode}
+          onViewModeChange={onViewModeChange}
+          sortBy={sortBy}
+          onSortByChange={onSortByChange}
+          describeHandler={describeHandler}
+          onSearchFilters={onSearchFilters}
+        />
+        <ResultsItemsList
+          items={paginatedResults}
+          pageOffset={pageOffset}
+          viewMode={viewMode}
+          onCardClick={handleCardClick}
+        />
+        <ResultsPagination
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
+      </div>
+    </TooltipProvider>
   );
 };

@@ -313,5 +313,19 @@
     "translate": "Übersetzen",
     "translating": "Übersetzen...",
     "seeOriginal": "Original anzeigen"
+  },
+  "matchReasons": {
+    "title": "Warum es passt",
+    "exactTitle": "Exakter Titel",
+    "titleMatch": "Titel-Treffer",
+    "altTitle": "Alternativer Titel",
+    "keywordMatch": "Stichwort-Treffer",
+    "summaryMatch": "Beschreibung passt",
+    "yearMatch": "Erschienen {{year}}",
+    "ageRating": "Altersfreigabe passt",
+    "developer": "Entwickler",
+    "publisher": "Publisher",
+    "porting": "Portierung",
+    "supporting": "Unterstützung"
   }
 }
