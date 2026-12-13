@@ -13,13 +13,21 @@ import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { searchGames } from '@/api/client';
 import { DescribeHandlerContext } from '@/contexts/DescribeHandlerContext';
 import { RecentSearchesContext } from '@/contexts/RecentSearchesContext';
+import { ActiveFilterChipsBar } from '@/features/dashboard/results/ActiveFilterChipsBar';
 import { ResultsGrid } from '@/features/dashboard/ResultsGrid';
-import { getLastSearchedUrlKey, setLastSearchedUrlKey } from '@/lib/searchKey';
-import { hasAnyFilter, searchParamsToFilter } from '@/lib/searchParams';
+import {
+  getLastSearchedUrlKey,
+  resetLastSearchedUrlKey,
+  setLastSearchedUrlKey,
+} from '@/lib/searchKey';
+import { filterToSearchParams, hasAnyFilter, searchParamsToFilter } from '@/lib/searchParams';
 import { parseViewMode, type ResultsViewMode, type SortOption } from '@/lib/sortGames';
 import { readStorageString, writeStorageString } from '@/lib/storage';
-import { setAllFilters } from '@/store/slices/detectiveSlice';
+import type { FilterState } from '@/models/AppTypes';
+import { resetFilters, setAllFilters } from '@/store/slices/detectiveSlice';
 import {
+  clearSelection,
+  resetResults,
   selectGame,
   setCurrentPage,
   setError,
@@ -87,6 +95,36 @@ const useUrlSearchSync = (
   }, [searchKey, hasParams, rawSearch, dispatch]);
 };
 
+const useChipActions = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const applyFilterChange = useCallback(
+    (nextFilters: FilterState) => {
+      const nextParams = filterToSearchParams(nextFilters);
+      dispatch(setAllFilters(nextFilters));
+      dispatch(clearSelection());
+      resetLastSearchedUrlKey();
+      if (hasAnyFilter(nextParams)) {
+        dispatch(setLoading());
+      } else {
+        dispatch(resetResults());
+      }
+      void navigate({ to: '/', search: nextParams });
+    },
+    [dispatch, navigate],
+  );
+
+  const clearAllFilters = useCallback(() => {
+    dispatch(resetFilters());
+    dispatch(resetResults());
+    resetLastSearchedUrlKey();
+    void navigate({ to: '/', search: {} });
+  }, [dispatch, navigate]);
+
+  return { applyFilterChange, clearAllFilters };
+};
+
 export const SearchResultsPage = (): ReactNode => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -97,17 +135,18 @@ export const SearchResultsPage = (): ReactNode => {
     () => toSearchRecord(routerState.location.search),
     [routerState.location.search],
   );
+  const filters = useSelector((state: RootState) => state.detective);
   const results = useSelector((state: RootState) => state.results.items);
   const status = useSelector((state: RootState) => state.results.request.status);
   const currentPage = useSelector((state: RootState) => state.results.currentPage);
   const sortBy = useSelector((state: RootState) => state.results.sortBy);
 
   useUrlSearchSync(rawSearch, status);
+  const { applyFilterChange, clearAllFilters } = useChipActions();
 
   const [resultsViewMode, setResultsViewModeState] = useState<ResultsViewMode>(() =>
     parseViewMode(readStorageString('resultsViewMode')),
   );
-
   const setResultsViewMode = (mode: ResultsViewMode) => {
     setResultsViewModeState(mode);
     writeStorageString('resultsViewMode', mode);
@@ -156,6 +195,12 @@ export const SearchResultsPage = (): ReactNode => {
       data-scroll-restoration-id="results-area"
       className="w-full h-full overflow-y-auto px-4 md:px-6 py-6"
     >
+      <ActiveFilterChipsBar
+        filters={filters}
+        hasResults={results.length > 0 || status === 'success'}
+        onChangeFilters={applyFilterChange}
+        onClearAll={clearAllFilters}
+      />
       <ResultsGrid
         results={results}
         isLoading={status === 'loading'}

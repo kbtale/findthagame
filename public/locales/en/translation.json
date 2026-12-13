@@ -79,7 +79,10 @@
     "noKeywordsTitle": "No Keywords Entered",
     "noKeywordsDescription": "You're about to search for games without keywords. This may return many results. Do you want to proceed?",
     "cancel": "Cancel",
-    "proceed": "Proceed"
+    "proceed": "Proceed",
+    "mainGamesOnly": "Main Games Only",
+    "removeFilter": "Remove {{label}}",
+    "activeFilters": "Active filters"
   },
   "results": {
     "noResults": "No Results",

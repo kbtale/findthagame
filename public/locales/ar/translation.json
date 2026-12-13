@@ -79,7 +79,10 @@
     "noKeywordsTitle": "لا توجد كلمات مفتاحية",
     "noKeywordsDescription": "أنت على وشك البحث عن ألعاب بدون كلمات مفتاحية. قد يؤدي ذلك إلى ظهور نتائج كثيرة. هل تريد المتابعة؟",
     "cancel": "إلغاء",
-    "proceed": "متابعة"
+    "proceed": "متابعة",
+    "mainGamesOnly": "الألعاب الرئيسية فقط",
+    "removeFilter": "إزالة {{label}}",
+    "activeFilters": "عوامل التصفية النشطة"
   },
   "results": {
     "noResults": "لا توجد نتائج",

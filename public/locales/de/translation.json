@@ -79,7 +79,10 @@
     "noKeywordsTitle": "Keine Suchbegriffe",
     "noKeywordsDescription": "Sie suchen ohne Suchbegriffe. Dies kann viele Ergebnisse liefern. Möchten Sie fortfahren?",
     "cancel": "Abbrechen",
-    "proceed": "Fortfahren"
+    "proceed": "Fortfahren",
+    "mainGamesOnly": "Nur Hauptspiele",
+    "removeFilter": "{{label}} entfernen",
+    "activeFilters": "Aktive Filter"
   },
   "results": {
     "noResults": "Keine Ergebnisse",
