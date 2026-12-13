@@ -79,7 +79,10 @@
     "noKeywordsTitle": "Sin palabras clave",
     "noKeywordsDescription": "Vas a buscar juegos sin palabras clave. Esto puede devolver muchos resultados. ¿Deseas continuar?",
     "cancel": "Cancelar",
-    "proceed": "Continuar"
+    "proceed": "Continuar",
+    "mainGamesOnly": "Solo juegos principales",
+    "removeFilter": "Quitar {{label}}",
+    "activeFilters": "Filtros activos"
   },
   "results": {
     "noResults": "Sin resultados",
@@ -101,7 +104,11 @@
     "cardView": "Tarjetas",
     "listView": "Lista",
     "noResultsTitle": "No se encontraron juegos",
-    "noResultsDescription": "Intenta ajustar tus filtros o término de búsqueda para encontrar más juegos."
+    "noResultsDescription": "Intenta ajustar tus filtros o término de búsqueda para encontrar más juegos.",
+    "screenshotsView": "Capturas",
+    "noScreenshots": "Solo portada",
+    "prevScreenshot": "Captura anterior",
+    "nextScreenshot": "Siguiente captura"
   },
   "genres": {
     "2": "Aventura gráfica",

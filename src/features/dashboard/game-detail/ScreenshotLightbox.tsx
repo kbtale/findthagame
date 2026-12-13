@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 interface ScreenshotLightboxProps {
@@ -60,26 +59,22 @@ export const ScreenshotLightbox = ({
 
             {total > 1 && activeIndex !== null && (
               <>
-                <Button
+                <button
                   type="button"
-                  variant="neutral"
-                  size="icon"
                   aria-label={t('gameDetail.prevScreenshot')}
                   onClick={() => onChangeIndex((activeIndex - 1 + total) % total)}
-                  className="absolute left-3 top-1/2 -translate-y-1/2"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-base bg-background/95 text-foreground border-2 border-border hover:bg-main hover:text-main-foreground transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
-                </Button>
-                <Button
+                </button>
+                <button
                   type="button"
-                  variant="neutral"
-                  size="icon"
                   aria-label={t('gameDetail.nextScreenshot')}
                   onClick={() => onChangeIndex((activeIndex + 1) % total)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-base bg-background/95 text-foreground border-2 border-border hover:bg-main hover:text-main-foreground transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
-                </Button>
+                </button>
               </>
             )}
           </div>

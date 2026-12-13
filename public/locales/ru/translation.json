@@ -79,7 +79,10 @@
     "noKeywordsTitle": "Нет ключевых слов",
     "noKeywordsDescription": "Вы собираетесь искать игры без ключевых слов. Это может вернуть много результатов. Продолжить?",
     "cancel": "Отмена",
-    "proceed": "Продолжить"
+    "proceed": "Продолжить",
+    "mainGamesOnly": "Только основные игры",
+    "removeFilter": "Убрать {{label}}",
+    "activeFilters": "Активные фильтры"
   },
   "results": {
     "noResults": "Нет результатов",
@@ -101,7 +104,11 @@
     "cardView": "Карточки",
     "listView": "Список",
     "noResultsTitle": "Игры не найдены",
-    "noResultsDescription": "Измените фильтры или поисковый запрос."
+    "noResultsDescription": "Измените фильтры или поисковый запрос.",
+    "screenshotsView": "Скриншоты",
+    "noScreenshots": "Только обложка",
+    "prevScreenshot": "Предыдущий скриншот",
+    "nextScreenshot": "Следующий скриншот"
   },
   "genres": {
     "2": "Квест",

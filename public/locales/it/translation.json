@@ -79,7 +79,10 @@
     "noKeywordsTitle": "Nessuna parola chiave",
     "noKeywordsDescription": "Stai per cercare giochi senza parole chiave. Questo potrebbe restituire molti risultati. Vuoi procedere?",
     "cancel": "Annulla",
-    "proceed": "Procedi"
+    "proceed": "Procedi",
+    "mainGamesOnly": "Solo giochi principali",
+    "removeFilter": "Rimuovi {{label}}",
+    "activeFilters": "Filtri attivi"
   },
   "results": {
     "noResults": "Nessun risultato",
@@ -101,7 +104,11 @@
     "cardView": "Schede",
     "listView": "Elenco",
     "noResultsTitle": "Nessun gioco trovato",
-    "noResultsDescription": "Modifica i filtri per trovare più giochi."
+    "noResultsDescription": "Modifica i filtri per trovare più giochi.",
+    "screenshotsView": "Screenshot",
+    "noScreenshots": "Solo copertina",
+    "prevScreenshot": "Screenshot precedente",
+    "nextScreenshot": "Screenshot successivo"
   },
   "genres": {
     "2": "Punta e clicca",
