@@ -49,6 +49,7 @@ const toSearchRecord = (value: unknown): Record<string, unknown> =>
 const useUrlSearchSync = (
   rawSearch: Record<string, unknown>,
   status: ResultsRequestState['status'],
+  retryNonce: number,
 ): void => {
   const dispatch = useDispatch();
   const recentSearchesCtx = useContext(RecentSearchesContext);
@@ -92,7 +93,7 @@ const useUrlSearchSync = (
         if (requestId !== latestRequestId.current) return;
         dispatch(setError(err instanceof Error ? err.message : 'Search failed'));
       });
-  }, [searchKey, hasParams, rawSearch, dispatch]);
+  }, [searchKey, hasParams, rawSearch, dispatch, retryNonce]);
 };
 
 const useChipActions = () => {
@@ -137,12 +138,20 @@ export const SearchResultsPage = (): ReactNode => {
   );
   const filters = useSelector((state: RootState) => state.detective);
   const results = useSelector((state: RootState) => state.results.items);
-  const status = useSelector((state: RootState) => state.results.request.status);
+  const request = useSelector((state: RootState) => state.results.request);
+  const status = request.status;
+  const searchError = request.status === 'error' ? request.error : null;
   const currentPage = useSelector((state: RootState) => state.results.currentPage);
   const sortBy = useSelector((state: RootState) => state.results.sortBy);
+  const [retryNonce, setRetryNonce] = useState(0);
 
-  useUrlSearchSync(rawSearch, status);
+  useUrlSearchSync(rawSearch, status, retryNonce);
   const { applyFilterChange, clearAllFilters } = useChipActions();
+
+  const handleRetry = useCallback(() => {
+    resetLastSearchedUrlKey();
+    setRetryNonce((prev) => prev + 1);
+  }, []);
 
   const [resultsViewMode, setResultsViewModeState] = useState<ResultsViewMode>(() =>
     parseViewMode(readStorageString('resultsViewMode')),
@@ -152,8 +161,6 @@ export const SearchResultsPage = (): ReactNode => {
     writeStorageString('resultsViewMode', mode);
   };
 
-  const containerRef = useRef<HTMLDivElement>(null);
-
   const handleSortByChange = useCallback((val: SortOption) => {
     dispatch(setSortBy(val));
   }, [dispatch]);
@@ -162,7 +169,7 @@ export const SearchResultsPage = (): ReactNode => {
     (index: number, origin: ClickOrigin) => {
       const game = results[index];
       if (game !== undefined) {
-        savedScrollPosition = containerRef.current?.scrollTop ?? 0;
+        savedScrollPosition = window.scrollY;
         dispatch(selectGame({ index, origin }));
         void navigate({ to: '/game/$gameId', params: { gameId: game.id.toString() } });
       }
@@ -179,19 +186,17 @@ export const SearchResultsPage = (): ReactNode => {
       savedScrollPosition = 0;
       return;
     }
-    const el = containerRef.current;
-    if (el === null || results.length === 0 || savedScrollPosition <= 0) return;
+    if (results.length === 0 || savedScrollPosition <= 0) return;
 
     const target = savedScrollPosition;
     requestAnimationFrame(() => {
-      el.scrollTop = target;
+      window.scrollTo({ top: target });
     });
   }, [results, status]);
 
   return (
     <div
       id="results-area"
-      ref={containerRef}
       data-scroll-restoration-id="results-area"
       className="w-full h-full overflow-y-auto px-4 md:px-6 py-6"
     >
@@ -205,6 +210,8 @@ export const SearchResultsPage = (): ReactNode => {
         results={results}
         isLoading={status === 'loading'}
         hasSearched={status === 'success'}
+        error={searchError}
+        onRetry={handleRetry}
         currentPage={currentPage}
         onPageChange={handlePageChange}
         onSelectGame={handleSelectGame}

@@ -108,7 +108,9 @@
     "screenshotsView": "Screenshots",
     "noScreenshots": "Nur Cover",
     "prevScreenshot": "Vorheriger Screenshot",
-    "nextScreenshot": "Nächster Screenshot"
+    "nextScreenshot": "Nächster Screenshot",
+    "searchErrorTitle": "Suche fehlgeschlagen",
+    "retrySearch": "Erneut versuchen"
   },
   "genres": {
     "2": "Point-and-Click",
@@ -315,7 +317,8 @@
     "seeOriginal": "Original anzeigen",
     "openScreenshot": "Screenshot {{index}} ansehen",
     "prevScreenshot": "Vorheriger Screenshot",
-    "nextScreenshot": "Nächster Screenshot"
+    "nextScreenshot": "Nächster Screenshot",
+    "translateError": "Text konnte nicht ubersetzt werden. Bitte erneut versuchen."
   },
   "matchReasons": {
     "title": "Warum es passt",

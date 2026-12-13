@@ -108,7 +108,9 @@
     "screenshotsView": "画面写真",
     "noScreenshots": "表紙のみ",
     "prevScreenshot": "前のスクリーンショット",
-    "nextScreenshot": "次のスクリーンショット"
+    "nextScreenshot": "次のスクリーンショット",
+    "searchErrorTitle": "検索に失敗しました",
+    "retrySearch": "再試行"
   },
   "genres": {
     "2": "ポイント&クリック",
@@ -315,7 +317,8 @@
     "seeOriginal": "原文を見る",
     "openScreenshot": "スクリーンショット{{index}}を表示",
     "prevScreenshot": "前のスクリーンショット",
-    "nextScreenshot": "次のスクリーンショット"
+    "nextScreenshot": "次のスクリーンショット",
+    "translateError": "テキストを翻訳できませんでした。もう一度お試しください。"
   },
   "matchReasons": {
     "title": "一致した理由",

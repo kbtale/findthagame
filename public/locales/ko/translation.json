@@ -108,7 +108,9 @@
     "screenshotsView": "스크린샷",
     "noScreenshots": "표지만 있음",
     "prevScreenshot": "이전 스크린샷",
-    "nextScreenshot": "다음 스크린샷"
+    "nextScreenshot": "다음 스크린샷",
+    "searchErrorTitle": "검색에 실패했습니다",
+    "retrySearch": "다시 시도"
   },
   "genres": {
     "2": "포인트 앤 클릭",
@@ -315,7 +317,8 @@
     "seeOriginal": "원문 보기",
     "openScreenshot": "스크린샷 {{index}} 보기",
     "prevScreenshot": "이전 스크린샷",
-    "nextScreenshot": "다음 스크린샷"
+    "nextScreenshot": "다음 스크린샷",
+    "translateError": "텍스트를 번역할 수 없습니다. 다시 시도해 주세요."
   },
   "matchReasons": {
     "title": "일치 이유",
