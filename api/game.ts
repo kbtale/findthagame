@@ -34,6 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       screenshots: screenshotsByGame.get(gameId) ?? [],
     };
 
+    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
     res.status(200).json(enrichedGame);
   } catch (error) {
     console.error('Game endpoint error:', error);

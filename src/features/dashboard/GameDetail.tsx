@@ -163,6 +163,14 @@ export const GameDetail = ({
   const translation = useGameTranslation(game, i18n.language);
   const [isLightboxOpen, setLightboxOpen] = useState(false);
 
+  useEffect(() => {
+    if (!game) return;
+    document.title = `${game.title} | FindThaGame`;
+    return () => {
+      document.title = 'FindThaGame';
+    };
+  }, [game]);
+
   useDetailKeyboardShortcuts({
     enabled: game !== null,
     isLightboxOpen,
