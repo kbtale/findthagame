@@ -315,7 +315,10 @@
     "seeOriginal": "See Original",
     "openScreenshot": "View screenshot {{index}}",
     "prevScreenshot": "Previous screenshot",
-    "nextScreenshot": "Next screenshot"
+    "nextScreenshot": "Next screenshot",
+    "videos": "Videos",
+    "playVideo": "Play {{name}}",
+    "similarGames": "Similar Games"
   },
   "matchReasons": {
     "title": "Why it matched",

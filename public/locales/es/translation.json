@@ -315,7 +315,10 @@
     "seeOriginal": "Ver Original",
     "openScreenshot": "Ver captura {{index}}",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Siguiente captura"
+    "nextScreenshot": "Siguiente captura",
+    "videos": "Videos",
+    "playVideo": "Reproducir {{name}}",
+    "similarGames": "Juegos similares"
   },
   "matchReasons": {
     "title": "Por qué coincide",

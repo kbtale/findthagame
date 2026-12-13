@@ -315,7 +315,10 @@
     "seeOriginal": "Original anzeigen",
     "openScreenshot": "Screenshot {{index}} ansehen",
     "prevScreenshot": "Vorheriger Screenshot",
-    "nextScreenshot": "Nächster Screenshot"
+    "nextScreenshot": "Nächster Screenshot",
+    "videos": "Videos",
+    "playVideo": "{{name}} abspielen",
+    "similarGames": "Ahnliche Spiele"
   },
   "matchReasons": {
     "title": "Warum es passt",

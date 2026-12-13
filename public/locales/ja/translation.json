@@ -315,7 +315,10 @@
     "seeOriginal": "原文を見る",
     "openScreenshot": "スクリーンショット{{index}}を表示",
     "prevScreenshot": "前のスクリーンショット",
-    "nextScreenshot": "次のスクリーンショット"
+    "nextScreenshot": "次のスクリーンショット",
+    "videos": "動画",
+    "playVideo": "{{name}} を再生",
+    "similarGames": "似ているゲーム"
   },
   "matchReasons": {
     "title": "一致した理由",

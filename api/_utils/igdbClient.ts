@@ -26,6 +26,16 @@ export const IGDB_GAME_FIELDS = [
   'age_ratings.rating_category',
 ].join(', ');
 
+export const IGDB_GAME_DETAIL_FIELDS = [
+  IGDB_GAME_FIELDS,
+  'videos.video_id',
+  'videos.name',
+  'similar_games.id',
+  'similar_games.name',
+  'similar_games.cover.url',
+  'similar_games.first_release_date',
+].join(', ');
+
 type IgdbEndpoint = 'games' | 'multiquery' | 'screenshots';
 
 interface RawScreenshotRow {

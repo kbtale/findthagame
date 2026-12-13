@@ -315,7 +315,10 @@
     "seeOriginal": "Показать оригинал",
     "openScreenshot": "Открыть скриншот {{index}}",
     "prevScreenshot": "Предыдущий скриншот",
-    "nextScreenshot": "Следующий скриншот"
+    "nextScreenshot": "Следующий скриншот",
+    "videos": "Видео",
+    "playVideo": "Воспроизвести {{name}}",
+    "similarGames": "Похожие игры"
   },
   "matchReasons": {
     "title": "Почему подходит",

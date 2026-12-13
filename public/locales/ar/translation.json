@@ -315,7 +315,10 @@
     "seeOriginal": "عرض الأصلي",
     "openScreenshot": "عرض اللقطة {{index}}",
     "prevScreenshot": "اللقطة السابقة",
-    "nextScreenshot": "اللقطة التالية"
+    "nextScreenshot": "اللقطة التالية",
+    "videos": "فيديوهات",
+    "playVideo": "تشغيل {{name}}",
+    "similarGames": "ألعاب مشابهة"
   },
   "matchReasons": {
     "title": "سبب التطابق",

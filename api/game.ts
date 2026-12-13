@@ -4,7 +4,7 @@ import { handlePreflightAndMethod, parsePositiveIntId } from './_utils/http.js';
 import {
   executeIgdbQuery,
   fetchScreenshotsByGameIds,
-  IGDB_GAME_FIELDS,
+  IGDB_GAME_DETAIL_FIELDS,
 } from './_utils/igdbClient.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
@@ -19,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
-    const query = `fields ${IGDB_GAME_FIELDS}; where id = ${gameId};`;
+    const query = `fields ${IGDB_GAME_DETAIL_FIELDS}; where id = ${gameId};`;
     const games = await executeIgdbQuery<IGDBGame[]>('games', query);
     const game = games[0];
 
