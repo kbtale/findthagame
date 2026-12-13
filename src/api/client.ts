@@ -150,12 +150,16 @@ export const fetchGameById = async (id: number): Promise<GameResult> => {
   return mapIGDBGameToGameResult(data);
 };
 
-export const findFilters = async (description: string): Promise<FiltersResponse> =>
+export const findFilters = async (
+  description: string,
+  currentFilters?: FilterState,
+): Promise<FiltersResponse> =>
   await requestJson<FiltersResponse>('/filters', {
     method: 'POST',
     body: JSON.stringify({
       description,
       uiLanguage: i18n.language || 'en',
+      ...(currentFilters !== undefined ? { currentFilters } : {}),
     }),
   });
 

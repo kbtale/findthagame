@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PencilLine } from 'lucide-react';
+import { PencilLine, Sparkles } from 'lucide-react';
 import { findFilters } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,11 +13,14 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { readSessionString, writeSessionString } from '@/lib/storage';
+import type { FilterState } from '@/models/AppTypes';
 import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
 
 interface DescribeGameProps {
   onDescribed: (result: FiltersResponse) => void;
   compact?: boolean;
+  mode?: 'describe' | 'refine';
+  currentFilters?: FilterState | undefined;
   onSearch?: ((filters: SearchFilters, search: string) => void) | undefined;
 }
 
@@ -30,6 +33,7 @@ const DRAFT_KEY = 'ftg-describe-draft';
 
 interface DescribeFormProps {
   compact: boolean;
+  isRefine: boolean;
   description: string;
   parseState: ParseUiState;
   onDescriptionChange: (value: string) => void;
@@ -38,6 +42,7 @@ interface DescribeFormProps {
 
 const DescribeForm = ({
   compact,
+  isRefine,
   description,
   parseState,
   onDescriptionChange,
@@ -45,6 +50,8 @@ const DescribeForm = ({
 }: DescribeFormProps): ReactNode => {
   const { t } = useTranslation();
   const isParsing = parseState.status === 'parsing';
+  const placeholderKey = isRefine ? 'describe.refinePlaceholder' : 'describe.placeholder';
+  const submitKey = isRefine ? 'describe.refineButton' : 'describe.button';
 
   return (
     <>
@@ -62,7 +69,7 @@ const DescribeForm = ({
             onSubmit();
           }
         }}
-        placeholder={t('describe.placeholder')}
+        placeholder={t(placeholderKey)}
         disabled={isParsing}
         rows={compact ? 3 : 4}
         autoFocus={compact}
@@ -74,7 +81,7 @@ const DescribeForm = ({
           disabled={isParsing || description.trim().length === 0}
           className="w-full"
         >
-          {isParsing ? t('describe.parsing') : t('describe.button')}
+          {isParsing ? t('describe.parsing') : t(submitKey)}
         </Button>
       </div>
       {parseState.status === 'error' && (
@@ -87,16 +94,23 @@ const DescribeForm = ({
 export const DescribeGame = ({
   onDescribed,
   compact = false,
+  mode = 'describe',
+  currentFilters,
   onSearch,
 }: DescribeGameProps): ReactNode => {
   const { t } = useTranslation();
-  const [description, setDescription] = useState(() => readSessionString(DRAFT_KEY));
+  const isRefine = mode === 'refine';
+  const [description, setDescription] = useState(() =>
+    isRefine ? '' : readSessionString(DRAFT_KEY),
+  );
   const [parseState, setParseState] = useState<ParseUiState>({ status: 'idle' });
   const [isModalOpen, setModalOpen] = useState(false);
 
   const handleDescriptionChange = (value: string) => {
     setDescription(value);
-    writeSessionString(DRAFT_KEY, value);
+    if (!isRefine) {
+      writeSessionString(DRAFT_KEY, value);
+    }
   };
 
   const handleDescribe = async () => {
@@ -105,8 +119,11 @@ export const DescribeGame = ({
 
     setParseState({ status: 'parsing' });
     try {
-      const result = await findFilters(text);
+      const result = await findFilters(text, isRefine ? currentFilters : undefined);
       onDescribed(result);
+      if (isRefine) {
+        setDescription('');
+      }
       setModalOpen(false);
       setParseState({ status: 'idle' });
       const resolvedSearch =
@@ -120,6 +137,7 @@ export const DescribeGame = ({
   const formNode = (
     <DescribeForm
       compact={compact}
+      isRefine={isRefine}
       description={description}
       parseState={parseState}
       onDescriptionChange={handleDescriptionChange}
@@ -128,6 +146,10 @@ export const DescribeGame = ({
   );
 
   if (compact) {
+    const triggerLabel = t(isRefine ? 'describe.refineTrigger' : 'describe.trigger');
+    const titleLabel = t(isRefine ? 'describe.refineTitle' : 'describe.titleCompact');
+    const descLabel = t(isRefine ? 'describe.refineDescription' : 'describe.description');
+
     return (
       <Dialog open={isModalOpen} onOpenChange={setModalOpen}>
         <DialogTrigger asChild>
@@ -135,16 +157,16 @@ export const DescribeGame = ({
             variant="neutral"
             size="sm"
             className="w-full md:w-auto md:px-3"
-            title={t('describe.trigger')}
+            title={triggerLabel}
           >
-            <PencilLine className="h-4 w-4" />
-            {t('describe.trigger')}
+            {isRefine ? <Sparkles className="h-4 w-4" /> : <PencilLine className="h-4 w-4" />}
+            {triggerLabel}
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="font-heading">{t('describe.titleCompact')}</DialogTitle>
-            <DialogDescription>{t('describe.description')}</DialogDescription>
+            <DialogTitle className="font-heading">{titleLabel}</DialogTitle>
+            <DialogDescription>{descLabel}</DialogDescription>
           </DialogHeader>
           <div className="text-left">{formNode}</div>
         </DialogContent>

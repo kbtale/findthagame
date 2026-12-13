@@ -239,7 +239,12 @@
     "trigger": "Describe",
     "description": "Write what you remember and the filters on the left will be filled in for you.",
     "error": "Couldn't read your description. Please try again.",
-    "filled": "Filters filled from your description. Review them on the left."
+    "filled": "Filters filled from your description. Review them on the left.",
+    "refineTrigger": "Refine with AI",
+    "refineTitle": "Refine your search with another clue",
+    "refineDescription": "Add or correct details and the current filters will be updated for you.",
+    "refinePlaceholder": "Actually it was 2D pixel art, had local co-op, and was on the Game Boy Advance...",
+    "refineButton": "Refine Search"
   },
   "errors": {
     "gameNotFound": "Game Not Found",
