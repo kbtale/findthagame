@@ -316,5 +316,19 @@
     "openScreenshot": "查看截图 {{index}}",
     "prevScreenshot": "上一张截图",
     "nextScreenshot": "下一张截图"
+  },
+  "matchReasons": {
+    "title": "匹配原因",
+    "exactTitle": "标题完全匹配",
+    "titleMatch": "标题匹配",
+    "altTitle": "别名匹配",
+    "keywordMatch": "关键词匹配",
+    "summaryMatch": "简介匹配",
+    "yearMatch": "{{year}}年发售",
+    "ageRating": "分级匹配",
+    "developer": "开发商",
+    "publisher": "发行商",
+    "porting": "移植",
+    "supporting": "协助"
   }
 }

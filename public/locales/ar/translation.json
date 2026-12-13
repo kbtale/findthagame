@@ -316,5 +316,19 @@
     "openScreenshot": "عرض اللقطة {{index}}",
     "prevScreenshot": "اللقطة السابقة",
     "nextScreenshot": "اللقطة التالية"
+  },
+  "matchReasons": {
+    "title": "سبب التطابق",
+    "exactTitle": "تطابق تام للعنوان",
+    "titleMatch": "تطابق في العنوان",
+    "altTitle": "عنوان بديل",
+    "keywordMatch": "كلمة مفتاحية مطابقة",
+    "summaryMatch": "تطابق في الوصف",
+    "yearMatch": "صدرت عام {{year}}",
+    "ageRating": "تطابق التصنيف العمري",
+    "developer": "المطور",
+    "publisher": "الناشر",
+    "porting": "نقل",
+    "supporting": "دعم"
   }
 }

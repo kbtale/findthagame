@@ -316,5 +316,19 @@
     "openScreenshot": "Voir la capture {{index}}",
     "prevScreenshot": "Capture précédente",
     "nextScreenshot": "Capture suivante"
+  },
+  "matchReasons": {
+    "title": "Pourquoi ce résultat",
+    "exactTitle": "Titre exact",
+    "titleMatch": "Titre correspondant",
+    "altTitle": "Titre alternatif",
+    "keywordMatch": "Mot-clé trouvé",
+    "summaryMatch": "Description correspondante",
+    "yearMatch": "Sorti en {{year}}",
+    "ageRating": "Classification par âge",
+    "developer": "Développeur",
+    "publisher": "Éditeur",
+    "porting": "Portage",
+    "supporting": "Support"
   }
 }

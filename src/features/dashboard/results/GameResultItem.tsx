@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { MatchScoreBadge } from '@/features/dashboard/results/MatchScoreBadge';
 import type { GameResult } from '@/models/AppTypes';
 
 const PEEK_INTERVAL_MS = 1400;
@@ -37,22 +38,17 @@ const useHoverScreenshotPeek = (screenshots: readonly string[]) => {
   };
 };
 
-const GameBadges = ({ game }: { game: GameResult }): ReactNode => {
-  const { t } = useTranslation();
-  return (
-    <>
-      {game.rating !== undefined && game.rating > 0 && (
-        <Badge>
-          <Star className="w-3 h-3 fill-current" />
-          {(game.rating / 10).toFixed(1)}
-        </Badge>
-      )}
-      <Badge variant="neutral">
-        {t('results.match')}: {game.matchScore.toFixed(3)}
+const GameBadges = ({ game }: { game: GameResult }): ReactNode => (
+  <>
+    {game.rating !== undefined && game.rating > 0 && (
+      <Badge>
+        <Star className="w-3 h-3 fill-current" />
+        {(game.rating / 10).toFixed(1)}
       </Badge>
-    </>
-  );
-};
+    )}
+    <MatchScoreBadge score={game.matchScore} reasons={game.matchReasons} />
+  </>
+);
 
 export const GameResultCard = ({ game, onSelect }: GameResultItemProps): ReactNode => {
   const { t } = useTranslation();

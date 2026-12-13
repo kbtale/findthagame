@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share2 } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { GameBadgeGroup } from '@/features/dashboard/game-detail/GameBadgeGroup';
 import { GameStatsRow } from '@/features/dashboard/game-detail/GameStatsRow';
 import { ScreenshotLightbox } from '@/features/dashboard/game-detail/ScreenshotLightbox';
+import { formatMatchReason } from '@/lib/formatMatchReason';
 import type { GameResult } from '@/models/AppTypes';
 
 interface GameDetailCardProps {
@@ -47,10 +49,17 @@ const GameHeroSection = ({ game }: { game: GameResult }): ReactNode => {
 
         <GameStatsRow game={game} className="hidden md:grid" />
 
-        <div className="inline-block px-3 py-1 bg-main text-main-foreground rounded-base border-2 border-border">
-          <span className="font-heading text-sm">
-            {game.matchScore.toFixed(2)} {t('results.match')}
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="inline-block px-3 py-1 bg-main text-main-foreground rounded-base border-2 border-border">
+            <span className="font-heading text-sm">
+              {game.matchScore.toFixed(2)} {t('results.match')}
+            </span>
+          </div>
+          {(game.matchReasons ?? []).map((reason, idx) => (
+            <Badge key={`${reason.kind}-${idx}`} variant="neutral">
+              {formatMatchReason(reason, t)}
+            </Badge>
+          ))}
         </div>
       </div>
     </div>

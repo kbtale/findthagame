@@ -316,5 +316,19 @@
     "openScreenshot": "View screenshot {{index}}",
     "prevScreenshot": "Previous screenshot",
     "nextScreenshot": "Next screenshot"
+  },
+  "matchReasons": {
+    "title": "Why it matched",
+    "exactTitle": "Exact title match",
+    "titleMatch": "Title match",
+    "altTitle": "Alternative title",
+    "keywordMatch": "Matched keyword",
+    "summaryMatch": "Matched description",
+    "yearMatch": "Released in {{year}}",
+    "ageRating": "Age rating match",
+    "developer": "Developer",
+    "publisher": "Publisher",
+    "porting": "Porting",
+    "supporting": "Supporting"
   }
 }
