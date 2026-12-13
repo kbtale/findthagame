@@ -101,7 +101,11 @@
     "cardView": "Karten",
     "listView": "Liste",
     "noResultsTitle": "Keine Spiele gefunden",
-    "noResultsDescription": "Passen Sie Filter oder Suchbegriff an."
+    "noResultsDescription": "Passen Sie Filter oder Suchbegriff an.",
+    "screenshotsView": "Screenshots",
+    "noScreenshots": "Nur Cover",
+    "prevScreenshot": "Vorheriger Screenshot",
+    "nextScreenshot": "Nächster Screenshot"
   },
   "genres": {
     "2": "Point-and-Click",

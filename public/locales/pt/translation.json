@@ -101,7 +101,11 @@
     "cardView": "Cartões",
     "listView": "Lista",
     "noResultsTitle": "Nenhum jogo encontrado",
-    "noResultsDescription": "Ajuste os filtros para encontrar mais jogos."
+    "noResultsDescription": "Ajuste os filtros para encontrar mais jogos.",
+    "screenshotsView": "Capturas",
+    "noScreenshots": "Apenas capa",
+    "prevScreenshot": "Captura anterior",
+    "nextScreenshot": "Próxima captura"
   },
   "genres": {
     "2": "Aponte e clique",

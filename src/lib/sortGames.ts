@@ -12,7 +12,9 @@ export const SORT_OPTIONS = [
 
 export type SortOption = (typeof SORT_OPTIONS)[number];
 
-export type ResultsViewMode = 'card' | 'list';
+export const VIEW_MODES = ['card', 'list', 'screenshots'] as const;
+
+export type ResultsViewMode = (typeof VIEW_MODES)[number];
 
 export const isSortOption = (value: unknown): value is SortOption =>
   typeof value === 'string' && SORT_OPTIONS.some((option) => option === value);
@@ -20,8 +22,12 @@ export const isSortOption = (value: unknown): value is SortOption =>
 export const parseSortOption = (value: unknown): SortOption =>
   isSortOption(value) ? value : 'relevance';
 
-export const parseViewMode = (value: unknown): ResultsViewMode =>
-  value === 'list' ? 'list' : 'card';
+export const parseViewMode = (value: unknown): ResultsViewMode => {
+  if (value === 'list' || value === 'screenshots') {
+    return value;
+  }
+  return 'card';
+};
 
 const compareNumberThenTitle = (
   aVal: number,

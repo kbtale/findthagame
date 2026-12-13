@@ -101,7 +101,11 @@
     "cardView": "بطاقات",
     "listView": "قائمة",
     "noResultsTitle": "لم يتم العثور على ألعاب",
-    "noResultsDescription": "حاول تعديل الفلاتر أو مصطلح البحث للعثور على المزيد من الألعاب."
+    "noResultsDescription": "حاول تعديل الفلاتر أو مصطلح البحث للعثور على المزيد من الألعاب.",
+    "screenshotsView": "لقطات اللعب",
+    "noScreenshots": "الغلاف فقط",
+    "prevScreenshot": "اللقطة السابقة",
+    "nextScreenshot": "اللقطة التالية"
   },
   "genres": {
     "2": "مغامرة رسومية",

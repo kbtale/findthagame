@@ -101,7 +101,11 @@
     "cardView": "Карточки",
     "listView": "Список",
     "noResultsTitle": "Игры не найдены",
-    "noResultsDescription": "Измените фильтры или поисковый запрос."
+    "noResultsDescription": "Измените фильтры или поисковый запрос.",
+    "screenshotsView": "Скриншоты",
+    "noScreenshots": "Только обложка",
+    "prevScreenshot": "Предыдущий скриншот",
+    "nextScreenshot": "Следующий скриншот"
   },
   "genres": {
     "2": "Квест",

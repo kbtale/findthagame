@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LayoutGrid, List } from 'lucide-react';
+import { Image, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -45,12 +45,12 @@ export const ResultsToolbar = ({
         </div>
       )}
 
-      <div className="flex gap-2 items-center w-full justify-end md:ml-auto md:w-auto md:order-3">
+      <div className="flex flex-wrap gap-2 items-center w-full justify-end md:ml-auto md:w-auto md:order-3">
         <Select
           value={sortBy}
           onValueChange={(value) => onSortByChange?.(parseSortOption(value))}
         >
-          <SelectTrigger className="h-9 w-[180px] md:w-[220px] bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none transition-all cursor-pointer">
+          <SelectTrigger className="h-9 w-[170px] md:w-[210px] bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none transition-all cursor-pointer">
             <SelectValue placeholder={t('sorting.title')} />
           </SelectTrigger>
           <SelectContent>
@@ -69,7 +69,16 @@ export const ResultsToolbar = ({
           onClick={() => onViewModeChange?.('card')}
         >
           <LayoutGrid className="h-4 w-4" />
-          {t('results.cardView')}
+          <span className="hidden sm:inline">{t('results.cardView')}</span>
+        </Button>
+        <Button
+          variant={viewMode === 'screenshots' ? 'default' : 'neutral'}
+          size="sm"
+          className="hover:translate-x-0 hover:translate-y-0"
+          onClick={() => onViewModeChange?.('screenshots')}
+        >
+          <Image className="h-4 w-4" />
+          <span className="hidden sm:inline">{t('results.screenshotsView')}</span>
         </Button>
         <Button
           variant={viewMode === 'list' ? 'default' : 'neutral'}
@@ -78,7 +87,7 @@ export const ResultsToolbar = ({
           onClick={() => onViewModeChange?.('list')}
         >
           <List className="h-4 w-4" />
-          {t('results.listView')}
+          <span className="hidden sm:inline">{t('results.listView')}</span>
         </Button>
       </div>
     </div>

@@ -101,7 +101,11 @@
     "cardView": "Tarjetas",
     "listView": "Lista",
     "noResultsTitle": "No se encontraron juegos",
-    "noResultsDescription": "Intenta ajustar tus filtros o término de búsqueda para encontrar más juegos."
+    "noResultsDescription": "Intenta ajustar tus filtros o término de búsqueda para encontrar más juegos.",
+    "screenshotsView": "Capturas",
+    "noScreenshots": "Solo portada",
+    "prevScreenshot": "Captura anterior",
+    "nextScreenshot": "Siguiente captura"
   },
   "genres": {
     "2": "Aventura gráfica",
