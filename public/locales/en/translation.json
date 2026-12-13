@@ -315,7 +315,8 @@
     "seeOriginal": "See Original",
     "openScreenshot": "View screenshot {{index}}",
     "prevScreenshot": "Previous screenshot",
-    "nextScreenshot": "Next screenshot"
+    "nextScreenshot": "Next screenshot",
+    "filterBy": "Filter by {{value}}"
   },
   "matchReasons": {
     "title": "Why it matched",

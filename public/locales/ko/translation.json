@@ -315,7 +315,8 @@
     "seeOriginal": "원문 보기",
     "openScreenshot": "스크린샷 {{index}} 보기",
     "prevScreenshot": "이전 스크린샷",
-    "nextScreenshot": "다음 스크린샷"
+    "nextScreenshot": "다음 스크린샷",
+    "filterBy": "{{value}} 필터링"
   },
   "matchReasons": {
     "title": "일치 이유",

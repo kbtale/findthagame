@@ -315,7 +315,8 @@
     "seeOriginal": "原文を見る",
     "openScreenshot": "スクリーンショット{{index}}を表示",
     "prevScreenshot": "前のスクリーンショット",
-    "nextScreenshot": "次のスクリーンショット"
+    "nextScreenshot": "次のスクリーンショット",
+    "filterBy": "{{value}} で絞り込む"
   },
   "matchReasons": {
     "title": "一致した理由",

@@ -315,7 +315,8 @@
     "seeOriginal": "عرض الأصلي",
     "openScreenshot": "عرض اللقطة {{index}}",
     "prevScreenshot": "اللقطة السابقة",
-    "nextScreenshot": "اللقطة التالية"
+    "nextScreenshot": "اللقطة التالية",
+    "filterBy": "تصفية حسب {{value}}"
   },
   "matchReasons": {
     "title": "سبب التطابق",

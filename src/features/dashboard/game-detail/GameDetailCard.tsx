@@ -1,13 +1,18 @@
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from '@tanstack/react-router';
 import { Share2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { GameBadgeGroup } from '@/features/dashboard/game-detail/GameBadgeGroup';
 import { GameStatsRow } from '@/features/dashboard/game-detail/GameStatsRow';
 import { ScreenshotLightbox } from '@/features/dashboard/game-detail/ScreenshotLightbox';
+import { resolveDetailFilterParams, stripCompanyRoles } from '@/lib/detailFilterLinks';
 import { formatMatchReason } from '@/lib/formatMatchReason';
+import { resetLastSearchedUrlKey } from '@/lib/searchKey';
 import type { GameResult } from '@/models/AppTypes';
+import { clearSelection, setLoading } from '@/store/slices/resultsSlice';
 
 interface GameDetailCardProps {
   game: GameResult;
@@ -17,7 +22,13 @@ interface GameDetailCardProps {
   onLightboxOpenChange?: ((open: boolean) => void) | undefined;
 }
 
-const GameHeroSection = ({ game }: { game: GameResult }): ReactNode => {
+const GameHeroSection = ({
+  game,
+  onSelectFilter,
+}: {
+  game: GameResult;
+  onSelectFilter: (params: Record<string, string>) => void;
+}): ReactNode => {
   const { t } = useTranslation();
 
   return (
@@ -42,7 +53,25 @@ const GameHeroSection = ({ game }: { game: GameResult }): ReactNode => {
           {game.companies.length > 0 && (
             <>
               <span className="opacity-30">|</span>
-              <span>{game.companies.join(', ')}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {game.companies.map((company) => {
+                  const params = resolveDetailFilterParams('company', company);
+                  if (params === null) {
+                    return <span key={company}>{company}</span>;
+                  }
+                  return (
+                    <button
+                      key={company}
+                      type="button"
+                      onClick={() => onSelectFilter(params)}
+                      title={t('gameDetail.filterBy', { value: stripCompanyRoles(company) })}
+                      className="underline decoration-dotted underline-offset-4 hover:text-main transition-colors cursor-pointer"
+                    >
+                      {company}
+                    </button>
+                  );
+                })}
+              </div>
             </>
           )}
         </div>
@@ -120,6 +149,61 @@ const GameScreenshotsGrid = ({
   );
 };
 
+const GameMetadataGrid = ({
+  game,
+  onSelectFilter,
+}: {
+  game: GameResult;
+  onSelectFilter: (params: Record<string, string>) => void;
+}): ReactNode => {
+  const { t } = useTranslation();
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <GameBadgeGroup
+        label={t('results.genres')}
+        items={game.genres}
+        namespace="genres"
+        filterKind="genres"
+        onSelectFilter={onSelectFilter}
+      />
+      <GameBadgeGroup
+        label={t('results.themes')}
+        items={game.themes}
+        namespace="themes"
+        filterKind="themes"
+        onSelectFilter={onSelectFilter}
+      />
+      <GameBadgeGroup
+        label={t('results.platforms')}
+        items={game.platforms}
+        namespace="platforms"
+        filterKind="platforms"
+        onSelectFilter={onSelectFilter}
+      />
+      <GameBadgeGroup
+        label={t('results.modes')}
+        items={game.gameModes}
+        namespace="gameModes"
+        filterKind="gameModes"
+        onSelectFilter={onSelectFilter}
+      />
+      <GameBadgeGroup
+        label={t('results.perspective')}
+        items={game.perspectives}
+        namespace="perspectives"
+        filterKind="perspectives"
+        onSelectFilter={onSelectFilter}
+      />
+      <GameBadgeGroup
+        label={t('gameDetail.keywords')}
+        items={game.keywords}
+        filterKind="keywords"
+        onSelectFilter={onSelectFilter}
+      />
+    </div>
+  );
+};
+
 export const GameDetailCard = ({
   game,
   displaySummary,
@@ -128,12 +212,24 @@ export const GameDetailCard = ({
   onLightboxOpenChange,
 }: GameDetailCardProps): ReactNode => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const handleChangeLightbox = (nextIndex: number | null) => {
     setLightboxIndex(nextIndex);
     onLightboxOpenChange?.(nextIndex !== null);
   };
+
+  const handleSelectFilter = useCallback(
+    (params: Record<string, string>) => {
+      dispatch(clearSelection());
+      dispatch(setLoading());
+      resetLastSearchedUrlKey();
+      void navigate({ to: '/', search: params });
+    },
+    [dispatch, navigate],
+  );
 
   return (
     <>
@@ -151,32 +247,13 @@ export const GameDetailCard = ({
         </div>
 
         <div className="p-6 space-y-6">
-          <GameHeroSection game={game} />
+          <GameHeroSection game={game} onSelectFilter={handleSelectFilter} />
           <GameStatsRow game={game} className="md:hidden" />
 
           <GameTextSection title={t('gameDetail.summary')} body={displaySummary} />
           <GameTextSection title={t('gameDetail.storyline')} body={displayStoryline} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <GameBadgeGroup label={t('results.genres')} items={game.genres} namespace="genres" />
-            <GameBadgeGroup label={t('results.themes')} items={game.themes} namespace="themes" />
-            <GameBadgeGroup
-              label={t('results.platforms')}
-              items={game.platforms}
-              namespace="platforms"
-            />
-            <GameBadgeGroup
-              label={t('results.modes')}
-              items={game.gameModes}
-              namespace="gameModes"
-            />
-            <GameBadgeGroup
-              label={t('results.perspective')}
-              items={game.perspectives}
-              namespace="perspectives"
-            />
-            <GameBadgeGroup label={t('gameDetail.keywords')} items={game.keywords} />
-          </div>
+          <GameMetadataGrid game={game} onSelectFilter={handleSelectFilter} />
 
           <GameScreenshotsGrid
             title={game.title}

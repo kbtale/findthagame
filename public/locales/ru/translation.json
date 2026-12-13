@@ -315,7 +315,8 @@
     "seeOriginal": "Показать оригинал",
     "openScreenshot": "Открыть скриншот {{index}}",
     "prevScreenshot": "Предыдущий скриншот",
-    "nextScreenshot": "Следующий скриншот"
+    "nextScreenshot": "Следующий скриншот",
+    "filterBy": "Фильтровать по {{value}}"
   },
   "matchReasons": {
     "title": "Почему подходит",

@@ -315,7 +315,8 @@
     "seeOriginal": "查看原文",
     "openScreenshot": "查看截图 {{index}}",
     "prevScreenshot": "上一张截图",
-    "nextScreenshot": "下一张截图"
+    "nextScreenshot": "下一张截图",
+    "filterBy": "按 {{value}} 筛选"
   },
   "matchReasons": {
     "title": "匹配原因",

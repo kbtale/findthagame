@@ -315,7 +315,8 @@
     "seeOriginal": "Voir l'original",
     "openScreenshot": "Voir la capture {{index}}",
     "prevScreenshot": "Capture précédente",
-    "nextScreenshot": "Capture suivante"
+    "nextScreenshot": "Capture suivante",
+    "filterBy": "Filtrer par {{value}}"
   },
   "matchReasons": {
     "title": "Pourquoi ce résultat",
