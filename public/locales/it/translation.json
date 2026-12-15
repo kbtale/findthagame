@@ -231,7 +231,12 @@
     "trigger": "Descrivi",
     "description": "Scrivi ciò che ricordi e i filtri a sinistra verranno compilati per te.",
     "error": "Impossibile leggere la descrizione. Riprova.",
-    "filled": "Filtri compilati in base alla tua descrizione. Controllali a sinistra."
+    "filled": "Filtri compilati in base alla tua descrizione. Controllali a sinistra.",
+    "refineTrigger": "Affina",
+    "refineTitle": "Affina la ricerca con un altro indizio",
+    "refineDescription": "Aggiungi o correggi dettagli e i filtri attuali verranno aggiornati.",
+    "refinePlaceholder": "In realta era in pixel art 2D, con co-op locale, su Game Boy Advance...",
+    "refineButton": "Affina ricerca"
   },
   "errors": {
     "gameNotFound": "Gioco non trovato",
