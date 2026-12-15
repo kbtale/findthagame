@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { Image, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +18,7 @@ import {
   type SortOption,
 } from '@/lib/sortGames';
 import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
+import type { RootState } from '@/store/store';
 
 interface ResultsToolbarProps {
   viewMode: ResultsViewMode;
@@ -36,12 +38,19 @@ export const ResultsToolbar = ({
   onSearchFilters,
 }: ResultsToolbarProps): ReactNode => {
   const { t } = useTranslation();
+  const currentFilters = useSelector((state: RootState) => state.detective);
 
   return (
     <div className="flex flex-wrap gap-2">
       {describeHandler !== null && describeHandler !== undefined && (
         <div className="w-full md:order-2 md:mr-auto md:w-auto">
-          <DescribeGame onDescribed={describeHandler} onSearch={onSearchFilters} compact />
+          <DescribeGame
+            onDescribed={describeHandler}
+            onSearch={onSearchFilters}
+            compact
+            mode="refine"
+            currentFilters={currentFilters}
+          />
         </div>
       )}
 

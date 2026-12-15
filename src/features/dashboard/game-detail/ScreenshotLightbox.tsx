@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { toHighResScreenshotUrl } from '@/lib/imageUrls';
 
 interface ScreenshotLightboxProps {
   title: string;
@@ -52,7 +53,7 @@ export const ScreenshotLightbox = ({
         {currentUrl !== undefined && (
           <div className="relative flex items-center justify-center bg-black rounded-base border-2 border-border overflow-hidden">
             <img
-              src={currentUrl}
+              src={toHighResScreenshotUrl(currentUrl)}
               alt={`${title} screenshot ${(activeIndex ?? 0) + 1}`}
               className="max-h-[75vh] w-auto object-contain"
             />

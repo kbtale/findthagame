@@ -99,7 +99,7 @@ const toCoverUrl = (url: string | undefined): string | undefined =>
   url ? `https:${url.replace('t_thumb', 't_cover_big')}` : undefined;
 
 const toScreenshotUrls = (game: IGDBGame): string[] =>
-  (game.screenshots ?? []).map((shot) => `https:${shot.url.replace('t_thumb', 't_1080p')}`);
+  (game.screenshots ?? []).map((shot) => `https:${shot.url.replace('t_thumb', 't_screenshot_med')}`);
 
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
 
@@ -187,12 +187,16 @@ export const fetchGameById = async (id: number): Promise<GameResult> => {
   return mapIGDBGameToGameResult(data);
 };
 
-export const findFilters = async (description: string): Promise<FiltersResponse> =>
+export const findFilters = async (
+  description: string,
+  currentFilters?: FilterState,
+): Promise<FiltersResponse> =>
   await requestJson<FiltersResponse>('/filters', {
     method: 'POST',
     body: JSON.stringify({
       description,
       uiLanguage: i18n.language || 'en',
+      ...(currentFilters !== undefined ? { currentFilters } : {}),
     }),
   });
 

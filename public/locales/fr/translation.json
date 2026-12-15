@@ -108,7 +108,9 @@
     "screenshotsView": "Captures",
     "noScreenshots": "Jaquette seule",
     "prevScreenshot": "Capture précédente",
-    "nextScreenshot": "Capture suivante"
+    "nextScreenshot": "Capture suivante",
+    "searchErrorTitle": "Echec de la recherche",
+    "retrySearch": "Reessayer"
   },
   "genres": {
     "2": "Aventure graphique",
@@ -229,7 +231,12 @@
     "trigger": "Décrire",
     "description": "Écrivez ce dont vous vous souvenez et les filtres à gauche seront remplis pour vous.",
     "error": "Impossible de lire votre description. Veuillez réessayer.",
-    "filled": "Filtres renseignés à partir de votre description. Vérifiez-les à gauche."
+    "filled": "Filtres renseignés à partir de votre description. Vérifiez-les à gauche.",
+    "refineTrigger": "Affiner",
+    "refineTitle": "Affinez votre recherche avec un nouvel indice",
+    "refineDescription": "Ajoutez ou corrigez des details et les filtres actuels seront mis a jour.",
+    "refinePlaceholder": "En fait c etait en pixel art 2D, avec coop locale, sur Game Boy Advance...",
+    "refineButton": "Affiner la recherche"
   },
   "errors": {
     "gameNotFound": "Jeu introuvable",
@@ -316,6 +323,7 @@
     "openScreenshot": "Voir la capture {{index}}",
     "prevScreenshot": "Capture précédente",
     "nextScreenshot": "Capture suivante",
+    "translateError": "Impossible de traduire le texte. Veuillez reessayer.",
     "videos": "Videos",
     "playVideo": "Lire {{name}}",
     "similarGames": "Jeux similaires"

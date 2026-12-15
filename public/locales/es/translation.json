@@ -108,7 +108,9 @@
     "screenshotsView": "Capturas",
     "noScreenshots": "Solo portada",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Siguiente captura"
+    "nextScreenshot": "Siguiente captura",
+    "searchErrorTitle": "Error al buscar",
+    "retrySearch": "Intentar de nuevo"
   },
   "genres": {
     "2": "Aventura gráfica",
@@ -229,7 +231,12 @@
     "trigger": "Describir",
     "description": "Escribe lo que recuerdas y los filtros de la izquierda se completarán automáticamente.",
     "error": "No se pudo leer tu descripción. Por favor intenta de nuevo.",
-    "filled": "Filtros completados a partir de tu descripción. Revísalos a la izquierda."
+    "filled": "Filtros completados a partir de tu descripción. Revísalos a la izquierda.",
+    "refineTrigger": "Refinar",
+    "refineTitle": "Refina tu busqueda con otra pista",
+    "refineDescription": "Agrega o corrige detalles y los filtros actuales se actualizaran por ti.",
+    "refinePlaceholder": "En realidad era pixel art 2D, tenia cooperativo local y salio en Game Boy Advance...",
+    "refineButton": "Refinar busqueda"
   },
   "errors": {
     "gameNotFound": "Juego no encontrado",
@@ -316,6 +323,7 @@
     "openScreenshot": "Ver captura {{index}}",
     "prevScreenshot": "Captura anterior",
     "nextScreenshot": "Siguiente captura",
+    "translateError": "No se pudo traducir el texto. Intentalo de nuevo.",
     "videos": "Videos",
     "playVideo": "Reproducir {{name}}",
     "similarGames": "Juegos similares"
