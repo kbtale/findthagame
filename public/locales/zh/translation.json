@@ -324,6 +324,9 @@
     "prevScreenshot": "上一张截图",
     "nextScreenshot": "下一张截图",
     "translateError": "无法翻译文本，请重试。",
+    "videos": "视频",
+    "playVideo": "播放 {{name}}",
+    "similarGames": "类似游戏",
     "filterBy": "按 {{value}} 筛选"
   },
   "matchReasons": {

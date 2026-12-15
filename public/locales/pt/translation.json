@@ -324,6 +324,9 @@
     "prevScreenshot": "Captura anterior",
     "nextScreenshot": "Próxima captura",
     "translateError": "Nao foi possivel traduzir o texto. Tente novamente.",
+    "videos": "Videos",
+    "playVideo": "Reproduzir {{name}}",
+    "similarGames": "Jogos semelhantes",
     "filterBy": "Filtrar por {{value}}"
   },
   "matchReasons": {

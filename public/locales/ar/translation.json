@@ -324,6 +324,9 @@
     "prevScreenshot": "اللقطة السابقة",
     "nextScreenshot": "اللقطة التالية",
     "translateError": "تعذرت ترجمة النص. يرجى المحاولة مرة اخرى.",
+    "videos": "فيديوهات",
+    "playVideo": "تشغيل {{name}}",
+    "similarGames": "ألعاب مشابهة",
     "filterBy": "تصفية حسب {{value}}"
   },
   "matchReasons": {

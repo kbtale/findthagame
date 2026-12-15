@@ -324,6 +324,9 @@
     "prevScreenshot": "前のスクリーンショット",
     "nextScreenshot": "次のスクリーンショット",
     "translateError": "テキストを翻訳できませんでした。もう一度お試しください。",
+    "videos": "動画",
+    "playVideo": "{{name}} を再生",
+    "similarGames": "似ているゲーム",
     "filterBy": "{{value}} で絞り込む"
   },
   "matchReasons": {

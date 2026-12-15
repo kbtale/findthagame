@@ -6,6 +6,7 @@ import { Share2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { GameBadgeGroup } from '@/features/dashboard/game-detail/GameBadgeGroup';
+import { GameMediaExtras } from '@/features/dashboard/game-detail/GameMediaExtras';
 import { GameStatsRow } from '@/features/dashboard/game-detail/GameStatsRow';
 import { ScreenshotLightbox } from '@/features/dashboard/game-detail/ScreenshotLightbox';
 import { resolveDetailFilterParams, stripCompanyRoles } from '@/lib/detailFilterLinks';
@@ -260,6 +261,7 @@ export const GameDetailCard = ({
             screenshots={game.screenshots}
             onOpenIndex={handleChangeLightbox}
           />
+          <GameMediaExtras game={game} />
         </div>
       </div>
 

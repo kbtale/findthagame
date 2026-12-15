@@ -324,6 +324,9 @@
     "prevScreenshot": "Previous screenshot",
     "nextScreenshot": "Next screenshot",
     "translateError": "Could not translate text. Please try again.",
+    "videos": "Videos",
+    "playVideo": "Play {{name}}",
+    "similarGames": "Similar Games",
     "filterBy": "Filter by {{value}}"
   },
   "matchReasons": {
