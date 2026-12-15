@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { toHighResScreenshotUrl } from '@/lib/imageUrls';
 import type { IGDBGame } from '@/models/IGDBTypes';
 import { fetchGameById, mapIGDBGameToGameResult, type ApiError } from '../client';
 
@@ -28,8 +29,11 @@ describe('API client', () => {
     const mapped = mapIGDBGameToGameResult(raw);
     expect(mapped.companies).toEqual(['Team Ico (Developer)']);
     expect(mapped.screenshots).toEqual([
-      'https://images.igdb.com/igdb/image/upload/t_1080p/abc.jpg',
+      'https://images.igdb.com/igdb/image/upload/t_screenshot_med/abc.jpg',
     ]);
+    expect(toHighResScreenshotUrl(mapped.screenshots[0] ?? '')).toBe(
+      'https://images.igdb.com/igdb/image/upload/t_1080p/abc.jpg',
+    );
   });
 
   it('throws typed ApiError on 429 and 5xx HTTP responses', async () => {
