@@ -108,7 +108,9 @@
     "screenshotsView": "Screenshots",
     "noScreenshots": "Nur Cover",
     "prevScreenshot": "Vorheriger Screenshot",
-    "nextScreenshot": "Nächster Screenshot"
+    "nextScreenshot": "Nächster Screenshot",
+    "searchErrorTitle": "Suche fehlgeschlagen",
+    "retrySearch": "Erneut versuchen"
   },
   "genres": {
     "2": "Point-and-Click",
@@ -229,7 +231,12 @@
     "trigger": "Beschreiben",
     "description": "Schreibe auf, woran du dich erinnerst, und die Filter auf der linken Seite werden für dich ausgefüllt.",
     "error": "Deine Beschreibung konnte nicht gelesen werden. Bitte versuche es erneut.",
-    "filled": "Filter anhand deiner Beschreibung ausgefüllt. Überprüfe sie links."
+    "filled": "Filter anhand deiner Beschreibung ausgefüllt. Überprüfe sie links.",
+    "refineTrigger": "Verfeinern",
+    "refineTitle": "Suche mit einem weiteren Hinweis verfeinern",
+    "refineDescription": "Erganze oder korrigiere Details und die aktuellen Filter werden angepasst.",
+    "refinePlaceholder": "Eigentlich war es 2D-Pixel-Art mit lokalem Koop auf dem Game Boy Advance...",
+    "refineButton": "Suche verfeinern"
   },
   "errors": {
     "gameNotFound": "Spiel nicht gefunden",
@@ -316,6 +323,7 @@
     "openScreenshot": "Screenshot {{index}} ansehen",
     "prevScreenshot": "Vorheriger Screenshot",
     "nextScreenshot": "Nächster Screenshot",
+    "translateError": "Text konnte nicht ubersetzt werden. Bitte erneut versuchen.",
     "filterBy": "Nach {{value}} filtern"
   },
   "matchReasons": {

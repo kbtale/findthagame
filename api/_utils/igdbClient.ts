@@ -60,6 +60,31 @@ export const executeIgdbQuery = async <T>(endpoint: IgdbEndpoint, query: string)
   return (await response.json()) as T;
 };
 
+const SCREENSHOT_BATCH_SIZE = 40;
+
+const chunkIds = (ids: readonly number[], size: number): number[][] => {
+  const chunks: number[][] = [];
+  for (let i = 0; i < ids.length; i += size) {
+    chunks.push(ids.slice(i, i + size));
+  }
+  return chunks;
+};
+
+const fetchScreenshotBatch = async (
+  batch: readonly number[],
+  limit: number,
+): Promise<RawScreenshotRow[]> => {
+  const whereClause = batch.length === 1 ? `game = ${batch[0]}` : `game = (${batch.join(',')})`;
+  const query = `fields game, url; where ${whereClause}; limit ${limit};`;
+  try {
+    const rows = await executeIgdbQuery<RawScreenshotRow[]>('screenshots', query);
+    return Array.isArray(rows) ? rows : [];
+  } catch (error) {
+    console.error('Screenshots batch fetch failed:', error);
+    return [];
+  }
+};
+
 export const fetchScreenshotsByGameIds = async (
   gameIds: readonly number[],
   limit = 500,
@@ -69,12 +94,10 @@ export const fetchScreenshotsByGameIds = async (
     return grouped;
   }
 
-  const whereClause =
-    gameIds.length === 1 ? `game = ${gameIds[0]}` : `game = (${gameIds.join(',')})`;
-  const query = `fields game, url; where ${whereClause}; limit ${limit};`;
+  const batches = chunkIds(gameIds, SCREENSHOT_BATCH_SIZE);
+  const results = await Promise.all(batches.map((batch) => fetchScreenshotBatch(batch, limit)));
 
-  try {
-    const rows = await executeIgdbQuery<RawScreenshotRow[]>('screenshots', query);
+  for (const rows of results) {
     for (const row of rows) {
       const existing = grouped.get(row.game);
       if (existing !== undefined) {
@@ -83,8 +106,6 @@ export const fetchScreenshotsByGameIds = async (
         grouped.set(row.game, [{ url: row.url }]);
       }
     }
-  } catch (error) {
-    console.error('Screenshots fetch failed:', error);
   }
 
   return grouped;

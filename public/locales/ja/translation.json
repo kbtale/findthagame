@@ -108,7 +108,9 @@
     "screenshotsView": "画面写真",
     "noScreenshots": "表紙のみ",
     "prevScreenshot": "前のスクリーンショット",
-    "nextScreenshot": "次のスクリーンショット"
+    "nextScreenshot": "次のスクリーンショット",
+    "searchErrorTitle": "検索に失敗しました",
+    "retrySearch": "再試行"
   },
   "genres": {
     "2": "ポイント&クリック",
@@ -229,7 +231,12 @@
     "trigger": "説明する",
     "description": "覚えている特徴を入力すると、左側のフィルターが自動で設定されます。",
     "error": "説明を読み取れませんでした。もう一度お試しください。",
-    "filled": "説明に基づいてフィルターを設定しました。左側でご確認ください。"
+    "filled": "説明に基づいてフィルターを設定しました。左側でご確認ください。",
+    "refineTrigger": "絞り込む",
+    "refineTitle": "追加のヒントで検索を絞り込む",
+    "refineDescription": "詳細を追加または修正すると、現在のフィルターが更新されます。",
+    "refinePlaceholder": "実は2Dドット絵で、ローカル協力プレイがあり、ゲームボーイアドバンスでした...",
+    "refineButton": "検索を絞り込む"
   },
   "errors": {
     "gameNotFound": "ゲームが見つかりません",
@@ -316,6 +323,7 @@
     "openScreenshot": "スクリーンショット{{index}}を表示",
     "prevScreenshot": "前のスクリーンショット",
     "nextScreenshot": "次のスクリーンショット",
+    "translateError": "テキストを翻訳できませんでした。もう一度お試しください。",
     "filterBy": "{{value}} で絞り込む"
   },
   "matchReasons": {

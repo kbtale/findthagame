@@ -108,7 +108,9 @@
     "screenshotsView": "스크린샷",
     "noScreenshots": "표지만 있음",
     "prevScreenshot": "이전 스크린샷",
-    "nextScreenshot": "다음 스크린샷"
+    "nextScreenshot": "다음 스크린샷",
+    "searchErrorTitle": "검색에 실패했습니다",
+    "retrySearch": "다시 시도"
   },
   "genres": {
     "2": "포인트 앤 클릭",
@@ -229,7 +231,12 @@
     "trigger": "설명하기",
     "description": "기억나는 내용을 입력하면 왼쪽 필터가 자동으로 채워집니다.",
     "error": "설명을 인식하지 못했습니다. 다시 시도해 주세요.",
-    "filled": "설명을 바탕으로 필터가 설정되었습니다. 왼쪽에서 확인해 보세요."
+    "filled": "설명을 바탕으로 필터가 설정되었습니다. 왼쪽에서 확인해 보세요.",
+    "refineTrigger": "다듬기",
+    "refineTitle": "추가 단서로 검색 다듬기",
+    "refineDescription": "세부 정보를 추가하거나 수정하면 현재 필터가 업데이트됩니다.",
+    "refinePlaceholder": "사실 2D 픽셀 아트였고, 로컬 협동 플레이가 있었으며 게임보이 어드밴스였습니다...",
+    "refineButton": "검색 다듬기"
   },
   "errors": {
     "gameNotFound": "게임을 찾을 수 없음",
@@ -316,6 +323,7 @@
     "openScreenshot": "스크린샷 {{index}} 보기",
     "prevScreenshot": "이전 스크린샷",
     "nextScreenshot": "다음 스크린샷",
+    "translateError": "텍스트를 번역할 수 없습니다. 다시 시도해 주세요.",
     "filterBy": "{{value}} 필터링"
   },
   "matchReasons": {

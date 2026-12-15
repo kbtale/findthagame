@@ -21,6 +21,7 @@ Rules:
 7. minRating: only when the user says the game was famous or highly rated; value is 0-100 (e.g. "very popular" -> 70).
 8. search: English keywords for the game's name OR distinctive plot/character/mechanic words from the description, MAX 10 words. Never put platform, genre, year or developer information in the search field.
 9. Include only fields with clear evidence; omit everything else.
+10. When "Current active filters" are provided, treat the user message as a follow-up clue: keep existing filters that still apply, add or narrow filters from the new clue, and replace a field only when the clue contradicts it.
 
 Respond with ONLY a JSON object (no markdown, no code fences) using this shape, omitting fields that do not apply:
 {
@@ -49,7 +50,11 @@ const parseModelJson = (raw: string): Record<string, unknown> => {
 
 const parseFilterRequest = (
   body: unknown,
-): { description: string; uiLanguage: string } | null => {
+): {
+  description: string;
+  uiLanguage: string;
+  currentFilters: Record<string, unknown> | null;
+} | null => {
   if (!isRecord(body) || typeof body.description !== 'string') {
     return null;
   }
@@ -58,7 +63,24 @@ const parseFilterRequest = (
     return null;
   }
   const uiLanguage = typeof body.uiLanguage === 'string' ? body.uiLanguage : 'en';
-  return { description, uiLanguage };
+  const normalizedCurrent = isRecord(body.currentFilters)
+    ? normalizeExtractedFilters(body.currentFilters)
+    : null;
+  const currentFilters =
+    normalizedCurrent !== null && Object.keys(normalizedCurrent).length > 0
+      ? (normalizedCurrent as Record<string, unknown>)
+      : null;
+  return { description, uiLanguage, currentFilters };
+};
+
+export const buildFilterUserMessage = (
+  text: string,
+  currentFilters: Record<string, unknown> | null,
+): string => {
+  if (currentFilters === null || Object.keys(currentFilters).length === 0) {
+    return text;
+  }
+  return `Current active filters (JSON): ${JSON.stringify(currentFilters)}\n\nFollow-up clue to refine the search:\n${text}`;
 };
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
@@ -78,10 +100,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       : parsed.description;
 
     const groq = getGroqClient();
+    const userMessage = buildFilterUserMessage(text, parsed.currentFilters);
     const completion = await groq.chat.completions.create({
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: text },
+        { role: 'user', content: userMessage },
       ],
       model: 'openai/gpt-oss-120b',
       temperature: 0,
