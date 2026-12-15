@@ -57,4 +57,34 @@ describe('API client', () => {
       status: 502,
     } satisfies Partial<ApiError>);
   });
+
+  it('maps valid YouTube videos and similar games while rejecting malformed video IDs', () => {
+    const raw: IGDBGame = {
+      id: 99,
+      name: 'Ico',
+      videos: [
+        { video_id: 'dQw4w9WgXcQ', name: 'Launch Trailer' },
+        { video_id: 'bad/id?inject=1', name: 'Invalid' },
+      ],
+      similar_games: [
+        {
+          id: 42,
+          name: 'Shadow of the Colossus',
+          cover: { url: '//images.igdb.com/igdb/image/upload/t_thumb/sotc.jpg' },
+          first_release_date: 1129593600,
+        },
+      ],
+    };
+
+    const mapped = mapIGDBGameToGameResult(raw);
+    expect(mapped.videos).toEqual([{ videoId: 'dQw4w9WgXcQ', name: 'Launch Trailer' }]);
+    expect(mapped.similarGames).toEqual([
+      {
+        id: 42,
+        title: 'Shadow of the Colossus',
+        coverUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big/sotc.jpg',
+        year: 2005,
+      },
+    ]);
+  });
 });

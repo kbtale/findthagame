@@ -11,6 +11,18 @@ export interface GameAgeRating {
   rating: number;
 }
 
+export interface GameVideo {
+  videoId: string;
+  name: string;
+}
+
+export interface SimilarGameSummary {
+  id: number;
+  title: string;
+  coverUrl?: string | undefined;
+  year?: number | undefined;
+}
+
 export interface GameResult {
   id: number;
   title: string;
@@ -35,6 +47,8 @@ export interface GameResult {
   themes: string[];
   year?: number | undefined;
   translations?: Record<string, GameTranslation> | undefined;
+  videos?: GameVideo[] | undefined;
+  similarGames?: SimilarGameSummary[] | undefined;
 }
 
 export interface FilterState {

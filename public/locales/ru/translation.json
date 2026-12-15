@@ -323,7 +323,10 @@
     "openScreenshot": "Открыть скриншот {{index}}",
     "prevScreenshot": "Предыдущий скриншот",
     "nextScreenshot": "Следующий скриншот",
-    "translateError": "Не удалось перевести текст. Попробуйте еще раз."
+    "translateError": "Не удалось перевести текст. Попробуйте еще раз.",
+    "videos": "Видео",
+    "playVideo": "Воспроизвести {{name}}",
+    "similarGames": "Похожие игры"
   },
   "matchReasons": {
     "title": "Почему подходит",

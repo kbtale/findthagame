@@ -323,7 +323,10 @@
     "openScreenshot": "View screenshot {{index}}",
     "prevScreenshot": "Previous screenshot",
     "nextScreenshot": "Next screenshot",
-    "translateError": "Could not translate text. Please try again."
+    "translateError": "Could not translate text. Please try again.",
+    "videos": "Videos",
+    "playVideo": "Play {{name}}",
+    "similarGames": "Similar Games"
   },
   "matchReasons": {
     "title": "Why it matched",

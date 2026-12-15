@@ -323,7 +323,10 @@
     "openScreenshot": "스크린샷 {{index}} 보기",
     "prevScreenshot": "이전 스크린샷",
     "nextScreenshot": "다음 스크린샷",
-    "translateError": "텍스트를 번역할 수 없습니다. 다시 시도해 주세요."
+    "translateError": "텍스트를 번역할 수 없습니다. 다시 시도해 주세요.",
+    "videos": "동영상",
+    "playVideo": "{{name}} 재생",
+    "similarGames": "비슷한 게임"
   },
   "matchReasons": {
     "title": "일치 이유",

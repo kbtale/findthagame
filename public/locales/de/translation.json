@@ -323,7 +323,10 @@
     "openScreenshot": "Screenshot {{index}} ansehen",
     "prevScreenshot": "Vorheriger Screenshot",
     "nextScreenshot": "Nächster Screenshot",
-    "translateError": "Text konnte nicht ubersetzt werden. Bitte erneut versuchen."
+    "translateError": "Text konnte nicht ubersetzt werden. Bitte erneut versuchen.",
+    "videos": "Videos",
+    "playVideo": "{{name}} abspielen",
+    "similarGames": "Ahnliche Spiele"
   },
   "matchReasons": {
     "title": "Warum es passt",

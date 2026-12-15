@@ -323,7 +323,10 @@
     "openScreenshot": "Visualizza screenshot {{index}}",
     "prevScreenshot": "Screenshot precedente",
     "nextScreenshot": "Screenshot successivo",
-    "translateError": "Impossibile tradurre il testo. Riprova."
+    "translateError": "Impossibile tradurre il testo. Riprova.",
+    "videos": "Video",
+    "playVideo": "Riproduci {{name}}",
+    "similarGames": "Giochi simili"
   },
   "matchReasons": {
     "title": "Perché corrisponde",

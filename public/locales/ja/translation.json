@@ -323,7 +323,10 @@
     "openScreenshot": "スクリーンショット{{index}}を表示",
     "prevScreenshot": "前のスクリーンショット",
     "nextScreenshot": "次のスクリーンショット",
-    "translateError": "テキストを翻訳できませんでした。もう一度お試しください。"
+    "translateError": "テキストを翻訳できませんでした。もう一度お試しください。",
+    "videos": "動画",
+    "playVideo": "{{name}} を再生",
+    "similarGames": "似ているゲーム"
   },
   "matchReasons": {
     "title": "一致した理由",

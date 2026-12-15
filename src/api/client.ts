@@ -1,7 +1,14 @@
 import { env } from '@/config/env';
 import i18n from '@/config/i18n';
-import type { FilterState, GameResult } from '@/models/AppTypes';
-import type { IGDBCompany, IGDBGame, IGDBNamedItem, ScoredIGDBGame } from '@/models/IGDBTypes';
+import type { FilterState, GameResult, GameVideo, SimilarGameSummary } from '@/models/AppTypes';
+import type {
+  IGDBCompany,
+  IGDBGame,
+  IGDBNamedItem,
+  IGDBSimilarGame,
+  IGDBVideo,
+  ScoredIGDBGame,
+} from '@/models/IGDBTypes';
 import type { MatchReason } from '@/models/MatchReason';
 import type { FiltersResponse } from '@/models/SearchFilters';
 
@@ -94,6 +101,34 @@ const toCoverUrl = (url: string | undefined): string | undefined =>
 const toScreenshotUrls = (game: IGDBGame): string[] =>
   (game.screenshots ?? []).map((shot) => `https:${shot.url.replace('t_thumb', 't_screenshot_med')}`);
 
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
+
+const toVideos = (videos: readonly IGDBVideo[] | undefined): GameVideo[] | undefined => {
+  if (videos === undefined) return undefined;
+  return videos
+    .filter((item) => YOUTUBE_ID_RE.test(item.video_id))
+    .slice(0, 4)
+    .map((item) => ({
+      videoId: item.video_id,
+      name: item.name ?? 'Gameplay Video',
+    }));
+};
+
+const toSimilarGames = (
+  games: readonly IGDBSimilarGame[] | undefined,
+): SimilarGameSummary[] | undefined => {
+  if (games === undefined) return undefined;
+  return games.slice(0, 8).map((item) => ({
+    id: item.id,
+    title: item.name,
+    coverUrl: toCoverUrl(item.cover?.url),
+    year:
+      item.first_release_date !== undefined
+        ? new Date(item.first_release_date * 1000).getFullYear()
+        : undefined,
+  }));
+};
+
 const toAgeRatings = (game: IGDBGame): GameResult['ageRatings'] =>
   (game.age_ratings ?? []).map((item) => ({
     id: item.id,
@@ -129,6 +164,8 @@ export const mapIGDBGameToGameResult = (
     summary: game.summary,
     themes: extractNames(game.themes),
     year,
+    videos: toVideos(game.videos),
+    similarGames: toSimilarGames(game.similar_games),
   };
 };
 

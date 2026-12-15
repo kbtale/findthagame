@@ -25,6 +25,19 @@ export interface IGDBAgeRating {
   rating_category: number;
 }
 
+export interface IGDBVideo {
+  id?: number;
+  video_id: string;
+  name?: string;
+}
+
+export interface IGDBSimilarGame {
+  id: number;
+  name: string;
+  cover?: IGDBImage;
+  first_release_date?: number;
+}
+
 export interface IGDBGame {
   id: number;
   name: string;
@@ -45,6 +58,8 @@ export interface IGDBGame {
   involved_companies?: IGDBCompany[];
   age_ratings?: IGDBAgeRating[];
   alternative_names?: IGDBNamedItem[];
+  videos?: IGDBVideo[];
+  similar_games?: IGDBSimilarGame[];
 }
 
 export interface ScoredIGDBGame extends IGDBGame {
