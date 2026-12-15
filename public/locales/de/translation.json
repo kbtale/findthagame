@@ -326,7 +326,8 @@
     "translateError": "Text konnte nicht ubersetzt werden. Bitte erneut versuchen.",
     "videos": "Videos",
     "playVideo": "{{name}} abspielen",
-    "similarGames": "Ahnliche Spiele"
+    "similarGames": "Ahnliche Spiele",
+    "filterBy": "Nach {{value}} filtern"
   },
   "matchReasons": {
     "title": "Warum es passt",

@@ -326,7 +326,8 @@
     "translateError": "텍스트를 번역할 수 없습니다. 다시 시도해 주세요.",
     "videos": "동영상",
     "playVideo": "{{name}} 재생",
-    "similarGames": "비슷한 게임"
+    "similarGames": "비슷한 게임",
+    "filterBy": "{{value}} 필터링"
   },
   "matchReasons": {
     "title": "일치 이유",

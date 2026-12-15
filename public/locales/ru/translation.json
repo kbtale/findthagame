@@ -326,7 +326,8 @@
     "translateError": "Не удалось перевести текст. Попробуйте еще раз.",
     "videos": "Видео",
     "playVideo": "Воспроизвести {{name}}",
-    "similarGames": "Похожие игры"
+    "similarGames": "Похожие игры",
+    "filterBy": "Фильтровать по {{value}}"
   },
   "matchReasons": {
     "title": "Почему подходит",

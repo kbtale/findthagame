@@ -326,7 +326,8 @@
     "translateError": "Impossible de traduire le texte. Veuillez reessayer.",
     "videos": "Videos",
     "playVideo": "Lire {{name}}",
-    "similarGames": "Jeux similaires"
+    "similarGames": "Jeux similaires",
+    "filterBy": "Filtrer par {{value}}"
   },
   "matchReasons": {
     "title": "Pourquoi ce résultat",

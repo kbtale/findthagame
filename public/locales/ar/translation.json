@@ -326,7 +326,8 @@
     "translateError": "تعذرت ترجمة النص. يرجى المحاولة مرة اخرى.",
     "videos": "فيديوهات",
     "playVideo": "تشغيل {{name}}",
-    "similarGames": "ألعاب مشابهة"
+    "similarGames": "ألعاب مشابهة",
+    "filterBy": "تصفية حسب {{value}}"
   },
   "matchReasons": {
     "title": "سبب التطابق",

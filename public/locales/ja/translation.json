@@ -326,7 +326,8 @@
     "translateError": "テキストを翻訳できませんでした。もう一度お試しください。",
     "videos": "動画",
     "playVideo": "{{name}} を再生",
-    "similarGames": "似ているゲーム"
+    "similarGames": "似ているゲーム",
+    "filterBy": "{{value}} で絞り込む"
   },
   "matchReasons": {
     "title": "一致した理由",
