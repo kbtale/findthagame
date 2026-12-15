@@ -108,7 +108,9 @@
     "screenshotsView": "Скриншоты",
     "noScreenshots": "Только обложка",
     "prevScreenshot": "Предыдущий скриншот",
-    "nextScreenshot": "Следующий скриншот"
+    "nextScreenshot": "Следующий скриншот",
+    "searchErrorTitle": "Ошибка поиска",
+    "retrySearch": "Повторить"
   },
   "genres": {
     "2": "Квест",
@@ -315,7 +317,8 @@
     "seeOriginal": "Показать оригинал",
     "openScreenshot": "Открыть скриншот {{index}}",
     "prevScreenshot": "Предыдущий скриншот",
-    "nextScreenshot": "Следующий скриншот"
+    "nextScreenshot": "Следующий скриншот",
+    "translateError": "Не удалось перевести текст. Попробуйте еще раз."
   },
   "matchReasons": {
     "title": "Почему подходит",

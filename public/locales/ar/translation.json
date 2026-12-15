@@ -108,7 +108,9 @@
     "screenshotsView": "لقطات اللعب",
     "noScreenshots": "الغلاف فقط",
     "prevScreenshot": "اللقطة السابقة",
-    "nextScreenshot": "اللقطة التالية"
+    "nextScreenshot": "اللقطة التالية",
+    "searchErrorTitle": "فشل البحث",
+    "retrySearch": "حاول مجددا"
   },
   "genres": {
     "2": "مغامرة رسومية",
@@ -315,7 +317,8 @@
     "seeOriginal": "عرض الأصلي",
     "openScreenshot": "عرض اللقطة {{index}}",
     "prevScreenshot": "اللقطة السابقة",
-    "nextScreenshot": "اللقطة التالية"
+    "nextScreenshot": "اللقطة التالية",
+    "translateError": "تعذرت ترجمة النص. يرجى المحاولة مرة اخرى."
   },
   "matchReasons": {
     "title": "سبب التطابق",

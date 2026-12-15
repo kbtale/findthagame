@@ -108,7 +108,9 @@
     "screenshotsView": "Capturas",
     "noScreenshots": "Solo portada",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Siguiente captura"
+    "nextScreenshot": "Siguiente captura",
+    "searchErrorTitle": "Error al buscar",
+    "retrySearch": "Intentar de nuevo"
   },
   "genres": {
     "2": "Aventura gráfica",
@@ -315,7 +317,8 @@
     "seeOriginal": "Ver Original",
     "openScreenshot": "Ver captura {{index}}",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Siguiente captura"
+    "nextScreenshot": "Siguiente captura",
+    "translateError": "No se pudo traducir el texto. Intentalo de nuevo."
   },
   "matchReasons": {
     "title": "Por qué coincide",

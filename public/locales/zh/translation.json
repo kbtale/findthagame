@@ -108,7 +108,9 @@
     "screenshotsView": "实机截图",
     "noScreenshots": "仅封面",
     "prevScreenshot": "上一张截图",
-    "nextScreenshot": "下一张截图"
+    "nextScreenshot": "下一张截图",
+    "searchErrorTitle": "搜索失败",
+    "retrySearch": "重试"
   },
   "genres": {
     "2": "点击式冒险",
@@ -315,7 +317,8 @@
     "seeOriginal": "查看原文",
     "openScreenshot": "查看截图 {{index}}",
     "prevScreenshot": "上一张截图",
-    "nextScreenshot": "下一张截图"
+    "nextScreenshot": "下一张截图",
+    "translateError": "无法翻译文本，请重试。"
   },
   "matchReasons": {
     "title": "匹配原因",

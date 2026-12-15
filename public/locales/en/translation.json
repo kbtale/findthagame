@@ -108,7 +108,9 @@
     "screenshotsView": "Gameplay",
     "noScreenshots": "Cover only",
     "prevScreenshot": "Previous screenshot",
-    "nextScreenshot": "Next screenshot"
+    "nextScreenshot": "Next screenshot",
+    "searchErrorTitle": "Search failed",
+    "retrySearch": "Try again"
   },
   "sorting": {
     "title": "Sort by",
@@ -315,7 +317,8 @@
     "seeOriginal": "See Original",
     "openScreenshot": "View screenshot {{index}}",
     "prevScreenshot": "Previous screenshot",
-    "nextScreenshot": "Next screenshot"
+    "nextScreenshot": "Next screenshot",
+    "translateError": "Could not translate text. Please try again."
   },
   "matchReasons": {
     "title": "Why it matched",

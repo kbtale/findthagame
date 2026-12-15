@@ -108,7 +108,9 @@
     "screenshotsView": "Capturas",
     "noScreenshots": "Apenas capa",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Próxima captura"
+    "nextScreenshot": "Próxima captura",
+    "searchErrorTitle": "Falha na busca",
+    "retrySearch": "Tentar novamente"
   },
   "genres": {
     "2": "Aponte e clique",
@@ -315,7 +317,8 @@
     "seeOriginal": "Ver Original",
     "openScreenshot": "Ver captura {{index}}",
     "prevScreenshot": "Captura anterior",
-    "nextScreenshot": "Próxima captura"
+    "nextScreenshot": "Próxima captura",
+    "translateError": "Nao foi possivel traduzir o texto. Tente novamente."
   },
   "matchReasons": {
     "title": "Por que corresponde",

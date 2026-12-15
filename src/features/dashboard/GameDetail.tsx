@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { translateGameText } from '@/api/client';
 import { GameDetailCard } from '@/features/dashboard/game-detail/GameDetailCard';
 import { NavigationHeader } from '@/features/dashboard/game-detail/NavigationHeader';
+import { parseTranslatedSections, type TranslatedSections } from '@/lib/gameDetailHelpers';
 import { isEditableTarget, resolveDetailShortcut } from '@/lib/keyboardShortcuts';
 import type { GameResult } from '@/models/AppTypes';
 import { updateGameTranslation } from '@/store/slices/resultsSlice';
@@ -44,25 +45,29 @@ const shareCurrentPage = async (title: string, copiedLabel: string): Promise<voi
   toast(copiedLabel, { duration: 2000 });
 };
 
+const hasTranslatedCopy = (sections: TranslatedSections | undefined): boolean =>
+  sections !== undefined && (sections.summary !== undefined || sections.storyline !== undefined);
+
 const resolveDisplayedCopy = (
   game: GameResult | null,
   language: string,
   showOriginal: boolean,
+  localTranslation: TranslatedSections | undefined,
 ): {
   hasTranslation: boolean;
   displaySummary: string | undefined;
   displayStoryline: string | undefined;
 } => {
-  if (!game) {
+  if (game === null) {
     return { hasTranslation: false, displaySummary: undefined, displayStoryline: undefined };
   }
-  const cached = game.translations?.[language];
-  const hasTranslation = Boolean(cached?.summary ?? cached?.storyline);
-  if (hasTranslation && !showOriginal) {
+  const cached = localTranslation ?? game.translations?.[language];
+  const hasTranslation = hasTranslatedCopy(cached);
+  if (hasTranslation && !showOriginal && cached !== undefined) {
     return {
       hasTranslation,
-      displaySummary: cached?.summary,
-      displayStoryline: cached?.storyline,
+      displaySummary: cached.summary,
+      displayStoryline: cached.storyline,
     };
   }
   return {
@@ -72,36 +77,48 @@ const resolveDisplayedCopy = (
   };
 };
 
-const useGameTranslation = (game: GameResult | null, language: string) => {
+const useGameTranslation = (game: GameResult | null, language: string, errorLabel: string) => {
   const dispatch = useDispatch();
   const [state, setState] = useState<TranslationUiState>({ status: 'idle', showOriginal: false });
+  const [localTranslations, setLocalTranslations] = useState<Record<string, TranslatedSections>>(
+    {},
+  );
 
+  const cacheKey = game ? `${game.id}:${language}` : '';
   const isTranslating = state.status === 'translating';
   const showOriginal = state.status === 'idle' && state.showOriginal;
-  const copy = resolveDisplayedCopy(game, language, showOriginal);
+  const copy = resolveDisplayedCopy(game, language, showOriginal, localTranslations[cacheKey]);
 
   const translateNow = useCallback(async () => {
     if (!game) return;
+    const hasSummary = Boolean(game.summary);
+    const hasStoryline = Boolean(game.storyline);
+    if (!hasSummary && !hasStoryline) return;
+
     setState({ status: 'translating' });
     try {
       const combined = [game.summary, game.storyline].filter(Boolean).join('\n\n---\n\n');
       const translatedText = await translateGameText(combined, language);
-      if (translatedText.length > 0) {
-        const parts = translatedText.split('---');
+      const parsed = parseTranslatedSections(translatedText, hasSummary, hasStoryline);
+      if (parsed.summary !== undefined || parsed.storyline !== undefined) {
+        setLocalTranslations((prev) => ({ ...prev, [`${game.id}:${language}`]: parsed }));
         dispatch(
           updateGameTranslation({
             gameId: game.id,
             lang: language,
-            summary: parts[0]?.trim(),
-            storyline: parts[1]?.trim(),
+            summary: parsed.summary,
+            storyline: parsed.storyline,
           }),
         );
+      } else {
+        toast.error(errorLabel);
       }
       setState({ status: 'idle', showOriginal: false });
     } catch {
+      toast.error(errorLabel);
       setState({ status: 'idle', showOriginal: false });
     }
-  }, [game, language, dispatch]);
+  }, [game, language, dispatch, errorLabel]);
 
   const toggleTranslation = useCallback(() => {
     if (copy.hasTranslation) {
@@ -160,7 +177,7 @@ export const GameDetail = ({
   onToggleFavorite,
 }: GameDetailProps): ReactNode => {
   const { t, i18n } = useTranslation();
-  const translation = useGameTranslation(game, i18n.language);
+  const translation = useGameTranslation(game, i18n.language, t('gameDetail.translateError'));
   const [isLightboxOpen, setLightboxOpen] = useState(false);
 
   useDetailKeyboardShortcuts({
