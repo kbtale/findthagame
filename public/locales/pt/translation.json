@@ -234,6 +234,8 @@
     "trigger": "Descrever",
     "description": "Escreva o que você lembra e os filtros à esquerda serão preenchidos para você.",
     "error": "Não foi possível ler sua descrição. Tente novamente.",
+    "rateLimit": "Muitas buscas por descrição. Aguarde um momento e tente novamente.",
+    "unavailable": "A busca por descrição está indisponível. Use palavras-chave ou filtros.",
     "filled": "Filtros preenchidos a partir da sua descrição.",
     "refineTrigger": "Refinar",
     "refineTitle": "Refine sua busca com outra pista",

@@ -234,6 +234,8 @@
     "trigger": "Beschreiben",
     "description": "Schreibe auf, woran du dich erinnerst, und die Filter auf der linken Seite werden für dich ausgefüllt.",
     "error": "Deine Beschreibung konnte nicht gelesen werden. Bitte versuche es erneut.",
+    "rateLimit": "Zu viele Suchen per Beschreibung. Warte kurz und versuche es erneut.",
+    "unavailable": "Die Suche per Beschreibung ist nicht verfügbar. Nutze Stichwörter oder Filter.",
     "filled": "Filter anhand deiner Beschreibung ausgefüllt.",
     "refineTrigger": "Verfeinern",
     "refineTitle": "Suche mit einem weiteren Hinweis verfeinern",

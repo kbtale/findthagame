@@ -234,6 +234,8 @@
     "trigger": "描述",
     "description": "写下你记得的内容，左侧的筛选器将自动为你填写。",
     "error": "无法识别你的描述，请重试。",
+    "rateLimit": "按描述搜索过于频繁，请稍后再试。",
+    "unavailable": "暂时无法按描述搜索，请使用关键词或筛选条件。",
     "filled": "已根据你的描述填充筛选器。",
     "refineTrigger": "优化搜索",
     "refineTitle": "用更多线索优化搜索",

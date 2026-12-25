@@ -244,6 +244,8 @@
     "trigger": "Describe",
     "description": "Write what you remember and the filters on the left will be filled in for you.",
     "error": "Couldn't read your description. Please try again.",
+    "rateLimit": "Too many description searches. Wait a moment and try again.",
+    "unavailable": "Description search is unavailable. Try keywords or filters instead.",
     "filled": "Filters filled from your description.",
     "refineTrigger": "Refine",
     "refineTitle": "Refine your search with another clue",

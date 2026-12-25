@@ -2,7 +2,7 @@ import { useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { CarFront, Ghost, LoaderCircle, PencilLine, Search, Sprout, X } from 'lucide-react';
-import { findFilters } from '@/api/client';
+import { ApiError, findFilters } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -29,6 +29,13 @@ type ParseUiState =
   | { status: 'error'; message: string };
 
 const DRAFT_KEY = 'ftg-describe-draft';
+
+const descriptionErrorKey = (error: unknown): string => {
+  if (!(error instanceof ApiError)) return 'describe.error';
+  if (error.status === 429) return 'describe.rateLimit';
+  if (error.status >= 500) return 'describe.unavailable';
+  return 'describe.error';
+};
 
 const EXAMPLES = [
   { key: 'racing', icon: CarFront, color: 'bg-[#ffb5c6]' },
@@ -206,8 +213,8 @@ export const DescribeGame = ({
       const resolvedSearch =
         result.search.length > 0 ? result.search : (result.filters.search ?? '');
       onSearch?.(result.filters, resolvedSearch);
-    } catch {
-      setParseState({ status: 'error', message: t('describe.error') });
+    } catch (error) {
+      setParseState({ status: 'error', message: t(descriptionErrorKey(error)) });
     }
   };
 

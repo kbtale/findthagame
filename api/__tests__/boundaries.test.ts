@@ -49,7 +49,97 @@ const createMockReqRes = (overrides: Partial<VercelRequest> = {}) => {
 describe('API trust boundaries', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     vi.resetModules();
+  });
+
+  it('keeps the search context and normalizes extracted clues on /api/filters', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'test-key');
+    const content = JSON.stringify({ platformIds: [8, -99], genreIds: [10], search: 'ice cream' });
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({ choices: [{ message: { content } }] }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { default: filtersHandler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'A racing game', currentFilters: { platformIds: [8] } },
+    });
+    await filtersHandler(req, res);
+    expect(state.statusCode).toBe(200);
+    expect(state.body).toEqual({
+      filters: { platformIds: [8], genreIds: [10], search: 'ice cream' },
+      search: 'ice cream',
+    });
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toContain('Current active filters');
+  });
+
+  it.each([
+    [400, 'json_validate_failed'],
+    [404, 'model_not_found'],
+    [503, 'service_unavailable'],
+    [200, 'invalid response'],
+  ])('recovers from %s during extraction and keeps the follow-up clues', async (status, code) => {
+    vi.stubEnv('GROQ_API_KEY', 'test-key');
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ error: { code } }, { status }))
+      .mockResolvedValueOnce(Response.json({
+        choices: [{ message: { content: '{"platformIds":[8,-1],"genreIds":[10]}' } }],
+      }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { default: filtersHandler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'A racing game', currentFilters: { platformIds: [8] } },
+    });
+    await filtersHandler(req, res);
+    expect(state.statusCode).toBe(200);
+    expect(state.body).toEqual({ filters: { platformIds: [8], genreIds: [10] }, search: '' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const retry = fetchMock.mock.calls[1]?.[1]?.body;
+    expect(retry).toContain('openai/gpt-oss-20b');
+    expect(retry).toContain('Current active filters');
+    expect(retry).toContain('A racing game');
+  });
+
+  it('rejects empty extractions after a single retry', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'test-key');
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: 'broken' } }] }))
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{}' } }] }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { default: filtersHandler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'A racing game' },
+    });
+    await filtersHandler(req, res);
+    expect(state.statusCode).toBe(502);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([[401, 503], [429, 429]])('handles status %i without exposing details or retrying', async (status, expected) => {
+    vi.stubEnv('GROQ_API_KEY', 'test-key');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(() =>
+      Promise.resolve(Response.json({
+        error: { message: 'private provider details' },
+      }, { status })),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { default: filtersHandler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'private game description' },
+    });
+    await filtersHandler(req, res);
+    expect(state.statusCode).toBe(expected);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify([state.body, log.mock.calls])).not.toContain('private');
   });
 
   it('rejects malformed or non-positive game IDs on /api/game', async () => {
