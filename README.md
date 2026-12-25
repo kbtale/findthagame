@@ -4,7 +4,7 @@
 
 **A game discovery tool that helps users find video games based on fuzzy memories and partial details.**
 
-Powered by the [IGDB API](https://api-docs.igdb.com/) and  [Groq AI](https://groq.com/).
+Powered by the [IGDB API](https://api-docs.igdb.com/) and [Google Gemini](https://ai.google.dev/gemini-api).
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](./LICENSE)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/a6e10484-587e-466a-a8de-b02ac710de9a
 - 💾 **Save Favorites** - Bookmark games for quick access later
 - 🔖 **Recent Searches** - Resume previous searches instantly
 - 🎲 **Random Search** - Discover games with randomized filters
-- 🌐 **Multi-language** - UI translations with Groq-powered game summaries
+- 🌐 **Multi-language** - Localized interface and translated game summaries
 - 📱 **Responsive Design** - Works on desktop and mobile
 
 ## How the Search Works
@@ -118,24 +118,42 @@ Where $A_{bonus}$ contains:
 
 3. **Configure Environment**
 
-   Create a `.env.local` file with your Twitch credentials:
+   Add Twitch credentials and a [Google AI Studio API key](https://aistudio.google.com/apikey) to `.env.local`.
 
    ```env
    TWITCH_CLIENT_ID=your_client_id
    TWITCH_CLIENT_SECRET=your_client_secret
-   AI_API_KEY=your_ai_api_key
+   GEMINI_API_KEY=your_google_ai_studio_key
    ```
 
 4. **Run Development Server**
 
    ```bash
-   npm run dev
+   vercel dev
    ```
+
+   The Vercel CLI serves the frontend and API together. Use `npm run dev` for the frontend alone.
+
+## AI configuration
+
+Gemini is the default. Set `GEMINI_API_KEY` in Vercel for Preview and Production, then redeploy each environment. Keep keys on the server and never prefix them with `VITE_`.
+
+| Optional variable | Purpose | Gemini default |
+| --- | --- | --- |
+| `AI_PROVIDER` | Select `gemini` or `groq` | `gemini` |
+| `AI_MODEL` | Override all models unless a more specific variable is set | Use the defaults below |
+| `AI_FILTER_MODEL` | Extract and refine filters | `gemini-3.6-flash` |
+| `AI_FALLBACK_MODEL` | Retry eligible extraction failures once | `gemini-3.1-flash-lite` |
+| `AI_QUERY_MODEL` | Translate search queries to English | `gemini-3.1-flash-lite` |
+| `AI_TRANSLATION_MODEL` | Translate game text | `gemini-3.1-flash-lite` |
+| `AI_TIMEOUT_MS` | Timeout per model request, from 1000 to 9500 ms | `9000` |
+
+To use Groq, set `AI_PROVIDER=groq` and `GROQ_API_KEY`. Clear Gemini model overrides or replace them with Groq model IDs. Groq defaults to `openai/gpt-oss-120b` for filters and queries and `openai/gpt-oss-20b` for retries and game translations. Retries stay with the selected provider.
 
 ## Credits
 
 - Game data provided by [IGDB API](https://api-docs.igdb.com/)
-- Translations powered by [Groq AI](https://groq.com/)
+- Description search and translations powered by [Google Gemini](https://ai.google.dev/gemini-api) or [Groq AI](https://groq.com/)
 - Created by [Carlos Bolivar](https://github.com/kbtale)
 
 ## Contributing

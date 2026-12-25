@@ -2,9 +2,14 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  define: {
+    'import.meta.env.VITE_USE_GROQ': JSON.stringify(
+      loadEnv(mode, process.cwd(), 'AI_PROVIDER').AI_PROVIDER?.trim().toLowerCase() === 'groq',
+    ),
+  },
   plugins: [TanStackRouterVite(), react(), tailwindcss()],
   resolve: {
     alias: [
@@ -20,4 +25,4 @@ export default defineConfig({
       { find: '@', replacement: path.resolve(__dirname, './src') },
     ],
   },
-});
+}));

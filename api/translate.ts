@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getGroqClient } from './_utils/groqClient.js';
+import { generateText, providerStatus } from './_utils/ai.js';
 import { handlePreflightAndMethod, isRecord } from './_utils/http.js';
 
 const MAX_TRANSLATE_LENGTH = 8000;
@@ -52,26 +52,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
-    const groq = getGroqClient();
-    const completion = await groq.chat.completions.create({
-      messages: [
-        {
-          role: 'system',
-          content: `You are a translator API. Translate the user input into ${languageName}. Output ONLY the translated text. No pleasantries, no quotes.`,
-        },
-        {
-          role: 'user',
-          content: trimmedText,
-        },
-      ],
-      model: 'openai/gpt-oss-20b',
-      temperature: 0.1,
-    });
-
-    const translatedText = completion.choices[0]?.message.content ?? '';
+    const translatedText = await generateText(
+      'translation',
+      `You are a translator API. Translate the user input into ${languageName}. Output ONLY the translated text. No pleasantries, no quotes.`,
+      trimmedText,
+    );
     res.status(200).json({ translatedText });
   } catch (error) {
-    console.error('Translation endpoint error:', error);
+    console.error('Translation failed', { status: providerStatus(error) });
     res.status(500).json({ error: 'Translation failed' });
   }
 }

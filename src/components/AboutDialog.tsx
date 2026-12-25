@@ -4,6 +4,7 @@ import { Coffee, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '@/components/GithubIcon';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { env } from '@/config/env';
 
 interface AboutDialogProps {
   open: boolean;
@@ -29,12 +30,12 @@ const AboutDialogCredits = (): ReactNode => {
           </a>
           {t('about.dataCredits2')}{' '}
           <a
-            href="https://groq.com/"
+            href={env.AI.url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-main hover:underline font-medium"
           >
-            Groq AI
+            {env.AI.name}
           </a>
           {t('about.dataCredits3')}
         </p>

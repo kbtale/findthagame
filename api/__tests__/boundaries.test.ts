@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 interface MockResState {
   statusCode: number;
@@ -47,6 +47,13 @@ const createMockReqRes = (overrides: Partial<VercelRequest> = {}) => {
 };
 
 describe('API trust boundaries', () => {
+  beforeEach(() => {
+    for (const key of [
+      'AI_PROVIDER', 'AI_MODEL', 'AI_FILTER_MODEL', 'AI_FALLBACK_MODEL',
+      'AI_TRANSLATION_MODEL', 'AI_QUERY_MODEL', 'GROQ_API_KEY', 'GEMINI_API_KEY',
+    ]) vi.stubEnv(key, undefined);
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -54,7 +61,74 @@ describe('API trust boundaries', () => {
     vi.resetModules();
   });
 
+  const geminiReply = (text: string) => Response.json({
+    candidates: [{ content: { parts: [{ thought: true, text: 'reasoning' }, { text }] } }],
+  });
+
+  it('uses Gemini for descriptions by default and preserves normalized clues on retry', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-test');
+    vi.stubEnv('GROQ_API_KEY', 'unused');
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const send = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({}, { status: 503 }))
+      .mockResolvedValueOnce(geminiReply('{"platformIds":[8,-99],"genreIds":[10]}'));
+    vi.stubGlobal('fetch', send);
+    const { default: handler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'racing', currentFilters: { platformIds: [8] } },
+    });
+    await handler(req, res);
+    expect(state.body).toEqual({ filters: { platformIds: [8], genreIds: [10] }, search: '' });
+    expect(send.mock.calls.map(([url]) => url)).toEqual([
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',
+    ]);
+    for (const [, init] of send.mock.calls) {
+      expect(new Headers(init?.headers).get('x-goog-api-key')).toBe('gemini-test');
+      expect(init?.body).toContain('Current active filters');
+      expect(init?.body).toContain('application/json');
+    }
+  });
+
+  it('uses the configured Gemini models for query and game translations', async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'gemini-test');
+    vi.stubEnv('AI_MODEL', 'gemini-custom');
+    vi.stubEnv('AI_TRANSLATION_MODEL', 'gemini-translator');
+    const send = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(geminiReply('racing'))
+      .mockResolvedValueOnce(geminiReply('carreras'));
+    vi.stubGlobal('fetch', send);
+    const { translateToEnglish } = await import('../_utils/translateSearch.js');
+    expect(await translateToEnglish('carreras')).toBe('racing');
+    const { default: handler } = await import('../translate.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { text: 'racing', targetLang: 'es' },
+    });
+    await handler(req, res);
+    expect(state.body).toEqual({ translatedText: 'carreras' });
+    expect(send.mock.calls[0]?.[0]).toContain('/gemini-custom:generateContent');
+    expect(send.mock.calls[1]?.[0]).toContain('/gemini-translator:generateContent');
+  });
+
+  it('never sends a description to Groq when the Gemini key is missing', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'unused');
+    const send = vi.fn<typeof fetch>();
+    vi.stubGlobal('fetch', send);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { default: handler } = await import('../filters.js');
+    const { req, res, state } = createMockReqRes({
+      method: 'POST',
+      body: { description: 'racing' },
+    });
+    await handler(req, res);
+    expect(send).not.toHaveBeenCalled();
+    expect(state.statusCode).toBe(503);
+  });
+
   it('keeps the search context and normalizes extracted clues on /api/filters', async () => {
+    vi.stubEnv('AI_PROVIDER', 'groq');
     vi.stubEnv('GROQ_API_KEY', 'test-key');
     const content = JSON.stringify({ platformIds: [8, -99], genreIds: [10], search: 'ice cream' });
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
@@ -81,6 +155,7 @@ describe('API trust boundaries', () => {
     [503, 'service_unavailable'],
     [200, 'invalid response'],
   ])('recovers from %s during extraction and keeps the follow-up clues', async (status, code) => {
+    vi.stubEnv('AI_PROVIDER', 'groq');
     vi.stubEnv('GROQ_API_KEY', 'test-key');
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const fetchMock = vi.fn<typeof fetch>()
@@ -105,6 +180,7 @@ describe('API trust boundaries', () => {
   });
 
   it('rejects empty extractions after a single retry', async () => {
+    vi.stubEnv('AI_PROVIDER', 'groq');
     vi.stubEnv('GROQ_API_KEY', 'test-key');
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -123,6 +199,7 @@ describe('API trust boundaries', () => {
   });
 
   it.each([[401, 503], [429, 429]])('handles status %i without exposing details or retrying', async (status, expected) => {
+    vi.stubEnv('AI_PROVIDER', 'groq');
     vi.stubEnv('GROQ_API_KEY', 'test-key');
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(() =>
