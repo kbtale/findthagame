@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { SearchFilters } from '../src/models/SearchFilters.js';
 import { buildCatalogPrompt, normalizeExtractedFilters } from './_utils/filterCatalog.js';
-import { getGroqClient } from './_utils/groqClient.js';
+import { canRetry, generateText, InvalidModelReply, providerStatus } from './_utils/ai.js';
 import { handlePreflightAndMethod, isRecord } from './_utils/http.js';
 import { needsTranslation, translateToEnglish } from './_utils/translateSearch.js';
 
@@ -38,13 +39,25 @@ Respond with ONLY a JSON object (no markdown, no code fences) using this shape, 
   "minRating": <0-100>
 }`;
 
-const parseModelJson = (raw: string): Record<string, unknown> => {
+const extractFilters = async (
+  userMessage: string,
+  task: 'filters' | 'fallback',
+): Promise<SearchFilters> => {
+  const raw = await generateText(task, SYSTEM_PROMPT, userMessage);
+  const parsed: unknown = JSON.parse(raw);
+  if (!isRecord(parsed)) throw new InvalidModelReply();
+  const filters = normalizeExtractedFilters(parsed);
+  if (Object.keys(filters).length === 0) throw new InvalidModelReply();
+  return filters;
+};
+
+const readClues = async (userMessage: string): Promise<SearchFilters> => {
   try {
-    const parsed: unknown = JSON.parse(raw);
-    return isRecord(parsed) ? parsed : {};
+    return await extractFilters(userMessage, 'filters');
   } catch (error) {
-    console.error('filters: model returned invalid JSON:', error);
-    return {};
+    if (!canRetry(error)) throw error;
+    console.warn('Retrying filter extraction', { status: providerStatus(error) });
+    return await extractFilters(userMessage, 'fallback');
   }
 };
 
@@ -99,28 +112,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       ? await translateToEnglish(parsed.description)
       : parsed.description;
 
-    const groq = getGroqClient();
     const userMessage = buildFilterUserMessage(text, parsed.currentFilters);
-    const completion = await groq.chat.completions.create({
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userMessage },
-      ],
-      model: 'openai/gpt-oss-120b',
-      temperature: 0,
-      max_completion_tokens: 800,
-      response_format: { type: 'json_object' },
-    });
-
-    const raw = completion.choices[0]?.message.content ?? '{}';
-    const filters = normalizeExtractedFilters(parseModelJson(raw));
-
-    res.status(200).json({
-      filters,
-      search: typeof filters.search === 'string' ? filters.search : '',
-    });
+    const filters = await readClues(userMessage);
+    res.status(200).json({ filters, search: filters.search ?? '' });
   } catch (error) {
-    console.error('Filters endpoint error:', error);
-    res.status(500).json({ error: 'Failed to parse description' });
+    const status = providerStatus(error);
+    console.error('Filter extraction failed', { status, type: error instanceof Error ? error.name : 'unknown' });
+    if (status === 429) {
+      res.status(429).json({ error: 'Description search rate limited' });
+      return;
+    }
+    if (error instanceof InvalidModelReply || error instanceof SyntaxError) {
+      res.status(502).json({ error: 'Invalid filter response' });
+      return;
+    }
+    res.status(503).json({ error: 'Description search unavailable' });
   }
 }

@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { Play } from 'lucide-react';
 import { fetchGameById } from '@/api/client';
+import { MissingCover } from '@/features/dashboard/results/GameResultItem';
 import type { GameResult, GameVideo, SimilarGameSummary } from '@/models/AppTypes';
 
 interface LoadedExtras {
@@ -120,39 +121,39 @@ const SimilarGamesSection = ({
   games: readonly SimilarGameSummary[];
 }): ReactNode => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   if (games.length === 0) return null;
 
   return (
-    <div>
+    <div className="@container">
       <span className="font-heading uppercase text-xs opacity-60">
         {t('gameDetail.similarGames')}
       </span>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
+      <div className="mt-2 grid grid-cols-1 gap-3 @min-[17rem]:grid-cols-2 @min-[33rem]:grid-cols-3 @min-[46rem]:grid-cols-4">
         {games.map((item) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => void navigate({ to: '/game/$gameId', params: { gameId: String(item.id) } })}
-            className="text-left bg-background border-2 border-border rounded-base shadow-shadow overflow-hidden hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer flex flex-col"
+            to="/game/$gameId"
+            params={{ gameId: String(item.id) }}
+            title={item.title}
+            className="flex min-w-0 items-center gap-2 rounded-base border-2 border-border bg-secondary-background p-1.5 shadow-[2px_2px_0_var(--border)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-all @min-[33rem]:p-2"
           >
-            <div className="aspect-[264/352] w-full bg-secondary-background flex items-center justify-center overflow-hidden">
+            <div className="relative h-11 w-8 shrink-0 overflow-hidden rounded-sm bg-background @min-[33rem]:h-12 @min-[33rem]:w-9">
               {item.coverUrl !== undefined ? (
                 <img
-                  src={item.coverUrl}
-                  alt={item.title}
+                  src={item.coverUrl.replace('t_cover_big', 't_cover_small')}
+                  alt=""
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-xs font-heading opacity-20">{t('results.noImage')}</span>
+                <MissingCover id={item.id} />
               )}
             </div>
-            <div className="p-2 border-t-2 border-border">
-              <div className="font-heading text-xs truncate">{item.title}</div>
+            <div className="min-w-0">
+              <div className="line-clamp-2 text-xs font-heading leading-tight wrap-anywhere @min-[33rem]:text-sm @min-[33rem]:leading-tight">{item.title}</div>
               <div className="text-[11px] font-base opacity-70">{item.year ?? '-'}</div>
             </div>
-          </button>
+          </Link>
         ))}
       </div>
     </div>

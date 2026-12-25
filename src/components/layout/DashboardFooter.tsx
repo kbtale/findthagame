@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Coffee, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { env } from '@/config/env';
 
 export const DashboardFooter = (): ReactNode => {
   const { t } = useTranslation();
@@ -17,8 +18,8 @@ export const DashboardFooter = (): ReactNode => {
         </Button>
         <span className="text-sm text-main-foreground">&</span>
         <Button variant="neutral" size="sm" asChild>
-          <a href="https://groq.com/" target="_blank" rel="noopener noreferrer">
-            Groq AI
+          <a href={env.AI.url} target="_blank" rel="noopener noreferrer">
+            {env.AI.name}
           </a>
         </Button>
         <span className="text-sm text-main-foreground italic">{t('about.notAffiliated')}</span>

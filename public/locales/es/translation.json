@@ -98,9 +98,8 @@
     "status": "Estado",
     "category": "Categoría",
     "match": "Coincidencia",
-    "welcomeTitle": "Encuentra los videojuegos que tu mente no recuerda",
-    "welcomeFilters": "Usa los filtros a la izquierda para refinar tu búsqueda.",
-    "welcomeSearch": "Presiona Buscar cuando estés listo para explorar.",
+    "welcomeTitle": "¿Cómo se llamaba ese juego?",
+    "welcomeSearch": "Describe una escena, un sonido o ese jefe que aún odias. También puedes buscar con filtros.",
     "cardView": "Tarjetas",
     "listView": "Lista",
     "noResultsTitle": "No se encontraron juegos",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Captura anterior",
     "nextScreenshot": "Siguiente captura",
     "searchErrorTitle": "Error al buscar",
-    "retrySearch": "Intentar de nuevo"
+    "retrySearch": "Intentar de nuevo",
+    "petCat": "Acaricia al gato",
+    "purr": "Ronroneo guardado.",
+    "keyboard": "Me senté en el teclado.",
+    "nineLives": "Siete vidas. Cero partidas guardadas."
   },
   "genres": {
     "2": "Aventura gráfica",
@@ -224,14 +227,16 @@
   },
   "describe": {
     "title": "Describe lo que recuerdas",
-    "placeholder": "Lo jugué de niño en 2005 en PS2. Era un juego de carreras con payasos y monster trucks, y podías jugar en pantalla dividida con un amigo...",
-    "button": "Buscar",
+    "placeholder": "En la PS2, por 2005. Había payasos, camiones gigantes y carreras a pantalla dividida...",
+    "button": "Encontrar mi juego",
     "parsing": "Leyendo tu descripción...",
     "titleCompact": "Buscar a partir de una descripción",
     "trigger": "Describir",
     "description": "Escribe lo que recuerdas y los filtros de la izquierda se completarán automáticamente.",
     "error": "No se pudo leer tu descripción. Por favor intenta de nuevo.",
-    "filled": "Filtros completados a partir de tu descripción. Revísalos a la izquierda.",
+    "rateLimit": "Demasiadas búsquedas por descripción. Espera un momento y vuelve a intentarlo.",
+    "unavailable": "La búsqueda por descripción no está disponible. Prueba con palabras clave o filtros.",
+    "filled": "Filtros completados a partir de tu descripción.",
     "refineTrigger": "Refinar",
     "refineTitle": "Refina tu busqueda con otra pista",
     "refineDescription": "Agrega o corrige detalles y los filtros actuales se actualizaran por ti.",
@@ -342,5 +347,14 @@
     "publisher": "Editor",
     "porting": "Port",
     "supporting": "Soporte"
+  },
+  "examples": {
+    "try": "Prueba un ejemplo",
+    "racing": "Carreras",
+    "ghost": "Fantasmas",
+    "farm": "Granja",
+    "racingText": "Jugaba a pantalla dividida en la PS2. Un payaso conducía un camión de helados y mi hermano siempre me hacía explotar.",
+    "ghostText": "Atrapaba fantasmas con una aspiradora en una mansión. Mi premio por limpiar eran más fantasmas.",
+    "farmText": "Heredé una granja, cultivé chirivías y regalé huevos a todo el pueblo hasta caerles bien."
   }
 }

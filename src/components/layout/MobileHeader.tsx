@@ -30,7 +30,7 @@ const MobileToolbarActions = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center gap-1.5 shrink-0">
+    <div className="flex items-center gap-1.5 shrink-0 max-[350px]:gap-1">
       <LanguageSwitcher buttonClassName="h-8 w-8 shrink-0" />
       <Button
         variant="neutral"
@@ -78,6 +78,7 @@ const MobileToolbarActions = ({
         variant="neutral"
         size="icon"
         className="h-8 w-8 shrink-0"
+        aria-label="GitHub"
         onClick={() => window.open('https://github.com/kbtale/findthagame', '_blank')}
       >
         <GithubIcon className="w-4 h-4" />
@@ -115,9 +116,9 @@ export const MobileHeader = ({
 
   return (
     <header className="lg:hidden z-50 bg-background border-b-2 border-border flex flex-col relative shadow-sm">
-      <div className="px-3 py-2.5 bg-main border-b-2 border-border flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0 shrink-0">
-          <div className="h-9 shrink-0">{brandHeader}</div>
+      <div className="px-3 py-2.5 bg-main border-b-2 border-border flex items-center justify-between gap-2 max-[350px]:px-2 max-[350px]:gap-1">
+        <div className="flex items-center gap-2 min-w-0 max-[350px]:gap-1">
+          <div className="h-9 min-w-0">{brandHeader}</div>
           <Button
             variant="neutral"
             size="icon"
@@ -140,13 +141,21 @@ export const MobileHeader = ({
       <div className="p-3.5 flex items-center gap-3 bg-background z-20 relative">
         <div className="flex-1">{mobileSearch}</div>
         {onMobileToggle !== undefined && (
-          <Button variant="neutral" size="icon" onClick={onMobileToggle} className="shrink-0">
+          <Button
+            variant="neutral"
+            size="icon"
+            onClick={onMobileToggle}
+            aria-label={t('filters.activeFilters')}
+            aria-expanded={isMobileOpen}
+            className="shrink-0"
+          >
             {isMobileOpen ? <X /> : <SlidersHorizontal />}
           </Button>
         )}
       </div>
 
       <div
+        inert={!isMobileOpen}
         className={cn(
           'overflow-hidden transition-[max-height] duration-500 ease-in-out w-full border-border bg-background absolute top-full left-0 z-10',
           isMobileOpen ? 'max-h-[85vh] border-b-2 shadow-shadow' : 'max-h-0 border-none',

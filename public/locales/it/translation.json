@@ -98,9 +98,8 @@
     "status": "Stato",
     "category": "Categoria",
     "match": "Corrisp.",
-    "welcomeTitle": "Trova i videogiochi che la mente dimentica",
-    "welcomeFilters": "Usa i filtri a sinistra per restringere la ricerca.",
-    "welcomeSearch": "Premi Cerca quando sei pronto.",
+    "welcomeTitle": "Come si chiamava quel gioco?",
+    "welcomeSearch": "Descrivi una scena, un suono o quel boss che ancora detesti. Puoi anche usare i filtri.",
     "cardView": "Schede",
     "listView": "Elenco",
     "noResultsTitle": "Nessun gioco trovato",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Screenshot precedente",
     "nextScreenshot": "Screenshot successivo",
     "searchErrorTitle": "Ricerca non riuscita",
-    "retrySearch": "Riprova"
+    "retrySearch": "Riprova",
+    "petCat": "Accarezza il gatto",
+    "purr": "Fusa salvate.",
+    "keyboard": "Mi sono seduto sulla tastiera.",
+    "nineLives": "Sette vite. Zero salvataggi."
   },
   "genres": {
     "2": "Punta e clicca",
@@ -224,14 +227,16 @@
   },
   "describe": {
     "title": "Descrivi cosa ricordi",
-    "placeholder": "Ci giocavo da piccolo nel 2005 su PS2. Era un gioco di corse con clown e monster truck, e si poteva giocare a schermo diviso con un amico...",
-    "button": "Cerca",
+    "placeholder": "Sulla PS2 nel 2005 circa. Clown, monster truck e gare a schermo diviso...",
+    "button": "Trova il mio gioco",
     "parsing": "Lettura della descrizione in corso...",
     "titleCompact": "Cerca da una descrizione",
     "trigger": "Descrivi",
     "description": "Scrivi ciò che ricordi e i filtri a sinistra verranno compilati per te.",
     "error": "Impossibile leggere la descrizione. Riprova.",
-    "filled": "Filtri compilati in base alla tua descrizione. Controllali a sinistra.",
+    "rateLimit": "Troppe ricerche per descrizione. Aspetta un attimo e riprova.",
+    "unavailable": "La ricerca per descrizione non è disponibile. Prova con parole chiave o filtri.",
+    "filled": "Filtri compilati in base alla tua descrizione.",
     "refineTrigger": "Affina",
     "refineTitle": "Affina la ricerca con un altro indizio",
     "refineDescription": "Aggiungi o correggi dettagli e i filtri attuali verranno aggiornati.",
@@ -342,5 +347,14 @@
     "publisher": "Editore",
     "porting": "Porting",
     "supporting": "Supporto"
+  },
+  "examples": {
+    "try": "Prova un esempio",
+    "racing": "Corse",
+    "ghost": "Fantasmi",
+    "farm": "Fattoria",
+    "racingText": "Giocavo a schermo diviso sulla PS2. Un clown guidava un furgone dei gelati e mio fratello mi faceva sempre saltare in aria.",
+    "ghostText": "Catturavo fantasmi con un aspirapolvere in una villa. La ricompensa per le pulizie? Altri fantasmi.",
+    "farmText": "Ho ereditato una fattoria, coltivato pastinache e regalato uova a tutti per farmi degli amici."
   }
 }

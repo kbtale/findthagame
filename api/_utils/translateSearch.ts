@@ -1,4 +1,4 @@
-import { getGroqClient } from './groqClient.js';
+import { generateText, providerStatus } from './ai.js';
 
 const TRANSLATOR_PROMPT = `You are a search query translator for a video game database.
 Translate the user's search query to English.
@@ -27,21 +27,9 @@ export const needsTranslation = (text: string, uiLanguage: string): boolean => {
 
 export const translateToEnglish = async (text: string): Promise<string> => {
   try {
-    const groq = getGroqClient();
-    const completion = await groq.chat.completions.create({
-      messages: [
-        { role: 'system', content: TRANSLATOR_PROMPT },
-        { role: 'user', content: text },
-      ],
-      model: 'openai/gpt-oss-120b',
-      temperature: 0.1,
-      max_completion_tokens: 100,
-    });
-
-    const translated = completion.choices[0]?.message.content?.trim();
-    return translated && translated.length > 0 ? translated : text;
+    return await generateText('query', TRANSLATOR_PROMPT, text);
   } catch (error) {
-    console.error('Translation error:', error);
+    console.error('Query translation failed', { status: providerStatus(error) });
     return text;
   }
 };
