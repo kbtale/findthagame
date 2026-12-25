@@ -27,7 +27,7 @@ export const DesktopSearchBar = ({
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <label className="text-xs font-heading uppercase tracking-widest cursor-pointer">
+            <label htmlFor="keyword-search" className="text-xs font-heading uppercase tracking-widest cursor-pointer">
               {t('dashboard.keywords')}
             </label>
           </TooltipTrigger>
@@ -36,14 +36,19 @@ export const DesktopSearchBar = ({
       </TooltipProvider>
       <div className="relative">
         <Input
+          id="keyword-search"
+          aria-keyshortcuts="/"
           data-search-input="desktop"
           placeholder={t('dashboard.searchPlaceholder')}
           value={searchTerm}
           onChange={(event) => onSearchTermChange(event.target.value)}
           onKeyDown={(event) => event.key === 'Enter' && onSubmit()}
-          className="pl-10 bg-secondary-background border-border shadow-shadow font-base"
+          className="peer ps-10 pe-11 bg-secondary-background border-border shadow-shadow font-base"
         />
-        <Search className="absolute left-3 top-2.5 h-5 w-5 opacity-50" />
+        <Search className="pointer-events-none absolute start-3 top-2.5 h-5 w-5 opacity-50" />
+        <kbd aria-hidden="true" className="pointer-events-none absolute end-2 top-2 grid size-6 place-items-center rounded-sm border border-border/50 bg-background font-mono text-sm peer-focus:hidden">
+          /
+        </kbd>
       </div>
     </div>
   );
@@ -68,14 +73,15 @@ export const MobileSearchBar = ({
     <div className="relative flex-1">
       <Input
         data-search-input="mobile"
+        aria-label={t('dashboard.keywords')}
         placeholder={t('dashboard.mobileSearchPlaceholder')}
         value={searchTerm}
         onChange={(event) => onSearchTermChange(event.target.value)}
         onKeyDown={(event) => event.key === 'Enter' && onSubmit()}
-        className="pl-10 bg-secondary-background font-bold border-border shadow-none focus:shadow-shadow transition-all"
+        className="ps-10 bg-secondary-background font-bold border-border shadow-none focus:shadow-shadow transition-all"
         onFocus={onFocus}
       />
-      <Search className="absolute left-3 top-2.5 h-5 w-5 opacity-50" />
+      <Search className="pointer-events-none absolute start-3 top-2.5 h-5 w-5 opacity-50" />
     </div>
   );
 };

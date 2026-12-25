@@ -1,72 +1,52 @@
-import { Suspense, useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LazyLottie } from '@/components/LazyLottie';
-import { DescribeGame } from '@/features/dashboard/DescribeGame';
+import { DescribeGame, RefineSearch } from '@/features/dashboard/DescribeGame';
+import { CatConsole } from '@/features/dashboard/results/CatConsole';
 import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
 
-const WELCOME_CATS = [
-  '/cats/WelcomeCat1.json',
-  '/cats/WelcomeCat2.json',
-  '/cats/WelcomeCat3.json',
-  '/cats/WelcomeCat4.json',
-  '/cats/WelcomeCat5.json',
-] as const;
-
-const pickRandomCatPath = (): string =>
-  WELCOME_CATS[Math.floor(Math.random() * WELCOME_CATS.length)] ?? WELCOME_CATS[0];
-
-const isJsonObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 interface WelcomeStateProps {
+  hasSearched: boolean;
   describeHandler?: ((result: FiltersResponse) => void) | null | undefined;
   onSearchFilters?: ((filters: SearchFilters, search: string) => void) | undefined;
 }
 
 export const WelcomeState = ({
+  hasSearched,
   describeHandler,
   onSearchFilters,
 }: WelcomeStateProps): ReactNode => {
   const { t } = useTranslation();
-  const [catPath] = useState(pickRandomCatPath);
-  const [animationData, setAnimationData] = useState<Record<string, unknown> | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    void fetch(catPath)
-      .then(async (response) => {
-        if (!response.ok) return;
-        const parsed: unknown = await response.json();
-        if (active && isJsonObject(parsed)) {
-          setAnimationData(parsed);
-        }
-      })
-      .catch(() => undefined);
-
-    return () => {
-      active = false;
-    };
-  }, [catPath]);
 
   return (
-    <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
-      <Suspense fallback={<div className="w-48 h-48" />}>
-        {animationData !== null && (
-          <LazyLottie src={animationData} loop autoplay className="w-48 h-48 mb-[-1rem]" />
-        )}
-      </Suspense>
-      <div className="max-w-lg space-y-4">
-        <h2 className="text-2xl font-heading">{t('results.welcomeTitle')}</h2>
-        <p className="text-sm font-base">{t('results.welcomeFilters')}</p>
-        <p className="text-sm font-base">{t('results.welcomeSearch')}</p>
-        <p className="text-sm font-base md:hidden text-muted-foreground">
-          {t('dashboard.optionalFieldsHint')}
-        </p>
+    <div className="mx-auto flex max-w-2xl flex-col items-center pt-2 text-center sm:pt-[clamp(0.5rem,20vh-10rem,4rem)]">
+      <div className="relative isolate flex w-full justify-center">
+        <div
+          aria-hidden="true"
+          className="absolute -inset-y-8 inset-x-0 -z-10 bg-[radial-gradient(circle,var(--border)_1.2px,transparent_1.4px)] bg-size-[13px_13px] opacity-25 [mask-image:radial-gradient(ellipse_50%_50%,black_35%,transparent)]"
+        />
+        <CatConsole />
       </div>
-
-      {describeHandler !== null && describeHandler !== undefined && (
-        <div className="mt-8 flex w-full justify-center">
-          <DescribeGame onDescribed={describeHandler} onSearch={onSearchFilters} />
+      <h1 className="relative isolate mt-4 text-[clamp(1.5rem,7.85vw,2rem)] leading-[1.1] font-heading tracking-tight text-balance sm:text-5xl">
+        {t(hasSearched ? 'results.noResultsTitle' : 'results.welcomeTitle')}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 240 16"
+          preserveAspectRatio="none"
+          className="absolute -bottom-1 left-[13%] -z-10 h-3 w-3/4 fill-main sm:h-4"
+        >
+          <path d="M0 9Q90 -3 240 2l-6 5 4 4Q126 6 4 16l4-4Z" />
+        </svg>
+      </h1>
+      <p className="mt-5 max-w-lg text-sm text-balance sm:text-base">
+        {t(hasSearched ? 'results.noResultsDescription' : 'results.welcomeSearch')}
+      </p>
+      {describeHandler && (
+        <div className="mt-5 w-full sm:mt-6">
+          {hasSearched ? (
+            <RefineSearch onDescribed={describeHandler} onSearch={onSearchFilters} />
+          ) : (
+            <DescribeGame onDescribed={describeHandler} onSearch={onSearchFilters} />
+          )}
         </div>
       )}
     </div>

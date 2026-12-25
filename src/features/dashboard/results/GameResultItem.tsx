@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Gamepad2, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { MatchScoreBadge } from '@/features/dashboard/results/MatchScoreBadge';
+import { QuickFavorite } from '@/features/dashboard/results/QuickFavorite';
 import type { GameResult } from '@/models/AppTypes';
 
 const PEEK_START_DELAY_MS = 550;
@@ -72,6 +73,36 @@ const useHoverScreenshotPeek = (screenshots: readonly string[]) => {
   };
 };
 
+const COVER_COLORS = ['bg-[#ffb5c6]', 'bg-[#cdc1ff]', 'bg-[#91e9bf]', 'bg-main'];
+
+const MissingCover = ({ id }: { id: number }): ReactNode => {
+  const { t } = useTranslation();
+  return (
+    <div
+      role="img"
+      aria-label={t('results.noImage')}
+      className={`absolute inset-0 grid place-items-center ${COVER_COLORS[id % COVER_COLORS.length]} bg-[repeating-linear-gradient(-45deg,transparent_0_8px,#fff4_8px_12px)]`}
+    >
+      <svg
+        viewBox="0 0 80 84"
+        fill="none"
+        stroke="black"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        className="absolute h-[48%] max-h-24 max-w-[52%] -rotate-6"
+      >
+        <path d="M9 7h55l10 10v62H9z" fill="black" />
+        <path d="M5 3h55l10 10v62H5z" fill="#fff5d5" />
+        <path d="M5 11h12M5 17h12M5 23h12M58 17h12M58 23h12" />
+        <rect x="17" y="3" width="41" height="19" rx="3" fill="#ffc000" />
+        <rect x="13" y="30" width="49" height="34" rx="3" fill="white" />
+        <Gamepad2 x="22" y="32" width="31" height="30" />
+        <path d="m34 69 4 2 4-2" />
+      </svg>
+    </div>
+  );
+};
+
 const GameBadges = ({ game }: { game: GameResult }): ReactNode => (
   <>
     {game.rating !== undefined && game.rating > 0 && (
@@ -112,7 +143,6 @@ const PeekDots = ({
 };
 
 export const GameResultCard = ({ game, onSelect }: GameResultItemProps): ReactNode => {
-  const { t } = useTranslation();
   const peek = useHoverScreenshotPeek(game.screenshots);
   const displayUrl = peek.activeUrl ?? game.coverUrl;
 
@@ -121,20 +151,23 @@ export const GameResultCard = ({ game, onSelect }: GameResultItemProps): ReactNo
       onClick={onSelect}
       onMouseEnter={peek.onMouseEnter}
       onMouseLeave={peek.onMouseLeave}
-      className="group relative aspect-[264/374] bg-white border-2 border-border rounded-base shadow-shadow flex flex-col justify-between overflow-visible hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
+      className="group relative aspect-[264/374] min-h-52 w-full bg-white border-2 border-border rounded-base shadow-shadow flex flex-col justify-between overflow-visible hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
     >
-      <div className="absolute -top-2 -left-2 z-10 flex gap-1">
+      <div className="absolute -top-2 -left-2 z-10 flex w-[calc(100%+1rem)] flex-wrap gap-1">
         <GameBadges game={game} />
       </div>
 
-      <div className="w-full h-full bg-secondary-background flex items-center justify-center overflow-hidden rounded-base">
+      <div className="relative w-full h-full bg-secondary-background flex items-center justify-center overflow-hidden rounded-base">
         {displayUrl !== undefined ? (
           <img src={displayUrl} alt={game.title} className="w-full h-full object-cover" />
         ) : (
-          <span className="font-heading opacity-20">{t('results.noImage')}</span>
+          <div className="absolute inset-0 bottom-16 max-[380px]:[&>div>svg]:translate-y-2 max-[380px]:[&>div>svg]:max-w-[38%]">
+            <MissingCover id={game.id} />
+          </div>
         )}
       </div>
 
+      <QuickFavorite game={game} className="absolute end-2 bottom-[4.75rem]" />
       <div className="absolute bottom-0 w-full p-3 bg-background/90 border-t-2 border-border backdrop-blur-sm">
         <h4 className="font-heading text-sm truncate">{game.title}</h4>
         <div className="flex items-center justify-between gap-2 mt-0.5">
@@ -172,7 +205,7 @@ export const GameScreenshotCard = ({ game, onSelect }: GameResultItemProps): Rea
         {imageUrl !== undefined ? (
           <img src={imageUrl} alt={game.title} className="w-full h-full object-cover" />
         ) : (
-          <span className="font-heading opacity-20">{t('results.noImage')}</span>
+          <MissingCover id={game.id} />
         )}
 
         {totalShots === 0 && (
@@ -207,42 +240,42 @@ export const GameScreenshotCard = ({ game, onSelect }: GameResultItemProps): Rea
       </div>
 
       <div className="p-3 bg-background border-t-2 border-border rounded-b-[3px] flex items-center justify-between gap-2">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h4 className="font-heading text-sm truncate">{game.title}</h4>
           <span className="text-xs font-base opacity-70">{game.year ?? '-'}</span>
         </div>
         {game.platforms.length > 0 && (
-          <span className="text-[11px] font-base opacity-70 truncate max-w-[45%]">
+          <span className="text-[11px] font-base opacity-70 truncate max-w-[35%]">
             {game.platforms.slice(0, 2).join(', ')}
           </span>
         )}
+        <QuickFavorite game={game} />
       </div>
     </div>
   );
 };
 
 export const GameResultRow = ({ game, onSelect }: GameResultItemProps): ReactNode => {
-  const { t } = useTranslation();
-
   return (
     <div
       onClick={onSelect}
-      className="group border-2 border-border rounded-base bg-white shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer p-3 flex items-center gap-4"
+      className="group border-2 border-border rounded-base bg-white shadow-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer p-3 grid grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1"
     >
-      <div className="h-16 w-12 shrink-0 rounded-base bg-secondary-background overflow-hidden flex items-center justify-center">
+      <div className="relative row-span-2 sm:row-span-1 h-16 w-12 rounded-base bg-secondary-background overflow-hidden flex items-center justify-center">
         {game.coverUrl !== undefined ? (
           <img src={game.coverUrl} alt={game.title} className="h-full w-full object-cover" />
         ) : (
-          <span className="text-[10px] font-heading opacity-20">{t('results.noImage')}</span>
+          <MissingCover id={game.id} />
         )}
       </div>
       <div className="min-w-0 flex-1">
         <h4 className="font-heading text-sm truncate">{game.title}</h4>
         <span className="text-xs font-base opacity-70">{game.year ?? '-'}</span>
       </div>
-      <div className="flex gap-1 flex-wrap justify-end">
+      <div className="col-start-2 row-start-2 sm:col-auto sm:row-auto flex gap-1 flex-wrap sm:justify-end">
         <GameBadges game={game} />
       </div>
+      <QuickFavorite game={game} className="row-span-2 sm:row-span-1" />
     </div>
   );
 };

@@ -98,9 +98,8 @@
     "status": "상태",
     "category": "카테고리",
     "match": "일치",
-    "welcomeTitle": "기억나지 않는 게임을 찾아보세요",
-    "welcomeFilters": "왼쪽 필터를 사용하여 검색을 좁혀보세요.",
-    "welcomeSearch": "준비되면 검색을 누르세요.",
+    "welcomeTitle": "그 게임 이름이 뭐였지?",
+    "welcomeSearch": "기억나는 장면이나 소리, 아직도 미운 보스에 대해 적어 보세요. 필터로도 찾을 수 있어요.",
     "cardView": "카드",
     "listView": "목록",
     "noResultsTitle": "게임을 찾을 수 없음",
@@ -110,7 +109,11 @@
     "prevScreenshot": "이전 스크린샷",
     "nextScreenshot": "다음 스크린샷",
     "searchErrorTitle": "검색에 실패했습니다",
-    "retrySearch": "다시 시도"
+    "retrySearch": "다시 시도",
+    "petCat": "고양이 쓰다듬기",
+    "purr": "골골송 저장 완료!",
+    "keyboard": "키보드에 앉았어.",
+    "nineLives": "목숨은 아홉, 세이브는 빵."
   },
   "genres": {
     "2": "포인트 앤 클릭",
@@ -224,14 +227,14 @@
   },
   "describe": {
     "title": "기억나는 내용을 설명해 주세요",
-    "placeholder": "2005년쯤 어릴 때 PS2로 플레이했습니다. 광대와 몬스터 트럭이 나오는 레이싱 게임이었고, 친구와 화면 분할로 플레이할 수 있었습니다...",
-    "button": "검색",
+    "placeholder": "2005년쯤 PS2로 했어요. 광대랑 몬스터 트럭이 나오고 화면을 나눠서 경주했어요…",
+    "button": "게임 찾기",
     "parsing": "설명을 분석하는 중...",
     "titleCompact": "설명으로 검색",
     "trigger": "설명하기",
     "description": "기억나는 내용을 입력하면 왼쪽 필터가 자동으로 채워집니다.",
     "error": "설명을 인식하지 못했습니다. 다시 시도해 주세요.",
-    "filled": "설명을 바탕으로 필터가 설정되었습니다. 왼쪽에서 확인해 보세요.",
+    "filled": "설명을 바탕으로 필터가 설정되었습니다.",
     "refineTrigger": "다듬기",
     "refineTitle": "추가 단서로 검색 다듬기",
     "refineDescription": "세부 정보를 추가하거나 수정하면 현재 필터가 업데이트됩니다.",
@@ -341,5 +344,14 @@
     "publisher": "배급사",
     "porting": "이식",
     "supporting": "지원"
+  },
+  "examples": {
+    "try": "예시로 시작하기",
+    "racing": "레이싱",
+    "ghost": "유령",
+    "farm": "농장",
+    "racingText": "PS2에서 화면을 나눠서 했어요. 광대가 아이스크림 트럭을 몰고 다녔고 형이 매번 제 차를 폭파했어요.",
+    "ghostText": "저택에서 청소기로 유령을 잡았어요. 청소를 끝낸 보상은 더 많은 유령이었죠.",
+    "farmText": "농장을 물려받아 파스닙을 키우고 마을 사람들이 절 좋아할 때까지 달걀을 나눠 줬어요."
   }
 }

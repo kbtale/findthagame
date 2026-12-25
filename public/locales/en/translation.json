@@ -98,9 +98,8 @@
     "status": "Status",
     "category": "Category",
     "match": "Match",
-    "welcomeTitle": "Find the videogames that your mind can't",
-    "welcomeFilters": "Use the filters on the left to narrow down your search.",
-    "welcomeSearch": "Hit Search when you're ready to explore.",
+    "welcomeTitle": "What was that game?",
+    "welcomeSearch": "Describe a scene, a sound, or that one boss you still hate. You can also search with filters.",
     "cardView": "Cards",
     "listView": "List",
     "noResultsTitle": "No games found",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Previous screenshot",
     "nextScreenshot": "Next screenshot",
     "searchErrorTitle": "Search failed",
-    "retrySearch": "Try again"
+    "retrySearch": "Try again",
+    "petCat": "Pet the cat",
+    "purr": "Purr saved.",
+    "keyboard": "I sat on the keyboard.",
+    "nineLives": "Nine lives. No saves."
   },
   "sorting": {
     "title": "Sort by",
@@ -234,14 +237,14 @@
   },
   "describe": {
     "title": "Describe what you remember",
-    "placeholder": "I played it as a kid in 2005 on the PS2. It was a racing game with clowns and monster trucks, and you could play split screen with a friend...",
-    "button": "Search",
+    "placeholder": "Around 2005 on PS2. There were clowns, monster trucks and split-screen races...",
+    "button": "Find my game",
     "parsing": "Reading your description...",
     "titleCompact": "Search from a description",
     "trigger": "Describe",
     "description": "Write what you remember and the filters on the left will be filled in for you.",
     "error": "Couldn't read your description. Please try again.",
-    "filled": "Filters filled from your description. Review them on the left.",
+    "filled": "Filters filled from your description.",
     "refineTrigger": "Refine",
     "refineTitle": "Refine your search with another clue",
     "refineDescription": "Add or correct details and the current filters will be updated for you.",
@@ -341,5 +344,14 @@
     "publisher": "Publisher",
     "porting": "Porting",
     "supporting": "Supporting"
+  },
+  "examples": {
+    "try": "Try an example",
+    "racing": "Racing",
+    "ghost": "Ghosts",
+    "farm": "Farming",
+    "racingText": "I played split screen on the PS2. A clown drove an ice cream truck and my brother always blew me up.",
+    "ghostText": "I caught ghosts with a vacuum cleaner in a mansion. My reward for cleaning was more ghosts.",
+    "farmText": "I inherited a farm, grew parsnips and gave everyone eggs until they liked me."
   }
 }

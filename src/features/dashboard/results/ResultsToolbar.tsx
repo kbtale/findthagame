@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
 import { Image, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { DescribeGame } from '@/features/dashboard/DescribeGame';
+import { RefineSearch } from '@/features/dashboard/DescribeGame';
 import {
   parseSortOption,
   SORT_OPTIONS,
@@ -18,7 +17,12 @@ import {
   type SortOption,
 } from '@/lib/sortGames';
 import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
-import type { RootState } from '@/store/store';
+
+const VIEWS = [
+  { mode: 'card', icon: LayoutGrid, label: 'results.cardView' },
+  { mode: 'screenshots', icon: Image, label: 'results.screenshotsView' },
+  { mode: 'list', icon: List, label: 'results.listView' },
+] as const;
 
 interface ResultsToolbarProps {
   viewMode: ResultsViewMode;
@@ -38,19 +42,12 @@ export const ResultsToolbar = ({
   onSearchFilters,
 }: ResultsToolbarProps): ReactNode => {
   const { t } = useTranslation();
-  const currentFilters = useSelector((state: RootState) => state.detective);
 
   return (
     <div className="flex flex-wrap gap-2">
       {describeHandler !== null && describeHandler !== undefined && (
         <div className="w-full md:order-2 md:mr-auto md:w-auto">
-          <DescribeGame
-            onDescribed={describeHandler}
-            onSearch={onSearchFilters}
-            compact
-            mode="refine"
-            currentFilters={currentFilters}
-          />
+          <RefineSearch onDescribed={describeHandler} onSearch={onSearchFilters} />
         </div>
       )}
 
@@ -59,7 +56,10 @@ export const ResultsToolbar = ({
           value={sortBy}
           onValueChange={(value) => onSortByChange?.(parseSortOption(value))}
         >
-          <SelectTrigger className="h-9 w-[170px] md:w-[210px] bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none transition-all cursor-pointer">
+          <SelectTrigger
+            aria-label={t('sorting.title')}
+            className="h-9 min-w-0 flex-1 max-sm:px-2 sm:flex-none sm:w-[170px] md:w-[210px] bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none transition-all cursor-pointer"
+          >
             <SelectValue placeholder={t('sorting.title')} />
           </SelectTrigger>
           <SelectContent>
@@ -71,33 +71,20 @@ export const ResultsToolbar = ({
           </SelectContent>
         </Select>
 
-        <Button
-          variant={viewMode === 'card' ? 'default' : 'neutral'}
-          size="sm"
-          className="hover:translate-x-0 hover:translate-y-0"
-          onClick={() => onViewModeChange?.('card')}
-        >
-          <LayoutGrid className="h-4 w-4" />
-          <span className="hidden sm:inline">{t('results.cardView')}</span>
-        </Button>
-        <Button
-          variant={viewMode === 'screenshots' ? 'default' : 'neutral'}
-          size="sm"
-          className="hover:translate-x-0 hover:translate-y-0"
-          onClick={() => onViewModeChange?.('screenshots')}
-        >
-          <Image className="h-4 w-4" />
-          <span className="hidden sm:inline">{t('results.screenshotsView')}</span>
-        </Button>
-        <Button
-          variant={viewMode === 'list' ? 'default' : 'neutral'}
-          size="sm"
-          className="hover:translate-x-0 hover:translate-y-0"
-          onClick={() => onViewModeChange?.('list')}
-        >
-          <List className="h-4 w-4" />
-          <span className="hidden sm:inline">{t('results.listView')}</span>
-        </Button>
+        {VIEWS.map(({ mode, icon: Icon, label }) => (
+          <Button
+            key={mode}
+            aria-label={t(label)}
+            aria-pressed={viewMode === mode}
+            variant={viewMode === mode ? 'default' : 'neutral'}
+            size="sm"
+            className="max-[360px]:px-2 hover:translate-x-0 hover:translate-y-0"
+            onClick={() => onViewModeChange?.(mode)}
+          >
+            <Icon />
+            <span className="hidden sm:inline">{t(label)}</span>
+          </Button>
+        ))}
       </div>
     </div>
   );

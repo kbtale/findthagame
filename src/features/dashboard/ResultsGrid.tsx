@@ -99,29 +99,6 @@ const SearchErrorState = ({
   );
 };
 
-const EmptyResultsState = ({
-  hasSearched,
-  describeHandler,
-  onSearchFilters,
-}: {
-  hasSearched: boolean;
-  describeHandler?: ((result: FiltersResponse) => void) | null | undefined;
-  onSearchFilters?: ((filters: SearchFilters, search: string) => void) | undefined;
-}): ReactNode => {
-  const { t } = useTranslation();
-  if (!hasSearched) {
-    return <WelcomeState describeHandler={describeHandler} onSearchFilters={onSearchFilters} />;
-  }
-  return (
-    <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
-      <div className="max-w-lg space-y-4">
-        <h2 className="text-2xl font-heading">{t('results.noResultsTitle')}</h2>
-        <p className="text-sm font-base opacity-60">{t('results.noResultsDescription')}</p>
-      </div>
-    </div>
-  );
-};
-
 const renderGridContent = (props: {
   results: readonly GameResult[];
   safePage: number;
@@ -189,7 +166,7 @@ export const ResultsGrid = (props: ResultsGridProps): ReactNode => {
   if (props.error) return <SearchErrorState error={props.error} onRetry={props.onRetry} />;
   if (results.length === 0) {
     return (
-      <EmptyResultsState
+      <WelcomeState
         hasSearched={props.hasSearched ?? false}
         describeHandler={props.describeHandler}
         onSearchFilters={props.onSearchFilters}

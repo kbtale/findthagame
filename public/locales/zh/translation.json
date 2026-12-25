@@ -98,9 +98,8 @@
     "status": "状态",
     "category": "类别",
     "match": "匹配",
-    "welcomeTitle": "寻找你记忆中遗忘的游戏",
-    "welcomeFilters": "使用左侧的筛选器来缩小搜索范围。",
-    "welcomeSearch": "准备好后点击搜索。",
+    "welcomeTitle": "那个游戏叫什么来着？",
+    "welcomeSearch": "写下你记得的场景、声音，或是那个至今还让你咬牙切齿的首领。也可以用筛选条件查找。",
     "cardView": "卡片",
     "listView": "列表",
     "noResultsTitle": "未找到游戏",
@@ -110,7 +109,11 @@
     "prevScreenshot": "上一张截图",
     "nextScreenshot": "下一张截图",
     "searchErrorTitle": "搜索失败",
-    "retrySearch": "重试"
+    "retrySearch": "重试",
+    "petCat": "摸摸猫咪",
+    "purr": "呼噜声已存档！",
+    "keyboard": "我坐在键盘上了。",
+    "nineLives": "九条命，零存档。"
   },
   "genres": {
     "2": "点击式冒险",
@@ -224,14 +227,14 @@
   },
   "describe": {
     "title": "描述你记得的细节",
-    "placeholder": "我小时候在2005年用PS2玩过。那是一款有小丑和大脚怪卡车的赛车游戏，还可以和朋友分屏游玩……",
-    "button": "搜索",
+    "placeholder": "大约 2005 年在 PS2 上玩过。有小丑、巨型卡车，还能分屏赛车……",
+    "button": "帮我找游戏",
     "parsing": "正在分析你的描述...",
     "titleCompact": "通过描述搜索",
     "trigger": "描述",
     "description": "写下你记得的内容，左侧的筛选器将自动为你填写。",
     "error": "无法识别你的描述，请重试。",
-    "filled": "已根据你的描述填充筛选器，请在左侧查看。",
+    "filled": "已根据你的描述填充筛选器。",
     "refineTrigger": "优化搜索",
     "refineTitle": "用更多线索优化搜索",
     "refineDescription": "补充或修正细节，系统会自动更新当前筛选条件。",
@@ -341,5 +344,14 @@
     "publisher": "发行商",
     "porting": "移植",
     "supporting": "协助"
+  },
+  "examples": {
+    "try": "试试这些例子",
+    "racing": "赛车",
+    "ghost": "捉鬼",
+    "farm": "农场",
+    "racingText": "我在 PS2 上分屏玩过。一个小丑开着冰淇淋车，我哥总是把我的车炸飞。",
+    "ghostText": "我在一栋大宅里用吸尘器捉鬼。打扫完的奖励居然是更多的鬼。",
+    "farmText": "我继承了一座农场，种了防风草，给全村人送鸡蛋，直到大家都喜欢我。"
   }
 }

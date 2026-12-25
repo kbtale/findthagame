@@ -98,9 +98,8 @@
     "status": "Status",
     "category": "Categoria",
     "match": "Corresp.",
-    "welcomeTitle": "Encontre os jogos que sua mente esquece",
-    "welcomeFilters": "Use os filtros à esquerda para refinar a busca.",
-    "welcomeSearch": "Clique em Pesquisar quando estiver pronto.",
+    "welcomeTitle": "Qual era aquele jogo?",
+    "welcomeSearch": "Descreva uma cena, um som ou aquele chefão que você ainda odeia. Você também pode usar os filtros.",
     "cardView": "Cartões",
     "listView": "Lista",
     "noResultsTitle": "Nenhum jogo encontrado",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Captura anterior",
     "nextScreenshot": "Próxima captura",
     "searchErrorTitle": "Falha na busca",
-    "retrySearch": "Tentar novamente"
+    "retrySearch": "Tentar novamente",
+    "petCat": "Fazer carinho no gato",
+    "purr": "Ronronar salvo.",
+    "keyboard": "Sentei no teclado.",
+    "nineLives": "Sete vidas. Nenhum jogo salvo."
   },
   "genres": {
     "2": "Aponte e clique",
@@ -224,14 +227,14 @@
   },
   "describe": {
     "title": "Descreva o que você lembra",
-    "placeholder": "Eu jogava quando criança em 2005 no PS2. Era um jogo de corrida com palhaços e monster trucks, e dava para jogar em tela dividida com um amigo...",
-    "button": "Buscar",
+    "placeholder": "No PS2, por volta de 2005. Tinha palhaços, caminhões gigantes e tela dividida...",
+    "button": "Encontrar meu jogo",
     "parsing": "Lendo sua descrição...",
     "titleCompact": "Buscar a partir de uma descrição",
     "trigger": "Descrever",
     "description": "Escreva o que você lembra e os filtros à esquerda serão preenchidos para você.",
     "error": "Não foi possível ler sua descrição. Tente novamente.",
-    "filled": "Filtros preenchidos a partir da sua descrição. Revise-os à esquerda.",
+    "filled": "Filtros preenchidos a partir da sua descrição.",
     "refineTrigger": "Refinar",
     "refineTitle": "Refine sua busca com outra pista",
     "refineDescription": "Adicione ou corrija detalhes e os filtros atuais serao atualizados.",
@@ -341,5 +344,14 @@
     "publisher": "Publicador",
     "porting": "Port",
     "supporting": "Suporte"
+  },
+  "examples": {
+    "try": "Experimente um exemplo",
+    "racing": "Corrida",
+    "ghost": "Fantasmas",
+    "farm": "Fazenda",
+    "racingText": "Eu jogava em tela dividida no PS2. Um palhaço dirigia um caminhão de sorvete e meu irmão sempre me explodia.",
+    "ghostText": "Eu capturava fantasmas com um aspirador de pó em uma mansão. Minha recompensa pela faxina? Mais fantasmas.",
+    "farmText": "Herdei uma fazenda, plantei chirívias e dei ovos para todo mundo até gostarem de mim."
   }
 }

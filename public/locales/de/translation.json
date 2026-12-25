@@ -98,9 +98,8 @@
     "status": "Status",
     "category": "Kategorie",
     "match": "Treffer",
-    "welcomeTitle": "Finde die Spiele, die dein Verstand vergisst",
-    "welcomeFilters": "Nutzen Sie die Filter links zur Eingrenzung.",
-    "welcomeSearch": "Drücken Sie Suchen, um zu beginnen.",
+    "welcomeTitle": "Wie hieß das Spiel?",
+    "welcomeSearch": "Beschreib eine Szene, einen Sound oder diesen einen Boss, den du immer noch hasst. Du kannst auch Filter nutzen.",
     "cardView": "Karten",
     "listView": "Liste",
     "noResultsTitle": "Keine Spiele gefunden",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Vorheriger Screenshot",
     "nextScreenshot": "Nächster Screenshot",
     "searchErrorTitle": "Suche fehlgeschlagen",
-    "retrySearch": "Erneut versuchen"
+    "retrySearch": "Erneut versuchen",
+    "petCat": "Katze streicheln",
+    "purr": "Schnurren gespeichert.",
+    "keyboard": "Ich saß auf der Tastatur.",
+    "nineLives": "Neun Leben. Kein Spielstand."
   },
   "genres": {
     "2": "Point-and-Click",
@@ -224,14 +227,14 @@
   },
   "describe": {
     "title": "Beschreibe, woran du dich erinnerst",
-    "placeholder": "Ich habe es als Kind 2005 auf der PS2 gespielt. Es war ein Rennspiel mit Clowns und Monster-Trucks, und man konnte im Splitscreen mit einem Freund spielen...",
-    "button": "Suchen",
+    "placeholder": "Um 2005 auf der PS2. Clowns, Monstertrucks und Rennen im Splitscreen...",
+    "button": "Mein Spiel finden",
     "parsing": "Deine Beschreibung wird gelesen...",
     "titleCompact": "Aus Beschreibung suchen",
     "trigger": "Beschreiben",
     "description": "Schreibe auf, woran du dich erinnerst, und die Filter auf der linken Seite werden für dich ausgefüllt.",
     "error": "Deine Beschreibung konnte nicht gelesen werden. Bitte versuche es erneut.",
-    "filled": "Filter anhand deiner Beschreibung ausgefüllt. Überprüfe sie links.",
+    "filled": "Filter anhand deiner Beschreibung ausgefüllt.",
     "refineTrigger": "Verfeinern",
     "refineTitle": "Suche mit einem weiteren Hinweis verfeinern",
     "refineDescription": "Erganze oder korrigiere Details und die aktuellen Filter werden angepasst.",
@@ -341,5 +344,14 @@
     "publisher": "Publisher",
     "porting": "Portierung",
     "supporting": "Unterstützung"
+  },
+  "examples": {
+    "try": "Beispiele zum Ausprobieren",
+    "racing": "Rennen",
+    "ghost": "Geister",
+    "farm": "Bauernhof",
+    "racingText": "Wir spielten im Splitscreen auf der PS2. Ein Clown fuhr einen Eiswagen und mein Bruder jagte mich ständig in die Luft.",
+    "ghostText": "Ich fing in einer Villa Geister mit einem Staubsauger. Die Belohnung fürs Putzen? Noch mehr Geister.",
+    "farmText": "Ich erbte einen Bauernhof, baute Pastinaken an und verschenkte Eier, bis mich alle mochten."
   }
 }

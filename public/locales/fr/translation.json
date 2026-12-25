@@ -98,9 +98,8 @@
     "status": "Statut",
     "category": "Catégorie",
     "match": "Corresp.",
-    "welcomeTitle": "Trouvez les jeux que votre esprit oublie",
-    "welcomeFilters": "Utilisez les filtres à gauche pour affiner.",
-    "welcomeSearch": "Appuyez sur Rechercher pour explorer.",
+    "welcomeTitle": "C’était quoi, ce jeu ?",
+    "welcomeSearch": "Décris une scène, un son ou ce boss que tu détestes encore. Tu peux aussi utiliser les filtres.",
     "cardView": "Cartes",
     "listView": "Liste",
     "noResultsTitle": "Aucun jeu trouvé",
@@ -110,7 +109,11 @@
     "prevScreenshot": "Capture précédente",
     "nextScreenshot": "Capture suivante",
     "searchErrorTitle": "Echec de la recherche",
-    "retrySearch": "Reessayer"
+    "retrySearch": "Reessayer",
+    "petCat": "Caresser le chat",
+    "purr": "Ronron sauvegardé.",
+    "keyboard": "Je me suis assis sur le clavier.",
+    "nineLives": "Neuf vies. Zéro sauvegarde."
   },
   "genres": {
     "2": "Aventure graphique",
@@ -224,14 +227,14 @@
   },
   "describe": {
     "title": "Décrivez vos souvenirs",
-    "placeholder": "J'y jouais enfant en 2005 sur PS2. C'était un jeu de course avec des clowns et des monster trucks, et on pouvait jouer en écran partagé avec un ami...",
-    "button": "Rechercher",
+    "placeholder": "Sur PS2 vers 2005. Des clowns, des camions géants et des courses en écran partagé...",
+    "button": "Trouver mon jeu",
     "parsing": "Lecture de votre description...",
     "titleCompact": "Rechercher à partir d'une description",
     "trigger": "Décrire",
     "description": "Écrivez ce dont vous vous souvenez et les filtres à gauche seront remplis pour vous.",
     "error": "Impossible de lire votre description. Veuillez réessayer.",
-    "filled": "Filtres renseignés à partir de votre description. Vérifiez-les à gauche.",
+    "filled": "Filtres renseignés à partir de votre description.",
     "refineTrigger": "Affiner",
     "refineTitle": "Affinez votre recherche avec un nouvel indice",
     "refineDescription": "Ajoutez ou corrigez des details et les filtres actuels seront mis a jour.",
@@ -341,5 +344,14 @@
     "publisher": "Éditeur",
     "porting": "Portage",
     "supporting": "Support"
+  },
+  "examples": {
+    "try": "Essaie un exemple",
+    "racing": "Course",
+    "ghost": "Fantômes",
+    "farm": "Ferme",
+    "racingText": "On jouait en écran partagé sur PS2. Un clown conduisait un camion de glaces et mon frère me faisait toujours exploser.",
+    "ghostText": "J’attrapais des fantômes avec un aspirateur dans un manoir. Ma récompense pour le ménage ? Encore des fantômes.",
+    "farmText": "J’ai hérité d’une ferme, cultivé des panais et offert des œufs à tout le village pour me faire des amis."
   }
 }
