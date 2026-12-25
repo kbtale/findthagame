@@ -75,7 +75,7 @@ const useHoverScreenshotPeek = (screenshots: readonly string[]) => {
 
 const COVER_COLORS = ['bg-[#ffb5c6]', 'bg-[#cdc1ff]', 'bg-[#91e9bf]', 'bg-main'];
 
-const MissingCover = ({ id }: { id: number }): ReactNode => {
+export const MissingCover = ({ id }: { id: number }): ReactNode => {
   const { t } = useTranslation();
   return (
     <div
