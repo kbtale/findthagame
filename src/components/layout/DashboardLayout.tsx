@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import type { RecentSearch } from '@/hooks/useRecentSearches';
 import { cn } from '@/lib/utils';
+import { BoardLink } from '@/features/community/Board';
 
 interface DashboardLayoutProps {
   brandHeader?: ReactNode;
@@ -113,7 +114,8 @@ const DesktopTopBar = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <BoardLink/>
         <LanguageSwitcher />
         {resultLabel !== null && (
           <Button variant="neutral" onClick={onResultClick}>

@@ -1,7 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLoaderData, useNavigate } from '@tanstack/react-router';
+import { useCanGoBack, useLoaderData, useNavigate } from '@tanstack/react-router';
 import { GameDetail } from '@/features/dashboard/GameDetail';
 import { useFavorites } from '@/hooks/useFavorites';
 import { shouldUseHistoryBack } from '@/lib/gameDetailHelpers';
@@ -45,6 +45,7 @@ export const GameDetailPage = (): ReactNode => {
   const loaderData = useLoaderData({ from: '/game/$gameId' });
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const canGoBack = useCanGoBack();
 
   const results = useSelector((state: RootState) => state.results.items);
   const selectedGame = useSelector((state: RootState) => selectSelectedGame(state.results));
@@ -54,7 +55,7 @@ export const GameDetailPage = (): ReactNode => {
 
   const handleBack = useCallback(() => {
     const useHistoryBack = shouldUseHistoryBack({
-      hasInAppState: selectedIndex !== null || selectedGame !== null || results.length > 0,
+      hasInAppState: canGoBack || selectedIndex !== null || selectedGame !== null || results.length > 0,
       historyLength: window.history.length,
       referrer: document.referrer,
       currentOrigin: window.location.origin,
@@ -69,7 +70,7 @@ export const GameDetailPage = (): ReactNode => {
         void navigate({ to: '/' });
       }
     }, 300);
-  }, [dispatch, navigate, results.length, selectedGame, selectedIndex]);
+  }, [canGoBack, dispatch, navigate, results.length, selectedGame, selectedIndex]);
 
   const handlePrev = useCallback(() => {
     if (selectedIndex === null || selectedIndex <= 0) return;

@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CommunityIndexRouteImport } from './routes/community.index'
+import { Route as CommunityPostIdRouteImport } from './routes/community.$postId'
+import { Route as CommunityReviewRouteImport } from './routes/community.review'
 import { Route as GameGameIdRouteImport } from './routes/game.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/community/',
+  path: '/community/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityPostIdRoute = CommunityPostIdRouteImport.update({
+  id: '/community/$postId',
+  path: '/community/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityReviewRoute = CommunityReviewRouteImport.update({
+  id: '/community/review',
+  path: '/community/review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GameGameIdRoute = GameGameIdRouteImport.update({
@@ -25,28 +43,56 @@ const GameGameIdRoute = GameGameIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/community/$postId': typeof CommunityPostIdRoute
+  '/community/review': typeof CommunityReviewRoute
   '/game/$gameId': typeof GameGameIdRoute
+  '/community/': typeof CommunityIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/community/$postId': typeof CommunityPostIdRoute
+  '/community/review': typeof CommunityReviewRoute
   '/game/$gameId': typeof GameGameIdRoute
+  '/community': typeof CommunityIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/community/$postId': typeof CommunityPostIdRoute
+  '/community/review': typeof CommunityReviewRoute
   '/game/$gameId': typeof GameGameIdRoute
+  '/community/': typeof CommunityIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/game/$gameId'
+  fullPaths:
+    | '/'
+    | '/community/$postId'
+    | '/community/review'
+    | '/game/$gameId'
+    | '/community/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/game/$gameId'
-  id: '__root__' | '/' | '/game/$gameId'
+  to:
+    | '/'
+    | '/community/$postId'
+    | '/community/review'
+    | '/game/$gameId'
+    | '/community'
+  id:
+    | '__root__'
+    | '/'
+    | '/community/$postId'
+    | '/community/review'
+    | '/game/$gameId'
+    | '/community/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunityPostIdRoute: typeof CommunityPostIdRoute
+  CommunityReviewRoute: typeof CommunityReviewRoute
   GameGameIdRoute: typeof GameGameIdRoute
+  CommunityIndexRoute: typeof CommunityIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +102,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/': {
+      id: '/community/'
+      path: '/community'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/$postId': {
+      id: '/community/$postId'
+      path: '/community/$postId'
+      fullPath: '/community/$postId'
+      preLoaderRoute: typeof CommunityPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/review': {
+      id: '/community/review'
+      path: '/community/review'
+      fullPath: '/community/review'
+      preLoaderRoute: typeof CommunityReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/game/$gameId': {
@@ -70,7 +137,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunityPostIdRoute: CommunityPostIdRoute,
+  CommunityReviewRoute: CommunityReviewRoute,
   GameGameIdRoute: GameGameIdRoute,
+  CommunityIndexRoute: CommunityIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
