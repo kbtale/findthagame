@@ -4,7 +4,7 @@ Gamifying repository activity using Rust, serverless architecture, and GitHub we
 
 | Character | Username | Class | Level | XP | Last Active |
 | :---: | --- | --- | :---: | :---: | --- |
-| <img src="https://repogee.com/api/sprite/frontend-artisan.svg" width="28" height="28" alt="Frontend Artisan" /> | @kbtale | Frontend Artisan: React/TSX Sculptor | 15 | 4028 | 2026-12-28T22:11:22Z |
+| <img src="https://repogee.com/api/sprite/frontend-artisan.svg" width="28" height="28" alt="Frontend Artisan" /> | @kbtale | Frontend Artisan: React/TSX Sculptor | 16 | 4155 | 2026-12-30T23:44:36Z |
 | <img src="https://repogee.com/api/sprite/chronicler.svg" width="28" height="28" alt="Chronicler" /> | @dependabot[bot] | Chronicler: Markdown Scribe | 11 | 2011 | 2026-11-30T09:28:50Z |
 | <img src="https://repogee.com/api/sprite/frontend-artisan.svg" width="28" height="28" alt="Frontend Artisan" /> | @vercel[bot] | Frontend Artisan: React/TSX Sculptor | 2 | 139 | 2026-11-23T09:28:51Z |
 | <img src="https://repogee.com/api/sprite/backend-developer.svg" width="28" height="28" alt="Backend Developer" /> | @repogee[bot] | Backend Developer: General Developer | 1 | 20 | N/A |
