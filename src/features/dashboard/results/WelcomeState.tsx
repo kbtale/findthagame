@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DescribeGame, RefineSearch } from '@/features/dashboard/DescribeGame';
 import { CatConsole } from '@/features/dashboard/results/CatConsole';
+import { Snippets } from '@/features/community/Board';
 import type { FiltersResponse, SearchFilters } from '@/models/SearchFilters';
 
 interface WelcomeStateProps {
@@ -49,6 +50,7 @@ export const WelcomeState = ({
           )}
         </div>
       )}
+      <Snippets lost={hasSearched}/>
     </div>
   );
 };

@@ -13,6 +13,7 @@ import { resolveDetailFilterParams, stripCompanyRoles } from '@/lib/detailFilter
 import { formatMatchReason } from '@/lib/formatMatchReason';
 import { resetLastSearchedUrlKey } from '@/lib/searchKey';
 import type { GameResult } from '@/models/AppTypes';
+import { Snippets } from '@/features/community/Board';
 import { clearSelection, setLoading } from '@/store/slices/resultsSlice';
 
 interface GameDetailCardProps {
@@ -250,6 +251,7 @@ export const GameDetailCard = ({
         <div className="p-6 space-y-6">
           <GameHeroSection game={game} onSelectFilter={handleSelectFilter} />
           <GameStatsRow game={game} className="md:hidden" />
+          <Snippets game={game}/>
 
           <GameTextSection title={t('gameDetail.summary')} body={displaySummary} />
           <GameTextSection title={t('gameDetail.storyline')} body={displayStoryline} />

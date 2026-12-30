@@ -13,6 +13,7 @@ import { GithubIcon } from '@/components/GithubIcon';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { BoardLink } from '@/features/community/Board';
 
 interface MobileToolbarActionsProps {
   onOpenRecentSearches: () => void;
@@ -138,8 +139,8 @@ export const MobileHeader = ({
         />
       </div>
 
-      <div className="p-3.5 flex items-center gap-3 bg-background z-20 relative">
-        <div className="flex-1">{mobileSearch}</div>
+      <div className="p-3.5 flex flex-wrap items-center gap-3 bg-background z-20 relative">
+        <div className="flex-1 min-w-32">{mobileSearch}</div>
         {onMobileToggle !== undefined && (
           <Button
             variant="neutral"
@@ -152,6 +153,7 @@ export const MobileHeader = ({
             {isMobileOpen ? <X /> : <SlidersHorizontal />}
           </Button>
         )}
+        <BoardLink compact />
       </div>
 
       <div
